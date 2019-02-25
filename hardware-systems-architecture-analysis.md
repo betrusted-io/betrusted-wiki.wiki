@@ -1,4 +1,4 @@
-THIS PAGE IS SUPERSEDED BY [THE OFFICIAL GITHUB PAGES PAGE](https://betrusted.io/betrusted-architecture/).
+# THIS PAGE IS SUPERSEDED BY [THE OFFICIAL GITHUB PAGES PAGE](https://betrusted.io/betrusted-architecture/).
 
 
 ***
