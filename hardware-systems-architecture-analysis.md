@@ -1,3 +1,9 @@
+THIS PAGE IS SUPERSEDED BY [THE OFFICIAL GITHUB PAGES PAGE](https://betrusted.io/betrusted-architecture/).
+
+
+***
+
+
 This page is included primarily so we can remember the decisions made that brought us to the system we're making today, so we don't have to keep on asking "why we didn't do X"?
 
 # Big Picture
