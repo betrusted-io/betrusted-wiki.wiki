@@ -1,3 +1,7 @@
+# THIS PAGE IS SUPERSEDED BY [THE OFFICIAL GITHUB PAGES PAGE](https://betrusted.io/hci-rationale/)
+
+***
+
 # Initial target list
 
 * How do we implement multi-lingual IMEs and unicode font rendering? In other words, how do we accommodate the linguistic diversity of a global userbase?
