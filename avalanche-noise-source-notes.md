@@ -1,3 +1,7 @@
+# Deprecation Redirect
+These are the original design notes of the avalanche noise source. For the latest information, please see [avalanche noise source design](https://betrusted.io/avalanche-noise/). 
+
+# Original Text
 A high quality noise source is necessary for any good crytpographic enclave. In fact, multiple high quality noise sources are preferable, if the budget allows. 
 
 On-die RNGs such as ring-oscillator based RNGs leverage the metastability of sampling circuits to translate timing jitter into a random stream of bits. These are area and power efficient but are also tricky to verify. Avalanche noise sources are a popular go-to as an alternate source of entropy, perhaps because of their relatively simple construction and ease of verification (drop a scope probe on the cathode and you can confirm the presence of noise). 
