@@ -14,7 +14,7 @@ The challenges of avalanche noise sources include the need for high (10-30V) vol
 
 Avalanche breakdown is essentially a miniature particle accelerator, where electrons that enter the depletion region (through mechanisms that include thermal noise) and are accelerated across an electrical field, to the point where new electron-hole pairs are generated when these high-energy electrons collide with atoms, creating an amplification cascade with low reproduceability.
 
-The characteristic of avalanche noise biased by a constant current source is thus a "sawtooth" waveform: a semi-linear ramp up in voltage as the capacitance of the depletion region charg8es to the point where the electric field becomes large enough to initiate the cascade, and then a sharp drop off in voltage as the cascade rapidly increases the conduction of the junction. The cascade then abruptly halts once the field is no longer strong enough to sustain the cascade effect, leading to a subsequent cycle of charging the depletion capacitance.
+The characteristic of avalanche noise biased by a constant current source is thus a "sawtooth" waveform: a semi-linear ramp up in voltage as the capacitance of the depletion region charges to the point where the electric field becomes large enough to initiate the cascade, and then a sharp drop off in voltage as the cascade rapidly increases the conduction of the junction. The cascade then abruptly halts once the field is no longer strong enough to sustain the cascade effect, leading to a subsequent cycle of charging the depletion capacitance.
 
 Avalanche diodes are high voltage devices because of the physics behind them. The breakdown voltage of the junction is controlled by the doping levels of the P and N regions:
 
@@ -38,7 +38,7 @@ The B-E junction of an NPN transistor is thus a go-to for avalanche noise source
 
  Vbr ~ 1/Na
 
-The heavier the emitter doping, the lower the Vbr. And emitters on NPN transistor are heavily doped, so Vbr tends to be in a reasonable range (7-12V). A heavily doped emitter will also drive up junction capacitance, but this is also a function of the junction area, so this parameter may not be a reliable indicator of doping profiles.
+The heavier the emitter doping, the lower the Vbr, and the emitter of an NPN transistor is heavily doped, so Vbr tends to be in a reasonable range (7-12V). A heavily doped emitter will also drive up junction capacitance, but this is also a function of the junction area, so this parameter may not be a reliable indicator of doping profiles.
 
 Of course, NPN transistors are not specified as noise sources, nor are the doping profiles and junction profiles revealed in the datasheet. However, a "good" noise generator will probably rely on figures of merit related to these parameters:
 
