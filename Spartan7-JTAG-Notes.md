@@ -53,3 +53,7 @@ TMS 0 1 1 | 0 0 0 0 0 0 0 | 1 X X
 TDI 0 0 0 | 0 0 0 0 1 0 1 | 1 X X
 rewrite as LSB first: 101_0000 -> 0x50 trigger code
 ```
+### Facilitating post-capture processing
+Define a "parallel bus", which has "clocked data" selected under "define inputs". Map bits [2:0] as {TDI, TMS, TDO}. 
+
+Now "event table" will only display clocked events instead of all samples. Event table can be exported as a CSV for later protocol post-processing.
