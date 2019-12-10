@@ -57,3 +57,50 @@ rewrite as LSB first: 101_0000 -> 0x50 trigger code
 Define a "parallel bus", which has "clocked data" selected under "define inputs". Map bits [2:0] as {TDI, TMS, TDO}. 
 
 Now "event table" will only display clocked events instead of all samples. Event table can be exported as a CSV for later protocol post-processing.
+
+## Series 7 eFuse JTAG control
+
+eFuse on the Series 7 is divided into a series of banks that are unlocked; each bank can be burned once, and each bit must be burned one at a time. Burning a bit turns it from a `0` into a `1`. The banking rules causes some overlap between the function of fuses (for example, the lower 8 bits of the user fuse must be burned at the same time as the key).
+
+Vivado HW manager starts a fuse burn by reading out DNA, FUSE, USER, and CONTROL registers. This seems to be optional. The read happens even if the readback bits are blown; all that happens is the readback returns a value of all 1's when readback is prohibited.
+
+There is a special, undocumented fuse control instruction register, which we will call EFUSE. It has an instruction coding of `0b110000`, and it unlocks a data register with a length of 64 bits. 
+
+Data to the EFUSE machine is encoded as follows:
+
+`[32-bit key] [24-bit argument] [8-bit command]`
+
+* The 32-bit key is a fixed number used to prevent accidental activation of the EFUSE burning protocol. It has a value of 0xa08a28ac. This is a bit set equivalent to the prime numbers `[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31]` of the range `(0, 31]` (so bits 2, 3, 5, 7...31 are set). It probably has no special meaning other than just an unlikely sequence to appear by accident.
+* The 24-bit argument is usually a small-ish number that looks to correspond to a specific bit within a bank.
+* The 8-bit command seems to specify either a command code, or a bank, depending on the modal context of the eFuse block
+
+When using the Vivado hardware manager, every EFUSE command is preceded by a JSTART (`0b001100`) command plus two ISC_NOOP (`0b010100`) commmands. There is a 2ms delay after each of the ISC_NOOP commands, thus causing about a 4ms net pause between each bank burn. Replacing the ISC_NOOP calls with a simple delay seems to also work; ISC_NOOP is undesired in our application because it causes the FPGA logic to reset, and we are trying to drive eFuse burning from the internal logic directly.
+
+As a convention, IR commands will be spelled in all CAPS and are 6-bit numbers that go into the IR. So when we say "issue the EFUSE command" it means to put the EFUSE IR code of 0b110000 into the IR. Data belonging to the IR command is specified in parenthesis after the IR command, for example:
+
+`EFUSE(0xa08a28ac00004001/64, 0/64)`
+
+Translates to "0b110000 -> IR, 0xa08a28ac00004001 -> DR as 64-bit number, 0x0 -> DR as 64 bit number"
+
+DRs may be specified symbolically in brackets:
+
+`{key, arg, cmd}` 
+
+With the bit fields corresponding to the specification above.
+
+The general algorithm for burning a fuse seems to be as follows:
+
+1. Select a bank: 
+   * Issue JSTART() + ISC_NOOP() + ISC_NOOP(); alternatively, JSTART() + delay for 4ms
+   * EFUSE({key, 0x4, 0x1}/64, {key, 0x4, 0x1}/64). That is: EFUSE(0xa08a28ac00004001, 0xa08a28ac00004001)
+   * EFUSE({key, 0x0, bank_select}/64, 0x0/64)
+2. Burn a 1 into a specific bit and word: 
+   * EFUSE({key, bit_offset, word_select}/64, 0x0/64)
+3. Repeat step 2 until the desired 1's are burned into the bank
+4. Close the bank:
+   * Issue JSTART() + ISC_NOOP() + ISC_NOOP(); alternatively, JSTART() + delay for 4ms
+   * EFUSE({key, 0x4, 0x1}/64, {key, 0x4, 0x1}/64).
+   * EFUSE({key, 0x0, bank_select}/64, 0x0/64)
+5. Repeat steps 1-4 for each of the desired banks to burn
+6. After the final bank close, push the number 0xff000000ff/64 into the DR with no intervening IR code.
+
