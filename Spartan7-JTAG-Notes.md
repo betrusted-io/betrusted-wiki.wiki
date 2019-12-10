@@ -76,11 +76,14 @@ Data to the EFUSE machine is encoded as follows:
 
 When using the Vivado hardware manager, every EFUSE command is preceded by a JSTART (`0b001100`) command plus two ISC_NOOP (`0b010100`) commmands. There is a 2ms delay after each of the ISC_NOOP commands, thus causing about a 4ms net pause between each bank burn. Replacing the ISC_NOOP calls with a simple delay seems to also work; ISC_NOOP is undesired in our application because it causes the FPGA logic to reset, and we are trying to drive eFuse burning from the internal logic directly.
 
-As a convention, IR commands will be spelled in all CAPS and are 6-bit numbers that go into the IR. So when we say "issue the EFUSE command" it means to put the EFUSE IR code of 0b110000 into the IR. Data belonging to the IR command is specified in parenthesis after the IR command, for example:
+As a convention, IR commands will be spelled in all CAPS and are 6-bit numbers that go into the IR. So when we say "issue the EFUSE command" it means to put the EFUSE IR code of `0b110000` into the IR. Data belonging to the IR command is specified in parenthesis after the IR command, for example:
 
 `EFUSE(0xa08a28ac00004001/64, 0/64)`
 
-Translates to "0b110000 -> IR, 0xa08a28ac00004001 -> DR as 64-bit number, 0x0 -> DR as 64 bit number"
+Translates to:
+1. `0b110000` -> IR
+2. `0xa08a28ac00004001 -> DR as 64-bit number`
+3. `0x0 -> DR as 64 bit number`
 
 DRs may be specified symbolically in brackets:
 
@@ -104,3 +107,6 @@ The general algorithm for burning a fuse seems to be as follows:
 5. Repeat steps 1-4 for each of the desired banks to burn
 6. After the final bank close, push the number 0xff000000ff/64 into the DR with no intervening IR code.
 
+In the algorithm above, we refer to `bank_select`, `word_select`, and `bit_offset`. The exact mappings need to be worked out with further experimentation. But, for example, the two MSBs of the KEY eFuse correspond to a `bank_select` of `0xa1`, a `word_select` of 0xa3, and `bit_offset`s 0x40 and 0x41.
+ 
+As of the last revision of this wiki page, something seems to be missing in the protocol -- there seems to be an off-target bit that gets set which is not encapsulated in the protocol. This is either due to a misunderstanding of what the commands do, or it could be that each bank needs to have a "recalibration" step that's missing. eFuses work by changing the resistance of a tiny strip of polysilicon; the bit state is often determined by measuring the difference between a reference fuse, and the programmed fuse bits. It is possible that fuse bits that are not programmed are also stressed during the programming process, and thus each bank has its own calibration fuse whose value drifts with the unprogrammed bits during the process, and I'm missing some kind of command to reset that. 
