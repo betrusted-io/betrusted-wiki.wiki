@@ -107,6 +107,9 @@ The general algorithm for burning a fuse seems to be as follows:
 5. Repeat steps 1-4 for each of the desired banks to burn
 6. After the final bank close, push the number 0xff000000ff/64 into the DR with no intervening IR code.
 
-In the algorithm above, we refer to `bank_select`, `word_select`, and `bit_offset`. The exact mappings need to be worked out with further experimentation. But, for example, the two MSBs of the KEY eFuse correspond to a `bank_select` of `0xa1`, a `word_select` of 0xa3, and `bit_offset`s 0x40 and 0x41. The eFuse bits are also protected with some kind of error correcting code. Currently, I'm trying to figure out what that code is. It looks like the KEY and USER registers are protected with ECC, but the CONFIG register may just store each bit twice -- perhaps because the CONFIG register is meant to have its bits blown repeatedly, and you can't update the ECC to the correct pattern if the CONFIG bits are blown.
+In the algorithm above, we refer to `bank_select`, `word_select`, and `bit_offset`. The exact mappings need to be worked out with further experimentation. But, for example, the two MSBs of the KEY eFuse correspond to a `bank_select` of `0xa1`, a `word_select` of 0xa3, and `bit_offset`s 0x40 and 0x41. 
 
+See https://github.com/betrusted-io/betrusted-wiki/wiki/7series-efuse-codes-release.ods for the complete list of codes and offsets for the eFuses.
+
+The eFuse bits are also protected with a SECDED error correcting code. It's a (30,24) hamming code with parity. You can find a Rust implementation for the algorithm at https://github.com/betrusted-io/betrusted-soc/tree/master/sw/efuse-ecc
  
