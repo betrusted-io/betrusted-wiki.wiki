@@ -51,7 +51,7 @@ In the algorithm above, we refer to `bank_select`, `word_select`, and `bit_offse
 
 See https://github.com/betrusted-io/betrusted-wiki/wiki/7series-efuse-codes-release.ods for the complete list of codes and offsets for the eFuses.
 
-The eFuse bits are also protected with a SECDED error correcting code. It's a (30,24) hamming code with parity. You can find a Rust implementation for the algorithm at https://github.com/betrusted-io/betrusted-soc/tree/master/sw/efuse-ecc
+The eFuse bits are also protected with a SECDED error correcting code. It's a (30,24) extended hamming code. You can find a Rust implementation for the algorithm at https://github.com/betrusted-io/betrusted-soc/tree/master/sw/efuse-ecc
  
 
 ***
