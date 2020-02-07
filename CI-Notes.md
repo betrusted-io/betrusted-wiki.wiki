@@ -9,4 +9,5 @@ Configuration:
 `rustup default nightly`
 
 Commands:
-* git clone --recursive git@github.com:betrusted-io/betrusted-soc.git
+* `git clone --recursive git@github.com:betrusted-io/betrusted-soc.git`
+* `./betrusted-soc.py -e` to build the gateware
