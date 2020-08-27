@@ -197,6 +197,13 @@ TMS 0 1 1 | 0 0 0 0 0 0 0 | 1 X X
 TDI 0 0 0 | 0 0 0 1 0 0 1 | 0 X X
 rewrite as LSB first: 100_1000 -> 0x48 trigger code
 ```
+
+BBRAM READBACK_KEY code example. BBKEY_RBK IR code is 010101.
+```
+TMS 0 1 1 | 0 0 0 0 0 0 0 | 1 X X
+TDI 0 0 0 | 0 0 1 0 1 0 1 | 0 X X
+rewrite as LSB first: 101_0100 -> 0x54 trigger code
+```
 ### Facilitating post-capture processing
 Define a "parallel bus", which has "clocked data" selected under "define inputs". Map bits [2:0] as {TDI, TMS, TDO}. 
 
