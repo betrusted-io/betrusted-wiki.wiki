@@ -112,7 +112,7 @@ TDI 0 0 0 | 0 0 0 0 1 0 1 | 1 X X
 rewrite as LSB first: 101_0000 -> 0x50 trigger code
 ```
 
-eFuse XSC_PROGRAM_KEY code example. XSC_PROGRAM_KEY IR code is 010010.
+BBRAM XSC_PROGRAM_KEY code example. XSC_PROGRAM_KEY IR code is 010010.
 ```
 TMS 0 1 1 | 0 0 0 0 0 0 0 | 1 X X
 TDI 0 0 0 | 0 0 0 1 0 0 1 | 0 X X
