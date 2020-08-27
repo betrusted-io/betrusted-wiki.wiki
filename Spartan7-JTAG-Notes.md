@@ -121,4 +121,4 @@ rewrite as LSB first: 100_1000 -> 0x48 trigger code
 ### Facilitating post-capture processing
 Define a "parallel bus", which has "clocked data" selected under "define inputs". Map bits [2:0] as {TDI, TMS, TDO}. 
 
-Now "event table" will only display clocked events instead of all samples. Event table can be exported as a CSV for later protocol post-processing.
+Now "event table" will only display clocked events instead of all samples. Event table can be exported as a CSV for later protocol post-processing using https://github.com/betrusted-io/jtag-trace.
