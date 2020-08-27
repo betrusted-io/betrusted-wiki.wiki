@@ -52,7 +52,86 @@ In the algorithm above, we refer to `bank_select`, `word_select`, and `bit_offse
 See https://github.com/betrusted-io/betrusted-wiki/wiki/7series-efuse-codes-release.ods for the complete list of codes and offsets for the eFuses.
 
 The eFuse bits are also protected with a SECDED error correcting code. It's a (30,24) extended hamming code. You can find a Rust implementation for the algorithm at https://github.com/betrusted-io/betrusted-soc/tree/master/sw/efuse-ecc
- 
+
+***
+# Series 7 BBRAM JTAG control
+
+Programming a BBRAM key is accomplished using the following JTAG command sequence:
+
+```
+(optional?) ISC_ENABLE (010000)
+  -> 5'h15
+  <- 5'h01
+  -> 5'h15
+  <- 5'h1e
+
+XSC_PROGRAM_KEY (010010)
+  -> 32'hffffffff
+  <- 32'h1d
+
+ISC_PROGRAM (010001)
+  -> 32'h557B
+  <- 32'h12
+
+ISC_PROGRAM (010001)
+  -> 32'key[255:224]
+  <- 32'h12
+ISC_PROGRAM (010001)
+  -> 32'key[223:192]
+  <- 32'h12
+ISC_PROGRAM (010001)
+  -> 32'key[191:160]
+  <- 32'h12
+ISC_PROGRAM (010001)
+  -> 32'key[159:128]
+  <- 32'h12
+ISC_PROGRAM (010001)
+  -> 32'key[127:96]
+  <- 32'h12
+ISC_PROGRAM (010001)
+  -> 32'key[95:64]
+  <- 32'h12
+ISC_PROGRAM (010001)
+  -> 32'key[63:32]
+  <- 32'h12
+ISC_PROGRAM (010001)
+  -> 32'key[31:0]
+  <- 32'h12
+
+BBKEY_RBK (010101)
+  -> 37'h1f_ffff_ffff
+  <- 37'hAAF76
+
+BBKEY_RBK (010101)
+  -> 37'h1f_ffff_ffff
+  <- {32'hkey[255:224], 5'b10110}
+BBKEY_RBK (010101)
+  -> 37'h1f_ffff_ffff
+  <- {32'hkey[223:192], 5'b10110}
+BBKEY_RBK (010101)
+  -> 37'h1f_ffff_ffff
+  <- {32'hkey[191:160], 5'b10110}
+BBKEY_RBK (010101)
+  -> 37'h1f_ffff_ffff
+  <- {32'hkey[159:128], 5'b10110}
+BBKEY_RBK (010101)
+  -> 37'h1f_ffff_ffff
+  <- {32'hkey[127:96], 5'b10110}
+BBKEY_RBK (010101)
+  -> 37'h1f_ffff_ffff
+  <- {32'hkey[95:64], 5'b10110}
+BBKEY_RBK (010101)
+  -> 37'h1f_ffff_ffff
+  <- {32'hkey[63:32], 5'b10110}
+BBKEY_RBK (010101)
+  -> 37'h1f_ffff_ffff
+  <- {32'hkey[31:0], 5'b10110}
+
+(optional?) ISC_DISABLE (010110)
+```
+Note that `->` means sending to the device, and `<-` is returned from the device.
+
+The BBKEY_RBK command is able to read back the BBRAM AES key. Presumably, this backdoor is closed once bit 3 of `FUSE_CNTL` is burned, although the datasheet doesn't explicitly say this. 
 
 ***
 
