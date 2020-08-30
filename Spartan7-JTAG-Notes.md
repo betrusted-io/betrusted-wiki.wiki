@@ -59,7 +59,7 @@ The eFuse bits are also protected with a SECDED error correcting code. It's a (3
 Programming a BBRAM key is accomplished using the following JTAG command sequence:
 
 ```
-(optional?) ISC_ENABLE (010000)
+ISC_ENABLE (010000)
   -> 5'h15
   <- 5'h01
   -> 5'h15
@@ -132,6 +132,8 @@ BBKEY_RBK (010101)
 Note that `->` means sending to the device, and `<-` is returned from the device.
 
 The BBKEY_RBK command is able to read back the BBRAM AES key. Presumably, this backdoor is closed once bit 3 of `FUSE_CNTL` is burned, although the datasheet doesn't explicitly say this. 
+
+Note that there are subtle timing details in the JTAG command timings in order for this to work. Please see the https://github.com/betrusted-io/jtag-trace "bbramtest.jtg" file for more details.
 
 ***
 
