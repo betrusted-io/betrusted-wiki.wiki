@@ -204,6 +204,14 @@ TMS 0 1 1 | 0 0 0 0 0 0 0 | 1 X X
 TDI 0 0 0 | 0 0 1 0 1 0 1 | 0 X X
 rewrite as LSB first: 101_0100 -> 0x54 trigger code
 ```
+
+
+ISC_ENABLE code example. ISC_ENABLE IR code is 010000.
+```
+TMS 0 1 1 | 0 0 0 0 0 0 0 | 1 X X
+TDI 0 0 0 | 0 0 0 0 0 0 1 | 0 X X
+rewrite as LSB first: 100_0000 -> 0x40 trigger code
+```
 ### Facilitating post-capture processing
 Define a "parallel bus", which has "clocked data" selected under "define inputs". Map bits [2:0] as {TDI, TMS, TDO}. 
 
