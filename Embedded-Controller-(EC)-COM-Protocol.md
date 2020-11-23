@@ -25,4 +25,4 @@ The protocol also provisions a "reset" verb which drains all the FIFOs. The "res
 
 For the latest list of commands defined in the protocol, please refer to this file:
 
-https://github.com/betrusted-io/betrusted-ec/blob/master/sw/src/comstates.rs
+https://github.com/betrusted-io/com_rs/blob/main/src/lib.rs
