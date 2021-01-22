@@ -1,28 +1,43 @@
-Welcome to the betrusted wiki!
+Welcome to the betrusted wiki! We've re-organized to make things easier to find, hopefully.
 
-betrusted.io aims to extend the boundary of security enclaves to include user I/O. Rather than just securing private keys and computing cryptographic operations on said key, betrusted.io aims to explore the minimum viable set of human computer interactions that can be securely implemented within the boundaries of a monolithic enclave.
+## Key Documentation
 
-Thus, in the context of a minimalistic computational environment of a self-contained security enclave, the big questions are:
+### Microkernel Core
+* [Quickstart](https://github.com/betrusted-io/xous-core/) is on the main page
+* [Memory layout](https://github.com/betrusted-io/xous-core/blob/hardware/docs/memory.md)
+* [Processes](https://github.com/betrusted-io/xous-core/blob/hardware/docs/processes.md)
+* [Syscalls](https://github.com/betrusted-io/xous-core/blob/hardware/docs/syscalls.md)
+* [Startup Sequence](https://github.com/betrusted-io/xous-core/blob/hardware/docs/startup.md)
+* [Boot arguments](https://github.com/betrusted-io/xous-core/blob/hardware/docs/arguments.md)
+* [Loader](https://github.com/betrusted-io/xous-core/tree/hardware/loader) Stage 1 loader for the kernel
 
-* How do we implement multi-lingual IMEs and unicode font rendering? In other words, how do we accommodate the linguistic diversity of a global userbase?
-* How do we implement the secure rendering of bitmap images? In other words, what's the trade-off between a sufficiently simple image format with a small attack surface and a sufficiently rich image format for interoperability?
-* How to implement a secure chat? In other words, how do we get Signal to fit inside a secure enclave?
-* How to implement a peer to peer secure voice call and/or audio snippets in chat?
+### OS Services
+* [Services](https://github.com/betrusted-io/xous-core/tree/hardware/services) describes the various servers that compose the services provided by the Xous microkernel. Note: this link should be updated to point to the `master` branch once these docs are merged.
+* [Push Events](https://github.com/betrusted-io/xous-core/wiki/Push-Events-and-Listeners)
+* [GAM](https://github.com/betrusted-io/xous-core/tree/hardware/services/gam) Graphical Abstraction Manager
+* [xous-names](https://github.com/betrusted-io/xous-core/tree/hardware/services/xous-names) Name resolution for server IDs
 
-Don't see your favorite use case on the list? See [HCI target rationale](https://betrusted.io/hci-rationale/).
+### Hardware Abstractions
+* [UTRA](https://github.com/betrusted-io/xous-core/tree/master/svd2utra) Hardware register access abstraction for Xous
+* [Peripheral access conventions](https://github.com/betrusted-io/xous-core/wiki/Peripheral-Access-Conventions) Goals for hardware register abstractions
+* [COM](https://github.com/betrusted-io/betrusted-wiki/wiki/Embedded-Controller-(EC)-COM-Protocol) Protocol between the embedded controller (EC) and the main SoC
 
-Many of these questions have obvious or popular answers in the context of a fully featured mobile SoC (several GHz CPU, several GiB RAM). However, a self-contained cryptographic enclave is estimated to have a CPU that runs around a couple hundred MHz, with a few megabytes of RAM, and perhaps dozens of megabytes of storage (based on e.g. fabricating an enclave in a 40nm silicon process with a wirebonded in-package SPI ROM).  See [hardware systems architecture analysis](https://betrusted.io/betrusted-architecture/) for more details on these constraints.
+### Hardware Documentation
+* [SoC register set](https://ci.betrusted.io/betrusted-soc/doc/index.html)
+* [EC register set](https://ci.betrusted.io/betrusted-ec/doc/)
+* [Hardware design files](https://github.com/betrusted-io/betrusted-hardware) PDFs of schematics are in the "mainboard-*" directories
 
-Furthermore, simply pulling in existing open source frameworks for many of these applications introduces security surfaces that may be too difficult to harden, so some libraries need to be re-coded for the specific context of a security enclave. 
+### Meta-Issues
+* [imports](https://github.com/betrusted-io/xous-core/tree/hardware/imports) How imported repositories that are not yet stand-alone crates are managed
+* [Emulation](https://github.com/betrusted-io/xous-core/tree/hardware/emulation)
+* [Tools](https://github.com/betrusted-io/xous-core/tree/hardware/tools) Helper tools to build bootable images
 
-See [betrusted development plan](https://betrusted.io/dev-plan/) for more information about the schedule and overall development plan.
+## Other Documents of Interest
 
-# Documents and notes
-Let's keep notes and ideas about betrusted.io here.
-
-Untriaged ideas can be kept in the [[ParkingLot]]
-
-Making noise: [[avalanche noise source notes]]
+* [HCI target rationale](https://betrusted.io/hci-rationale/).
+* [Hardware systems architecture analysis](https://betrusted.io/betrusted-architecture/) for details on the analysis that lead us to our current architectural constraints.
+* [Betrusted development plan](https://betrusted.io/dev-plan/) a now largely historical document that outlined schedule and overall development plan.
+* [[avalanche noise source notes]]
 
 # Acknowledgments
 This project is funded in part through the NGI0 PET Fund, a fund established by [NLnet](https://nlnet.nl/PET) with financial support from the European Commission's [Next Generation Internet](https://ngi.eu/) programme, under the aegis of DG Communications Networks, Content and Technology under grant agreement No 825310.
