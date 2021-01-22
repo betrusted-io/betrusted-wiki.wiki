@@ -34,6 +34,15 @@ Welcome to the betrusted wiki! We've re-organized to make things easier to find,
 * [Emulation](https://github.com/betrusted-io/xous-core/tree/hardware/emulation)
 * [Tools](https://github.com/betrusted-io/xous-core/tree/hardware/tools) Helper tools to build bootable images
 
+## External Talks and Papers
+* [36c3](https://www.youtube.com/watch?v=Hzb37RyagCQ) Introducing the core principles that motivate the hardware architecture
+* [LCA20](https://www.youtube.com/watch?v=_pIr3Q7gqNI) Evolution and planning of the overall project, including software layers
+* [FOSSNORTH20](https://www.youtube.com/watch?v=w8BA6_9HCzk) Precursor overview talk
+* [Precursor SoC Tour](https://www.bunniestudios.com/blog/?p=5971)
+* [Precursor Mainboard tour](https://www.bunniestudios.com/blog/?p=5942)
+* [Other Precursor posts](https://www.bunniestudios.com/blog/?cat=71) hardware security evaluation, braille keyboard, hackability, mechanical and PCB design aspects.
+* [Precursor + Renode](https://xobs.io/precursor-and-renode/)
+
 ## Other Documents of Interest
 
 * [[avalanche noise source notes]] Notes on the design of the external TRNGs
