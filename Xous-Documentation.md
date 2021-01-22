@@ -1,3 +1,9 @@
+# DEPRECATED
+
+this has been moved to the wiki home page
+
+# DEPRACATED CONTENT BELOW
+
 A lot of Xous documentation is happening in the form of README.md files in the relevant subdirectories. This page tries to create a single place where all the relevant README.md's are linked for easy searching.
 
 ### Microkernel Core
