@@ -1,6 +1,6 @@
 # DEPRECATED
 
-this has been moved to the wiki home page
+this has been moved to the [wiki home page](https://github.com/betrusted-io/betrusted-wiki/wiki)
 
 # DEPRACATED CONTENT BELOW
 
