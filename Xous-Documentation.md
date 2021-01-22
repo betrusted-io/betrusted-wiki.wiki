@@ -20,6 +20,11 @@ A lot of Xous documentation is happening in the form of README.md files in the r
 * [Peripheral access conventions](https://github.com/betrusted-io/xous-core/wiki/Peripheral-Access-Conventions) Goals for hardware register abstractions
 * [COM](https://github.com/betrusted-io/betrusted-wiki/wiki/Embedded-Controller-(EC)-COM-Protocol) Protocol between the embedded controller (EC) and the main SoC
 
+### Hardware Documentation
+* [SoC register set](https://ci.betrusted.io/betrusted-soc/doc/index.html)
+* [EC register set](https://ci.betrusted.io/betrusted-ec/doc/)
+* [Hardware design files](https://github.com/betrusted-io/betrusted-hardware) PDFs of schematics are in the "mainboard-*" directories
+
 ### Meta-Issues
 * [imports](https://github.com/betrusted-io/xous-core/tree/hardware/imports) How imported repositories that are not yet stand-alone crates are managed
 * [Emulation](https://github.com/betrusted-io/xous-core/tree/hardware/emulation)
