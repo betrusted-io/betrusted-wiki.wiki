@@ -37,7 +37,8 @@ Welcome to the betrusted wiki! We've re-organized to make things easier to find,
 * [HCI target rationale](https://betrusted.io/hci-rationale/).
 * [Hardware systems architecture analysis](https://betrusted.io/betrusted-architecture/) for details on the analysis that lead us to our current architectural constraints.
 * [Betrusted development plan](https://betrusted.io/dev-plan/) a now largely historical document that outlined schedule and overall development plan.
-* [[avalanche noise source notes]]
+* [[avalanche noise source notes]] Notes on the design of the external TRNGs
+* [TRNG characterization](https://github.com/betrusted-io/betrusted-wiki/wiki/TRNG-characterization) How we went about characterizing the TRNGS.
 
 # Acknowledgments
 This project is funded in part through the NGI0 PET Fund, a fund established by [NLnet](https://nlnet.nl/PET) with financial support from the European Commission's [Next Generation Internet](https://ngi.eu/) programme, under the aegis of DG Communications Networks, Content and Technology under grant agreement No 825310.
