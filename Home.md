@@ -2,6 +2,8 @@ Welcome to the betrusted wiki! We've re-organized to make things easier to find,
 
 ## Key Documentation
 
+* [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) How to update your device.
+
 ### Microkernel Core
 * [Quickstart](https://github.com/betrusted-io/xous-core/) is on the main page
 * [Memory layout](https://github.com/betrusted-io/xous-core/blob/hardware/docs/memory.md)
