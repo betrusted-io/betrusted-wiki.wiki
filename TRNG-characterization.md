@@ -72,7 +72,325 @@ The problem is, we do not have a way to store or transfer the gigabytes of entro
 In this case, data is read out over the network to a host machine, at network speeds. This is fed via a Unix file pipe to Dieharder, allowing the suite to collect the tens of gigabytes of entropy necessary to run its tests without rewinding files. However, the read out is not done at the max possible rate of the TRNG. 
 
 # Results
+Characterization is an on-going process. More results will be updated here as we continue to test.
+
+## AV ^ RO TRNG output, as fed into the Kernel (no whitening)
+
+This is a full, dynamically generated stream of random data with no rewinding, on the composite output of the TRNG as fed into the kernel for use; it is the Avalanche Generator + Ring Oscillator, XOR'd together. Takes about a month to run.
+
+Note that the command line below started the run, but a few individual tests had to be run separately because of a server reboot.
+
+```
+% target/release/bt-rngd | pv -b -a -t | dieharder -g 200 -a | tee -a dieharder_result_av_ro_dec2020_extended.txt
+
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  1.46e+04  |2996226851|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+   diehard_birthdays|   0|       100|     100|0.37987916|  PASSED  
+      diehard_operm5|   0|   1000000|     100|0.67388538|  PASSED  
+  diehard_rank_32x32|   0|     40000|     100|0.59155142|  PASSED  
+    diehard_rank_6x8|   0|    100000|     100|0.12244899|  PASSED  
+   diehard_bitstream|   0|   2097152|     100|0.66926173|  PASSED  
+        diehard_opso|   0|   2097152|     100|0.78474341|  PASSED  
+        diehard_oqso|   0|   2097152|     100|0.98402422|  PASSED  
+         diehard_dna|   0|   2097152|     100|0.97964439|  PASSED  
+diehard_count_1s_str|   0|    256000|     100|0.86179753|  PASSED  
+diehard_count_1s_byt|   0|    256000|     100|0.77941943|  PASSED  
+ diehard_parking_lot|   0|     12000|     100|0.10060329|  PASSED  
+    diehard_2dsphere|   2|      8000|     100|0.59795945|  PASSED  
+    diehard_3dsphere|   3|      4000|     100|0.40349345|  PASSED  
+     diehard_squeeze|   0|    100000|     100|0.04858313|  PASSED  
+        diehard_sums|   0|       100|     100|0.02448124|  PASSED  
+        diehard_runs|   0|    100000|     100|0.03495598|  PASSED  
+        diehard_runs|   0|    100000|     100|0.09601851|  PASSED  
+       diehard_craps|   0|    200000|     100|0.95708996|  PASSED  
+       diehard_craps|   0|    200000|     100|0.04937685|  PASSED  
+ marsaglia_tsang_gcd|   0|  10000000|     100|0.38331962|  PASSED  
+ marsaglia_tsang_gcd|   0|  10000000|     100|0.98927581|  PASSED  
+         sts_monobit|   1|    100000|     100|0.46468541|  PASSED  
+            sts_runs|   2|    100000|     100|0.40153149|  PASSED  
+          sts_serial|   1|    100000|     100|0.43813666|  PASSED  
+          sts_serial|   2|    100000|     100|0.34640877|  PASSED  
+          sts_serial|   3|    100000|     100|0.26804167|  PASSED  
+          sts_serial|   3|    100000|     100|0.81345781|  PASSED  
+          sts_serial|   4|    100000|     100|0.43118802|  PASSED  
+          sts_serial|   4|    100000|     100|0.72648695|  PASSED  
+          sts_serial|   5|    100000|     100|0.87318949|  PASSED  
+          sts_serial|   5|    100000|     100|0.85072539|  PASSED  
+          sts_serial|   6|    100000|     100|0.51700780|  PASSED  
+          sts_serial|   6|    100000|     100|0.29482681|  PASSED  
+          sts_serial|   7|    100000|     100|0.46972982|  PASSED  
+          sts_serial|   7|    100000|     100|0.54171643|  PASSED  
+          sts_serial|   8|    100000|     100|0.06752607|  PASSED  
+          sts_serial|   8|    100000|     100|0.04063133|  PASSED  
+          sts_serial|   9|    100000|     100|0.74324003|  PASSED  
+          sts_serial|   9|    100000|     100|0.99574641|   WEAK   
+          sts_serial|  10|    100000|     100|0.66560085|  PASSED  
+          sts_serial|  10|    100000|     100|0.50104591|  PASSED  
+          sts_serial|  11|    100000|     100|0.43326071|  PASSED  
+          sts_serial|  11|    100000|     100|0.68189195|  PASSED  
+          sts_serial|  12|    100000|     100|0.63887739|  PASSED  
+          sts_serial|  12|    100000|     100|0.86634061|  PASSED  
+          sts_serial|  13|    100000|     100|0.42419817|  PASSED  
+          sts_serial|  13|    100000|     100|0.53720064|  PASSED  
+          sts_serial|  14|    100000|     100|0.38884361|  PASSED  
+          sts_serial|  14|    100000|     100|0.83216108|  PASSED  
+          sts_serial|  15|    100000|     100|0.21879550|  PASSED  
+          sts_serial|  15|    100000|     100|0.28136265|  PASSED  
+          sts_serial|  16|    100000|     100|0.76816750|  PASSED  
+          sts_serial|  16|    100000|     100|0.63408579|  PASSED  
+         rgb_bitdist|   1|    100000|     100|0.09372221|  PASSED  
+         rgb_bitdist|   2|    100000|     100|0.16720758|  PASSED  
+         rgb_bitdist|   3|    100000|     100|0.99012934|  PASSED  
+         rgb_bitdist|   4|    100000|     100|0.41650016|  PASSED  
+         rgb_bitdist|   5|    100000|     100|0.53943954|  PASSED  
+         rgb_bitdist|   6|    100000|     100|0.42906448|  PASSED  
+         rgb_bitdist|   7|    100000|     100|0.27279873|  PASSED  
+         rgb_bitdist|   8|    100000|     100|0.90715211|  PASSED  
+         rgb_bitdist|   9|    100000|     100|0.73125809|  PASSED  
+         rgb_bitdist|  10|    100000|     100|0.08736455|  PASSED  
+         rgb_bitdist|  11|    100000|     100|0.03432687|  PASSED  
+         rgb_bitdist|  12|    100000|     100|0.98629114|  PASSED  
+rgb_minimum_distance|   2|     10000|    1000|0.48175415|  PASSED  
+rgb_minimum_distance|   3|     10000|    1000|0.41830512|  PASSED  
+rgb_minimum_distance|   4|     10000|    1000|0.98537637|  PASSED  
+rgb_minimum_distance|   5|     10000|    1000|0.00294391|   WEAK   
+    rgb_permutations|   2|    100000|     100|0.23772247|  PASSED  
+    rgb_permutations|   3|    100000|     100|0.29237809|  PASSED  
+    rgb_permutations|   4|    100000|     100|0.92097132|  PASSED  
+    rgb_permutations|   5|    100000|     100|0.11444710|  PASSED  
+      rgb_lagged_sum|   0|   1000000|     100|0.28529517|  PASSED  
+      rgb_lagged_sum|   1|   1000000|     100|0.78441105|  PASSED  
+      rgb_lagged_sum|   2|   1000000|     100|0.26009914|  PASSED  
+      rgb_lagged_sum|   3|   1000000|     100|0.23686041|  PASSED  
+      rgb_lagged_sum|   4|   1000000|     100|0.59528516|  PASSED  
+      rgb_lagged_sum|   5|   1000000|     100|0.82832550|  PASSED  
+      rgb_lagged_sum|   6|   1000000|     100|0.91611591|  PASSED  
+      rgb_lagged_sum|   7|   1000000|     100|0.67828551|  PASSED  
+      rgb_lagged_sum|   8|   1000000|     100|0.88778470|  PASSED  
+      rgb_lagged_sum|   9|   1000000|     100|0.70851794|  PASSED  
+      rgb_lagged_sum|  10|   1000000|     100|0.95028486|  PASSED  
+      rgb_lagged_sum|  11|   1000000|     100|0.45088174|  PASSED  
+      rgb_lagged_sum|  12|   1000000|     100|0.73507084|  PASSED  
+      rgb_lagged_sum|  13|   1000000|     100|0.94446388|  PASSED  
+      rgb_lagged_sum|  14|   1000000|     100|0.82428134|  PASSED  
+      rgb_lagged_sum|  15|   1000000|     100|0.30303886|  PASSED  
+      rgb_lagged_sum|  16|   1000000|     100|0.85166899|  PASSED  
+      rgb_lagged_sum|  17|   1000000|     100|0.40614514|  PASSED  
+      rgb_lagged_sum|  18|   1000000|     100|0.29892091|  PASSED  
+      rgb_lagged_sum|  19|   1000000|     100|0.50012739|  PASSED  
+      rgb_lagged_sum|  20|   1000000|     100|0.48895935|  PASSED  
+      rgb_lagged_sum|  21|   1000000|     100|0.07089092|  PASSED  
+      rgb_lagged_sum|  22|   1000000|     100|0.09368194|  PASSED  
+      rgb_lagged_sum|  23|   1000000|     100|0.98770129|  PASSED  
+      rgb_lagged_sum|  24|   1000000|     100|0.95798773|  PASSED  
+      rgb_lagged_sum|  25|   1000000|     100|0.65060331|  PASSED  
+      rgb_lagged_sum|  26|   1000000|     100|0.73201502|  PASSED  
+      rgb_lagged_sum|  27|   1000000|     100|0.76714949|  PASSED  
+      rgb_lagged_sum|  28|   1000000|     100|0.83879046|  PASSED 
+
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  7.54e+03  | 110225389|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+     rgb_kstest_test|   0|     10000|    1000|0.29109986|  PASSED  
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  1.51e+04  |3314706186|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+     dab_bytedistrib|   0|  51200000|       1|0.64189951|  PASSED  
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  7.46e+03  |2038655357|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+             dab_dct| 256|     50000|       1|0.55309354|  PASSED  
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  7.45e+03  |2835360790|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+        dab_filltree|  32|  15000000|       1|0.64571840|  PASSED  
+        dab_filltree|  32|  15000000|       1|0.84552875|  PASSED  
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  7.46e+03  | 608735165|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+        dab_filltree|  32|  15000000|       1|0.91386084|  PASSED  
+        dab_filltree|  32|  15000000|       1|0.97853447|  PASSED  
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  7.45e+03  |2872426696|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+       dab_filltree2|   0|   5000000|       1|0.92531084|  PASSED  
+       dab_filltree2|   1|   5000000|       1|0.02678683|  PASSED  
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  7.46e+03  |3051868364|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+        dab_monobit2|  12|  65000000|       1|0.27824779|  PASSED  
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  1.18e+04  | 319510590|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+      rgb_lagged_sum|  29|   1000000|     100|0.55015980|  PASSED  
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  7.55e+03  |3834131415|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+      rgb_lagged_sum|  30|   1000000|     100|0.06809145|  PASSED  
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  8.34e+03  |3720085181|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+      rgb_lagged_sum|  31|   1000000|     100|0.30139946|  PASSED  
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  1.11e+04  |1613170077|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+      rgb_lagged_sum|  32|   1000000|     100|0.97900466|  PASSED  
+```
+
+## Avalanche-Only
+The below is a full run of the Avalanche generator only (without XOR'ing with the Ring Oscillator), took ~1 month to complete.
+
+```
+#=============================================================================#
+#            dieharder version 3.31.1 Copyright 2003 Robert G. Brown          #
+#=============================================================================#
+   rng_name    |rands/second|   Seed   |
+stdin_input_raw|  1.50e+04  | 862058002|
+#=============================================================================#
+        test_name   |ntup| tsamples |psamples|  p-value |Assessment
+#=============================================================================#
+   diehard_birthdays|   0|       100|     100|0.81231816|  PASSED  
+      diehard_operm5|   0|   1000000|     100|0.07240508|  PASSED  
+  diehard_rank_32x32|   0|     40000|     100|0.33361595|  PASSED  
+    diehard_rank_6x8|   0|    100000|     100|0.64124985|  PASSED  
+   diehard_bitstream|   0|   2097152|     100|0.98142811|  PASSED  
+        diehard_opso|   0|   2097152|     100|0.68599856|  PASSED  
+        diehard_oqso|   0|   2097152|     100|0.31135650|  PASSED  
+         diehard_dna|   0|   2097152|     100|0.98308305|  PASSED  
+diehard_count_1s_str|   0|    256000|     100|0.99496495|  PASSED  
+diehard_count_1s_byt|   0|    256000|     100|0.06834453|  PASSED  
+ diehard_parking_lot|   0|     12000|     100|0.55881466|  PASSED  
+    diehard_2dsphere|   2|      8000|     100|0.11882046|  PASSED  
+    diehard_3dsphere|   3|      4000|     100|0.83646926|  PASSED  
+     diehard_squeeze|   0|    100000|     100|0.22664699|  PASSED  
+        diehard_sums|   0|       100|     100|0.36246073|  PASSED  
+        diehard_runs|   0|    100000|     100|0.76000199|  PASSED  
+        diehard_runs|   0|    100000|     100|0.17946925|  PASSED  
+       diehard_craps|   0|    200000|     100|0.21847038|  PASSED  
+       diehard_craps|   0|    200000|     100|0.62202412|  PASSED  
+ marsaglia_tsang_gcd|   0|  10000000|     100|0.69567934|  PASSED  
+ marsaglia_tsang_gcd|   0|  10000000|     100|0.88924371|  PASSED  
+         sts_monobit|   1|    100000|     100|0.78949906|  PASSED  
+            sts_runs|   2|    100000|     100|0.99571279|   WEAK   
+          sts_serial|   1|    100000|     100|0.70925896|  PASSED  
+          sts_serial|   2|    100000|     100|0.43143437|  PASSED  
+          sts_serial|   3|    100000|     100|0.31601383|  PASSED  
+          sts_serial|   3|    100000|     100|0.09567658|  PASSED  
+          sts_serial|   4|    100000|     100|0.90043773|  PASSED  
+          sts_serial|   4|    100000|     100|0.88277678|  PASSED  
+          sts_serial|   5|    100000|     100|0.41298818|  PASSED  
+          sts_serial|   5|    100000|     100|0.47178604|  PASSED  
+          sts_serial|   6|    100000|     100|0.68869735|  PASSED  
+          sts_serial|   6|    100000|     100|0.93671460|  PASSED  
+          sts_serial|   7|    100000|     100|0.28992675|  PASSED  
+          sts_serial|   7|    100000|     100|0.57811905|  PASSED  
+          sts_serial|   8|    100000|     100|0.49599604|  PASSED  
+          sts_serial|   8|    100000|     100|0.70701561|  PASSED  
+          sts_serial|   9|    100000|     100|0.12399001|  PASSED  
+          sts_serial|   9|    100000|     100|0.13935049|  PASSED  
+          sts_serial|  10|    100000|     100|0.78679856|  PASSED  
+          sts_serial|  10|    100000|     100|0.70353176|  PASSED  
+          sts_serial|  11|    100000|     100|0.37837587|  PASSED  
+          sts_serial|  11|    100000|     100|0.52658265|  PASSED  
+          sts_serial|  12|    100000|     100|0.06453688|  PASSED  
+          sts_serial|  12|    100000|     100|0.33651750|  PASSED  
+          sts_serial|  13|    100000|     100|0.17734686|  PASSED  
+          sts_serial|  13|    100000|     100|0.63050324|  PASSED  
+          sts_serial|  14|    100000|     100|0.52865469|  PASSED  
+          sts_serial|  14|    100000|     100|0.84311179|  PASSED  
+          sts_serial|  15|    100000|     100|0.58584683|  PASSED  
+          sts_serial|  15|    100000|     100|0.98980744|  PASSED  
+          sts_serial|  16|    100000|     100|0.49183640|  PASSED  
+          sts_serial|  16|    100000|     100|0.02482445|  PASSED  
+         rgb_bitdist|   1|    100000|     100|0.88988571|  PASSED  
+         rgb_bitdist|   2|    100000|     100|0.85263105|  PASSED  
+         rgb_bitdist|   3|    100000|     100|0.69081569|  PASSED  
+         rgb_bitdist|   4|    100000|     100|0.58840973|  PASSED  
+         rgb_bitdist|   5|    100000|     100|0.70223209|  PASSED  
+         rgb_bitdist|   6|    100000|     100|0.14834440|  PASSED  
+         rgb_bitdist|   7|    100000|     100|0.30843935|  PASSED  
+         rgb_bitdist|   8|    100000|     100|0.72079843|  PASSED  
+         rgb_bitdist|   9|    100000|     100|0.02181853|  PASSED  
+         rgb_bitdist|  10|    100000|     100|0.80266941|  PASSED  
+         rgb_bitdist|  11|    100000|     100|0.76148207|  PASSED  
+         rgb_bitdist|  12|    100000|     100|0.34892622|  PASSED  
+rgb_minimum_distance|   2|     10000|    1000|0.91445955|  PASSED  
+rgb_minimum_distance|   3|     10000|    1000|0.04871139|  PASSED  
+rgb_minimum_distance|   4|     10000|    1000|0.78792690|  PASSED  
+rgb_minimum_distance|   5|     10000|    1000|0.21010465|  PASSED  
+    rgb_permutations|   2|    100000|     100|0.85884629|  PASSED  
+    rgb_permutations|   3|    100000|     100|0.76202998|  PASSED  
+    rgb_permutations|   4|    100000|     100|0.78633080|  PASSED  
+    rgb_permutations|   5|    100000|     100|0.93190005|  PASSED  
+      rgb_lagged_sum|   0|   1000000|     100|0.55287659|  PASSED  
+      rgb_lagged_sum|   1|   1000000|     100|0.89073618|  PASSED  
+      rgb_lagged_sum|   2|   1000000|     100|0.51435431|  PASSED  
+```
+
 ## Avalanche, fast sequential readout
+This is a "fast run" just for smoke testing of the generator.
+
 536MiB of data is collected, sha512 sum of 908aeb1cf060179917913ece75d6fc8bfb4a940d54eb3f25b94a4b27864b5b7f03f3f5139da12cc5c9dffd68d89644869ae703ffa2fe8681bfaf310acde1253e
 
 Run result:
