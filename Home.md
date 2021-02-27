@@ -7,6 +7,7 @@ Welcome to the betrusted wiki! We've re-organized to make things easier to find,
 ### Microkernel Core
 * [Quickstart](https://github.com/betrusted-io/xous-core/) is on the main page
 * [Memory layout](https://github.com/betrusted-io/xous-core/blob/hardware/docs/memory.md)
+* [FLASH layout](https://github.com/betrusted-io/xous-core/blob/master/docs/flash.md)
 * [Processes](https://github.com/betrusted-io/xous-core/blob/hardware/docs/processes.md)
 * [Syscalls](https://github.com/betrusted-io/xous-core/blob/hardware/docs/syscalls.md)
 * [Startup Sequence](https://github.com/betrusted-io/xous-core/blob/hardware/docs/startup.md)
