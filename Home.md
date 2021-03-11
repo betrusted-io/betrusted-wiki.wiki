@@ -4,6 +4,9 @@ Welcome to the betrusted wiki! We've re-organized to make things easier to find,
 
 * [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device.
 
+### Hello World!
+* [Adding a `shellchat` command](https://github.com/betrusted-io/xous-core/blob/master/services/shellchat/README.md) is a good starting point for newcomers to Xous.
+
 ### Microkernel Core
 * [Quickstart](https://github.com/betrusted-io/xous-core/) is on the main page
 * [Memory layout](https://github.com/betrusted-io/xous-core/blob/hardware/docs/memory.md)
