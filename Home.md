@@ -15,7 +15,7 @@ Welcome to the betrusted wiki! We've re-organized to make things easier to find,
 * [Loader](https://github.com/betrusted-io/xous-core/tree/hardware/loader) Stage 1 loader for the kernel
 
 ### OS Services
-* [Services](https://github.com/betrusted-io/xous-core/tree/hardware/services) describes the various servers that compose the services provided by the Xous microkernel. Note: this link should be updated to point to the `master` branch once these docs are merged.
+* [Services](https://github.com/betrusted-io/xous-core/blob/master/services/README.md) describes the various servers that compose the services provided by the Xous microkernel.
 * [Push Events](https://github.com/betrusted-io/xous-core/wiki/Push-Events-and-Listeners)
 * [GAM](https://github.com/betrusted-io/xous-core/tree/hardware/services/gam) Graphical Abstraction Manager
 * [xous-names](https://github.com/betrusted-io/xous-core/tree/hardware/services/xous-names) Name resolution for server IDs
