@@ -1,4 +1,4 @@
-## Get Started
+# Get Started
 
 ### Update Your device
 * [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device.
@@ -8,7 +8,7 @@
 
 ***
 
-## In Depth
+# In Depth
 
 ### Microkernel Core
 * [Quickstart](https://github.com/betrusted-io/xous-core/) is on the main page
