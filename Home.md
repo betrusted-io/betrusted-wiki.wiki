@@ -1,5 +1,3 @@
-Welcome to the betrusted wiki! We've re-organized to make things easier to find, hopefully.
-
 ## Get Started
 
 ### Update Your device
