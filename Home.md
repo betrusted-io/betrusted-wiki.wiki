@@ -4,6 +4,7 @@
 * [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device.
 
 ### Hello World!
+* One should be able to run `cargo xtask run` after cloning `xous-core`, and it will pop up a "host-mode" emulated version of Precursor. This works with stable Rust for version 1.51 or later.
 * [Adding a `shellchat` command](https://github.com/betrusted-io/xous-core/blob/master/services/shellchat/README.md) is a good starting point for newcomers to Xous.
 
 ### Xous API
