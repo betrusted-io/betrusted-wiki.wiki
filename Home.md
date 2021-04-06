@@ -6,6 +6,8 @@
 ### Hello World!
 * [Adding a `shellchat` command](https://github.com/betrusted-io/xous-core/blob/master/services/shellchat/README.md) is a good starting point for newcomers to Xous.
 
+### Xous API
+* [Xous v0.8](https://github.com/betrusted-io/xous-core/blob/master/RELEASE-v0.8.md#xous-08-messaging-api-in-practice) API documentation and examples
 ***
 
 # In Depth
