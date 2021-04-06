@@ -14,19 +14,19 @@
 
 ### Microkernel Core
 * [Quickstart](https://github.com/betrusted-io/xous-core/) is on the main page
-* [Memory layout](https://github.com/betrusted-io/xous-core/blob/hardware/docs/memory.md)
+* [Memory layout](https://github.com/betrusted-io/xous-core/blob/master/docs/memory.md)
 * [FLASH layout](https://github.com/betrusted-io/xous-core/blob/master/docs/flash.md)
-* [Processes](https://github.com/betrusted-io/xous-core/blob/hardware/docs/processes.md)
-* [Syscalls](https://github.com/betrusted-io/xous-core/blob/hardware/docs/syscalls.md)
-* [Startup Sequence](https://github.com/betrusted-io/xous-core/blob/hardware/docs/startup.md)
-* [Boot arguments](https://github.com/betrusted-io/xous-core/blob/hardware/docs/arguments.md)
-* [Loader](https://github.com/betrusted-io/xous-core/tree/hardware/loader) Stage 1 loader for the kernel
+* [Processes](https://github.com/betrusted-io/xous-core/blob/master/docs/processes.md)
+* [Syscalls](https://github.com/betrusted-io/xous-core/blob/master/docs/syscalls.md)
+* [Startup Sequence](https://github.com/betrusted-io/xous-core/blob/master/docs/startup.md)
+* [Boot arguments](https://github.com/betrusted-io/xous-core/blob/master/docs/arguments.md)
+* [Loader](https://github.com/betrusted-io/xous-core/tree/master/loader) Stage 1 loader for the kernel
 
 ### OS Services
 * [Services](https://github.com/betrusted-io/xous-core/blob/master/services/README.md) describes the various servers that compose the services provided by the Xous microkernel.
 * [Push Events](https://github.com/betrusted-io/xous-core/wiki/Push-Events-and-Listeners)
-* [GAM](https://github.com/betrusted-io/xous-core/tree/hardware/services/gam) Graphical Abstraction Manager
-* [xous-names](https://github.com/betrusted-io/xous-core/tree/hardware/services/xous-names) Name resolution for server IDs
+* [GAM](https://github.com/betrusted-io/xous-core/tree/master/services/gam) Graphical Abstraction Manager
+* [xous-names](https://github.com/betrusted-io/xous-core/tree/master/services/xous-names) Name resolution for server IDs
 
 ### Hardware Abstractions
 * [UTRA](https://github.com/betrusted-io/xous-core/tree/master/svd2utra) Hardware register access abstraction for Xous
@@ -39,9 +39,9 @@
 * [Hardware design files](https://github.com/betrusted-io/betrusted-hardware) PDFs of schematics are in the "mainboard-*" directories
 
 ### Meta-Issues
-* [imports](https://github.com/betrusted-io/xous-core/tree/hardware/imports) How imported repositories that are not yet stand-alone crates are managed
-* [Emulation](https://github.com/betrusted-io/xous-core/tree/hardware/emulation)
-* [Tools](https://github.com/betrusted-io/xous-core/tree/hardware/tools) Helper tools to build bootable images
+* [imports](https://github.com/betrusted-io/xous-core/tree/master/imports) How imported repositories that are not yet stand-alone crates are managed
+* [Emulation](https://github.com/betrusted-io/xous-core/tree/master/emulation)
+* [Tools](https://github.com/betrusted-io/xous-core/tree/master/tools) Helper tools to build bootable images
 
 ## External Talks and Papers
 
