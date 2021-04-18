@@ -2,6 +2,14 @@ There are two methods for doing an update: [Failsafe](https://github.com/betrust
 
 As of April 2021, Failsafe is the only stable method for updates. USB updates work, but they require you to know what you're doing, and there are numerous ways for you to shoot yourself in the foot doing them.
 
+There are two FPGAs inside Precursor, each with different update paths. Read [this guide](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) or click on the overview block diagram below to understand the technical details of the update paths. 
+
+<p align="center">
+<a href="https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F">
+<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/config-overview.png"  width="500" /></a>
+</p>
+
+
 # Failsafe Method
 
 If you have a pre-release unit, you will want to use the Failsafe method to update your device. This is because neither the FPGA nor the firmware image have stabilized sufficiently for USB updates to be reliable. The "failsafe" method is exactly the method used in the factory to provision a blank device, and can recover a Precursor from almost any software misconfiguration.
@@ -140,7 +148,7 @@ Note that if you have UART key injection turned on, you can get spurious charact
 # USB Method
 Precursor supports firmware updates over USB, assuming you have not spoiled the base FPGA and firmware images (if you have, see the "Failsafe Method"). This method is preferred for end users and will stabilize/improve over time.
 
-There are two FPGAs inside Precursor (more on that [here](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F)). The SoC FPGA can be updated directly by USB, while the EC FPGA requires a two-stage update which is mediated by the SoC FPGA. 
+The SoC FPGA can be updated directly by USB, while the EC FPGA requires a two-stage update which is mediated by the SoC FPGA. 
 
 ## Updating the SoC FPGA
 
