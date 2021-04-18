@@ -13,7 +13,7 @@ Temporary resources, such as the RISC-V CPU, that are erased when power is lost 
 
 ## Spartan 7
 The [Xilinx Spartan 7 FPGA](https://www.xilinx.com/products/silicon-devices/fpga/spartan-7.html), at the top left, supports multiple configuration interfaces. For Precursor, we hook up the SPI and the JTAG configuration interfaces. 
-* The SPI Configuration Interface can drive a SPINOR ROM directly using hard-wired algorithms to retrieve an initial FPGA configuration. 
+* The SPI Configuration Interface can drive a SPINOR ROM directly using hard-wired algorithms to retrieve an initial FPGA configuration. The function of this interface is documented in [Xilinx UG470](https://www.xilinx.com/support/documentation/user_guides/ug470_7Series_Config.pdf), Chapter 2: Configuration Interfaces.
 * Post-configuration, the same SPI pins can be used to drive the SPINOR ROM directly and access it as a regular memory device. This potential is indicated by the ephemeral "Memory Interface (SPI)" block in the diagram.
 * The JTAG interface can be driven by a host CPU, and it has powerful configuration, debug, and introspection capabilities. 
 * The JTAG interface is made available to the optional Raspberry Pi HAT via the Debug Cable. Sealing the trusted domain requires physically gluing this cable port shut.
