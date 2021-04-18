@@ -140,7 +140,7 @@ Note that if you have UART key injection turned on, you can get spurious charact
 # USB Method
 Precursor supports firmware updates over USB, assuming you have not spoiled the base FPGA and firmware images (if you have, see the "Failsafe Method"). This method is preferred for end users and will stabilize/improve over time.
 
-There are two FPGAs inside Precursor. The SoC FPGA can be updated directly by USB, while the EC FPGA requires a two-stage update which is mediated by the SoC FPGA. 
+There are two FPGAs inside Precursor (more on that [here](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F)). The SoC FPGA can be updated directly by USB, while the EC FPGA requires a two-stage update which is mediated by the SoC FPGA. 
 
 ## Updating the SoC FPGA
 
