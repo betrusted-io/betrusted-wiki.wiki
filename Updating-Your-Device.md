@@ -107,7 +107,7 @@ Above shows the finally assembled cable into the HAT.
 
 ## Performing the Update
 
-Provisioning is done by through scripts contained inside the https://github.com/betrusted-io/betrusted-scripts repository. The [README] (https://github.com/betrusted-io/betrusted-scripts#readme) for the page documents how to use these commands, but as a quick preview, you will need to:
+Provisioning is done by through scripts contained inside the https://github.com/betrusted-io/betrusted-scripts repository. The [README](https://github.com/betrusted-io/betrusted-scripts#readme) for the page documents how to use these commands, but as a quick preview, you will need to:
 
 0. Clone `betrusted-scripts`. You will also need to clone and build `fomu-flash` if you plan to update the EC.
 1. Make sure your desired firmware update artifacts are in `../precursors` relative to the `betrusted-scripts` repository
