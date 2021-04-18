@@ -1,3 +1,7 @@
+There are two methods for doing an update: [Failsafe](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#failsafe-method) and [USB](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#usb-method).
+
+As of April 2021, Failsafe is the only stable method for updates. USB updates work, but they require you to know what you're doing, and there are numerous ways for you to shoot yourself in the foot doing them.
+
 # Failsafe Method
 
 If you have a pre-release unit, you will want to use the Failsafe method to update your device. This is because neither the FPGA nor the firmware image have stabilized sufficiently for USB updates to be reliable. The "failsafe" method is exactly the method used in the factory to provision a blank device, and can recover a Precursor from almost any software misconfiguration.
