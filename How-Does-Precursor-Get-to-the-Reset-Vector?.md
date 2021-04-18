@@ -10,7 +10,7 @@ Let's start with a simplified diagram of the relevant players in the pre-boot pr
 Temporary resources, such as the RISC-V CPU, that are erased when power is lost are shown in dashed line boxes. Items in solid boxes are persistent when power is off.
 
 ## Spartan 7
-The [Spartan 7 FPGA](https://www.xilinx.com/products/silicon-devices/fpga/spartan-7.html), at the top left, supports multiple configuration interfaces. For Precursor, we hook up the SPI and the JTAG configuration interfaces. 
+The [Xilinx Spartan 7 FPGA](https://www.xilinx.com/products/silicon-devices/fpga/spartan-7.html), at the top left, supports multiple configuration interfaces. For Precursor, we hook up the SPI and the JTAG configuration interfaces. 
 * The SPI Configuration Interface can drive a SPINOR ROM directly using hard-wired algorithms to retrieve an initial FPGA configuration. 
 * Post-configuration, the same SPI pins can be used to drive the SPINOR ROM directly and access it as a regular memory device. This potential is indicated by the ephemeral "Memory Interface (SPI)" block in the diagram.
 * The JTAG interface can be driven by a host CPU, and it has powerful configuration, debug, and introspection capabilities. 
@@ -20,7 +20,7 @@ The [Spartan 7 FPGA](https://www.xilinx.com/products/silicon-devices/fpga/sparta
 The "SPI-DOPI" device (DOPI = DDR Octal Peripheral Interface, e.g. 8-bit wide DDR SPI) is a high-speed SPINOR ROM with 128MiB capacity, and it contains the non-volatile FPGA bitstream (colloquially referred to as the "gateware" by the LiteX community), plus artifacts associated with the operating system (loader/kernel/data). A "bitstream" is a collection of bits that, when loaded into an FPGA, configure its function. In this case, the bitstream in the SPI-DOPI device is responsible for configuring all those ephemeral, dashed boxes inside the FPGA, such as the RISC-V CPU, Boot ROM, Memory Interface (SPI), etc. 
 
 ## UP5K
-The [UP5K FPGA](https://www.latticesemi.com/en/Products/FPGAandCPLD/iCE40UltraPlus), at the top right, has a single configuration interface via SPI. It can drive a connected QSPI (Quad-SPI, e.g. 4-bit wide SPI) device to retrieve its gateware, and like the Spartan 7, it can re-use the same configuration pins to drive the SPI device as a regular memory storage unit.
+The [Lattice UP5K FPGA](https://www.latticesemi.com/en/Products/FPGAandCPLD/iCE40UltraPlus), at the top right, has a single configuration interface via SPI. It can drive a connected QSPI (Quad-SPI, e.g. 4-bit wide SPI) device to retrieve its gateware, and like the Spartan 7, it can re-use the same configuration pins to drive the SPI device as a regular memory storage unit.
 
 Like the Spartan 7, the SPI ROM contains both the bitstream, and artifacts associated with the EC's functional firmware.
 
