@@ -7,6 +7,8 @@ Let's start with a simplified diagram of the relevant players in the pre-boot pr
 
 [[images/config-overview.png]]
 
+An annotated [physical view](https://bunniefoo.com/precursor/tour/precursor_guided_tour.png) of the board is also available.
+
 Temporary resources, such as the RISC-V CPU, that are erased when power is lost are shown in dashed line boxes. Items in solid boxes are persistent when power is off.
 
 ## Spartan 7
