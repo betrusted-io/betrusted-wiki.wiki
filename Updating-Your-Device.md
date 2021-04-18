@@ -155,7 +155,7 @@ There are two components to the SoC FPGA: the gateware, and the firmware. The ga
 3. To flash the firmware: `sudo wishbone-tool --csr-csv $CSR_CSV --load-name $KERNEL_IMAGE --load-address 0x500000 --load-flash`, where `$CSR_CSV` is a file typically found in `build/csr.csv`, and `$KERNEL_IMAGE` is the path to your firmware image. `csr.csv` must correspond to the *current* FPGA image on your device.
 4. To flash the gateware: `sudo wishbone-tool --csr-csv $CSR_CSV --load-name $FPGA_IMAGE --load-address 0x0 --load-flash`, where `$FPGA_IMAGE` is the path to the FPGA gateware. If you have burned encryption fuses on your FPGA, this gateware image may need to be encrypted to match the burned key (depending on how strict your security settings are). See https://github.com/betrusted-io/encrypt-bitstream-python for more details on bitstream encryption.
 
-Note that after you have flashed the gateware, you need to insert a paperclip into the hole on the right hand side of the device to load it into the FPGA. Alternatively, if the new gateware didn't crash your existing firmware, you can issue commands to the EC to do the reboot cycle.
+Note that after you have flashed the gateware, **you need to insert a paperclip into the hole on the right hand side of the device to load it into the FPGA**. Alternatively, if the new gateware didn't crash your existing firmware, you can issue commands to the EC to do the reboot cycle.
 
 Alternatively, you can use the "buildpush.sh" convenience script located in the `xous-core` repository's root, but this script is currently in flux and makes a lot of assumptions about the csr.csv file corresponding to the FPGA.
 
