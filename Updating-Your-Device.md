@@ -39,7 +39,7 @@ Once the screws are undone, lift the PCB out of the case by prying up from under
 There is a connector for the debug FPC that sits on the bottom edge of the Precursor. 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-fpc-open.jpg"  width="360" />
+<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-fpc-open.jpg"  width="480" />
 </p>
 
 There is a small, thin dark brown plastic piece on the rear edge of the connector. Flip the piece up using your fingernail or a similar non-conductive, somewhat pointed implement like a toothpick or a bamboo chopstick cut to a chisel tip.
