@@ -39,7 +39,7 @@ Once the screws are undone, lift the PCB out of the case by prying up from under
 There is a connector for the debug FPC that sits on the bottom edge of the Precursor. 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-fpc-open.jpg"  width="480" />
+<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-fpc-open.jpg"  width="600" />
 </p>
 
 There is a small, thin dark brown plastic piece on the rear edge of the connector. Flip the piece up using your fingernail or a similar non-conductive, somewhat pointed implement like a toothpick or a bamboo chopstick cut to a chisel tip.
@@ -49,7 +49,7 @@ There is a small, thin dark brown plastic piece on the rear edge of the connecto
 Insert the Debug FPC cable such that the conductors are facing down, and the Precursor logo is facing up with the arrow pointed into the device. The cable should be square with the body of the connector: **the biggest mistake you can make is to have the cable inserted off-square, which would cause adjacent pins to short out.**
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-fpc-open.jpg"  width="480" />
+<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-fpc-open.jpg"  width="600" />
 </p>
 
 Note the depth of cable insertion, and the squareness of the cable's orientation relative to the connector body.
@@ -59,11 +59,11 @@ Note the depth of cable insertion, and the squareness of the cable's orientation
 Flip the dark brown tab on the back side of the FPC connector down again, to lock the cable in place. This is done by pressing down with your finger. 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-pushclose.jpg"  width="480" />
+<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-pushclose.jpg"  width="600" />
 </p>
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-cable-latchedclosed.jpg"  width="360" />
+<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-cable-latchedclosed.jpg"  width="480" />
 </p>
 
 Above is an image of a properly inserted and latched FPC debug cable.
@@ -78,7 +78,7 @@ Follow the disassembly instructions in reverse order:
 * Add the six bezel screws
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-finished-cable.jpg"  width="360" />
+<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-finished-cable.jpg"  width="600" />
 </p>
 
 Above is what the cable will look like, once it is installed.
@@ -88,7 +88,7 @@ Above is what the cable will look like, once it is installed.
 Attach the Debug HAT to the Raspberry Pi as shown below. The image below assumes you have a Model B, if you have a Model A, check the pin 1 alignment. 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-pi-orientation.jpg"  width="480" />
+<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-pi-orientation.jpg"  width="600" />
 </p>
 
 If you purchased your device via Crowd Supply, some mounting hardware for the Pi HAT is included, consisting of nylon screws and standoffs. It's recommended you use the mounting kit to at least prop up the far edge of the Debug HAT, to relieve strain on the connectors.
@@ -100,7 +100,7 @@ Attach the Precursor to the FPC connector labelled "JTAG Debug" on the Pi HAT, a
 3. Press down on the dark brown tab on the FPC connector.
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-pi-cable-inserted.jpg"  width="480" />
+<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-pi-cable-inserted.jpg"  width="600" />
 </p>
 
 Above shows the finally assembled cable into the HAT.
@@ -121,13 +121,13 @@ If you need to carry around your Precursor device with the cable installed, you 
 First, add a piece of non-conductive tape to the back of your device, roughly where the exposed metal ends of the cable will touch the back of the device when folded over. 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-cable-storage1.jpg"  width="360" />
+<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-cable-storage1.jpg"  width="600" />
 </p>
 
 Second, add a second piece of tape to hold the cable in place. This double-tape sandwich both products the conductive ends of the cable while ensuring there is no chance of accidental shorts against the metal back side of the case. 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-cable-storage2.jpg"  width="360" />
+<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/updating/updating-cable-storage2.jpg"  width="600" />
 </p>
 
 Note that if you have UART key injection turned on, you can get spurious characters showing up on your screen due to stray electrical fields interacting with the length of the cable. This feature [can be disabled in software](https://ci.betrusted.io/betrusted-soc/doc/keyinject.html). 
