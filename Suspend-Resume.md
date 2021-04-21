@@ -8,6 +8,7 @@ So what you have  to do is set MSTATUS such that when you return from an interru
 
 This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-core/blob/master/loader/src/main.rs#L1095-L1110
 
+Suspend process
 1. Suspend request
 1. Callbacks to all suspend subscribers to check if suspendable
 1. Stop thread scheduler
@@ -15,6 +16,7 @@ This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-co
 1. Set clean suspend marker
 1. Power off
 
+Resume process
 1. Power on
 1. Check if clean suspend marker; if no, do cold boot. Either way, zero out the marker.
 1. Load HW state
