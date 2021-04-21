@@ -8,7 +8,8 @@ So what you have  to do is set MSTATUS such that when you return from an interru
 
 This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-core/blob/master/loader/src/main.rs#L1095-L1110
 
-Suspend process
+## Strawman Process
+### Suspend process
 1. Suspend request to `susres` server
 1. Callbacks to all suspend subscribers to prep for suspend
 1. Suspend subscribers handle the suspend request per their own implementation, but at a minimum they all guarantee this behavior:
@@ -22,7 +23,7 @@ Suspend process
 1. Send the power-off command.
 1. busy-wait
 
-Resume process
+### Resume process
 1. Power on
 1. Check if clean suspend marker; if no, do cold boot. Either way, zero out the marker.
 1. Restore MMU state
@@ -32,7 +33,7 @@ Resume process
 1. All the blocking scalars from the `SuspendReady` call are unblocked. This allows thread execution to resume, at which point servers restore their hardware registers.
 1. Execution resumes as normal.
 
-Peripherals that could delay suspend:
+## Peripherals that could delay suspend
 * I2C - split transactions in progress
 * Audio - currently playing audio buffer
 * Engine25519 - currently computing, plus microcode/computation state
