@@ -25,6 +25,8 @@ fn susres_handler() {
 }
 ```
 
+It's quite likely that the `susres` server will live in the `ticktimer_server`s process space, so that it can directly access the ticktimer registers and ensure that system time is precisely kept between suspend and resume operations. A strong assumption was made about the monotonicity of the ticktimer (it's a 64-bit milliseconds counter, so in practice it will never roll over), and so by domiciling the `susres` server in the ticktimer we can get fine-grained accuracy on the `ticktimer` state without having to do funny games with inter-process thread scheduling.
+
 ### Suspend process
 1. Suspend request to `susres` server
 1. Callbacks to all suspend subscribers to prep for suspend
