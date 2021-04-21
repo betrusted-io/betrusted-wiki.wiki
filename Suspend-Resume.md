@@ -9,6 +9,10 @@ So what you have  to do is set MSTATUS such that when you return from an interru
 This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-core/blob/master/loader/src/main.rs#L1095-L1110
 
 ## Strawman Process
+It's assumed that there is a process called the `susres` server which coordinates suspend/resume.
+
+The process has a thread that runs an `execution_gate` server. This is a unique SID whose sole purpose is to receive blocking scalars, and block until a resume happens. The "resume" state is coordinated by some `AtomicBool` value within the `susres` server.
+
 ### Suspend process
 1. Suspend request to `susres` server
 1. Callbacks to all suspend subscribers to prep for suspend
@@ -28,8 +32,8 @@ This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-co
 1. Check if clean suspend marker; if no, do cold boot. Either way, zero out the marker.
 1. Restore MMU state
 1. Flip the bit on the "resume" hardware register
-1. Resume kernel into TID/PID noted by the `susres` process. This hsould be the thread that is just polling a "resume" hardware register.
-1. The `execution_gate` server unblocks.
+1. Resume kernel into TID/PID noted by the `susres` process. This should be the thread that is just polling a "resume" hardware register.
+1. The `AtomicBool` that gates the `execution_gate` is flipped, thus unblocking the `execution_gate`
 1. All the blocking scalars from the `SuspendReady` call are unblocked. This allows thread execution to resume, at which point servers restore their hardware registers.
 1. Execution resumes as normal.
 
