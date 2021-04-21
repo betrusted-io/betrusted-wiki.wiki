@@ -13,6 +13,18 @@ It's assumed that there is a process called the `susres` server which coordinate
 
 The process has a thread that runs an `execution_gate` server. This is a unique SID whose sole purpose is to receive blocking scalars, and block until a resume happens. The "resume" state is coordinated by some `AtomicBool` value within the `susres` server.
 
+The `susres` server also owns a software interrupt. The interrupt handler has a structure like this:
+```Rust
+fn susres_handler() {
+   if !resume_register() {
+      shutdown_system();
+      loop {}
+   } else {
+      try_send_message(sus_main_cid, ResumeMessage);
+   }
+}
+```
+
 ### Suspend process
 1. Suspend request to `susres` server
 1. Callbacks to all suspend subscribers to prep for suspend
@@ -22,19 +34,16 @@ The process has a thread that runs an `execution_gate` server. This is a unique 
 * send a blocking scalar `SuspendReady` to the `susres` `execution_gate` server
 * the subscriber thread that owns the CSR page does not modify registers after the `SuspendReady` message is sent
 4. `susres` server waits until the sooner of all suspend subscribers indicating `SuspendReady` or a timeout; and records any unclean suspends
-1. If not already running, the `susres` server starts at thread that is just polling a "resume" hardware register. The PID/TID of this thread is noted in the resume record as the next PID/TID to run.
-1. `susres` server stops the OS thread scheduler timer from running, effectively locking it in as the only thread that can run
-1. Set clean suspend marker
-1. Send the power-off command.
-1. busy-wait
+1. `susres` server ensure the resume bit is cleared, and trips the interrupt to execute the `susres_handler()` noted above. This causes the kernel to save the last thread context and shut the system down somewhere in the interrupt handler.
 
 ### Resume process
 1. Power on
 1. Check if clean suspend marker; if no, do cold boot. Either way, zero out the marker.
 1. Restore MMU state
 1. Flip the bit on the "resume" hardware register
-1. Resume kernel into TID/PID noted by the `susres` process. This should be the thread that is just polling a "resume" hardware register.
-1. The `AtomicBool` that gates the `execution_gate` is flipped, thus unblocking the `execution_gate`
+1. Restore interrupt handler, and set the interrupt for the `susres_handler()`
+1. `susres_handler()` runs, and executes the resume arm, which sends a message to the `susres` server to resume
+1. The `susres` server gets the resume message, sets the `AtomicBool` that gates the `execution_gate` to ungate its execution
 1. All the blocking scalars from the `SuspendReady` call are unblocked. This allows thread execution to resume, at which point servers restore their hardware registers.
 1. Execution resumes as normal.
 
