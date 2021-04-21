@@ -50,6 +50,9 @@ It's quite likely that the `susres` server will live in the `ticktimer_server`s 
 1. Execution resumes as normal.
 
 ## Peripherals that could delay suspend
+
+This is an ad-hoc list of things that keep me up at night when I think about suspend/resume.
+
 * I2C - split transactions in progress
 * Audio - currently playing audio buffer
 * Engine25519 - currently computing, plus microcode/computation state
