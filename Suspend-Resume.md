@@ -17,7 +17,14 @@ fn susres_handler() {
 }
 ```
 
-It's quite likely that the `susres` server will live in the `ticktimer_server`s process space, so that it can directly access the ticktimer registers and ensure that system time is precisely kept between suspend and resume operations. A strong assumption was made about the monotonicity of the ticktimer (it's a 64-bit milliseconds counter, so in practice it will never roll over), and so by domiciling the `susres` server in the ticktimer we can get fine-grained accuracy on the `ticktimer` state without having to do funny games with inter-process thread scheduling.
+The `ticktimer` is augmented to split out some CSRs to a different virtual memory page, so that the `susres` server can manage the `ticktimer` state directly. This ensures that system time is precisely kept between suspend and resume operations. A strong assumption was made about the monotonicity of the ticktimer (it's a 64-bit milliseconds counter, so in practice it will never roll over), and so by allowing `susres` to manage the ticktimer, we can get fine-grained accuracy on the `ticktimer` state without having to do funny games with inter-process thread scheduling.
+
+The "clean suspend" marker is a page in RAM should contain at a minimum:
+* A random nonce
+* The `BtSeed` of the FPGA
+* A hash of the above
+
+The purpose of this marker is to make sure we don't try to resume from a "random" state of RAM. The potential failure mode we'd like to avoid is that we had a partial power-down, such that RAM state had decayed, but not sufficiently so to cause the hash check to fail. Thus for the "random nonce" perhaps we should fill most of the page with random data, under the theory that it becomes increasingly unlikely that we miss an actual power outage event as more bits are included in the hash check.
 
 ### Suspend process
 1. Suspend request to `susres` server
@@ -29,7 +36,7 @@ It's quite likely that the `susres` server will live in the `ticktimer_server`s 
 * the subscriber thread that owns the CSR page does not modify registers after the `SuspendReady` message is sent
 4. `susres` server waits until the sooner of all suspend subscribers indicating `SuspendReady` or a timeout.
 1. record if any hardware did not successfully suspend within the timeout
-1. set the "clean suspend" record in RAM. Note that this record should be derived from `BtSeed` as well, so we can catch if the FPGA image has updated during the suspend (in which case we should have a clean boot).
+1. set the "clean suspend" marker in RAM. Note that this record should be derived from `BtSeed` as well, so we can catch if the FPGA image has updated during the suspend (in which case we should have a clean boot).
 1. `susres` server ensures the resume bit is cleared, and trips the interrupt to execute the `susres_handler()` noted above. This causes the kernel to save the last thread context and shut the system down somewhere in the interrupt handler.
 
 ### Resume process
