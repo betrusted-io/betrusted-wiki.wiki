@@ -27,8 +27,10 @@ It's quite likely that the `susres` server will live in the `ticktimer_server`s 
 * send a scalar to the `susres` server indicating it is ready for being suspended
 * send a blocking scalar `SuspendReady` to the `susres` `execution_gate` server
 * the subscriber thread that owns the CSR page does not modify registers after the `SuspendReady` message is sent
-4. `susres` server waits until the sooner of all suspend subscribers indicating `SuspendReady` or a timeout; and records any unclean suspends
-1. `susres` server ensure the resume bit is cleared, and trips the interrupt to execute the `susres_handler()` noted above. This causes the kernel to save the last thread context and shut the system down somewhere in the interrupt handler.
+4. `susres` server waits until the sooner of all suspend subscribers indicating `SuspendReady` or a timeout.
+1. record if any hardware did not successfully suspend within the timeout
+1. set the "clean suspend" record in RAM. Note that this record should be derived from `BtSeed` as well, so we can catch if the FPGA image has updated during the suspend (in which case we should have a clean boot).
+1. `susres` server ensures the resume bit is cleared, and trips the interrupt to execute the `susres_handler()` noted above. This causes the kernel to save the last thread context and shut the system down somewhere in the interrupt handler.
 
 ### Resume process
 1. Power on
