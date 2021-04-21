@@ -18,6 +18,7 @@ The process has a thread that runs an `execution_gate` server. This is a unique 
 1. Callbacks to all suspend subscribers to prep for suspend
 1. Suspend subscribers handle the suspend request per their own implementation, but at a minimum they all guarantee this behavior:
 * store hardware registers
+* send a scalar to the `susres` server indicating it is ready for being suspended
 * send a blocking scalar `SuspendReady` to the `susres` `execution_gate` server
 * the subscriber thread that owns the CSR page does not modify registers after the `SuspendReady` message is sent
 4. `susres` server waits until the sooner of all suspend subscribers indicating `SuspendReady` or a timeout; and records any unclean suspends
