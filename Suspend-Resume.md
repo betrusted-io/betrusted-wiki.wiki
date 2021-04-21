@@ -1,14 +1,6 @@
 Currently a bunch of unorganized notes trying to piece together the suspend/resume story.
 
-This is the meat of the code that enables the MMU, given that the tables have been set up already: https://github.com/betrusted-io/xous-core/blob/master/loader/src/asm.S#L26-L54
-
-With RISC-V, there are three modes: Machine, Supervisor, and User.
-Machine mode is always physical, Supervisor and User depend on the state of a bit in... I want to say MSTATUS.
-So what you have  to do is set MSTATUS such that when you return from an interrupt, it goes into Supervisor mode. You set the return-from-interrupt address to be the address of main. When that happens, the MMU gets enabled and you enter Supervisor mode.
-
-This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-core/blob/master/loader/src/main.rs#L1095-L1110
-
-## Strawman Process
+# Strawman Process
 It's assumed that there is a process called the `susres` server which coordinates suspend/resume.
 
 The process has a thread that runs an `execution_gate` server. This is a unique SID whose sole purpose is to receive blocking scalars, and block until a resume happens. The "resume" state is coordinated by some `AtomicBool` value within the `susres` server.
@@ -49,7 +41,17 @@ It's quite likely that the `susres` server will live in the `ticktimer_server`s 
 1. All the blocking scalars from the `SuspendReady` call are unblocked. This allows thread execution to resume, at which point servers restore their hardware registers.
 1. Execution resumes as normal.
 
-## Peripherals that could delay suspend
+# Low-Level Notes on Resume Preparation
+
+This is the meat of the code that enables the MMU, given that the tables have been set up already: https://github.com/betrusted-io/xous-core/blob/master/loader/src/asm.S#L26-L54
+
+With RISC-V, there are three modes: Machine, Supervisor, and User.
+Machine mode is always physical, Supervisor and User depend on the state of a bit in... I want to say MSTATUS.
+So what you have  to do is set MSTATUS such that when you return from an interrupt, it goes into Supervisor mode. You set the return-from-interrupt address to be the address of main. When that happens, the MMU gets enabled and you enter Supervisor mode.
+
+This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-core/blob/master/loader/src/main.rs#L1095-L1110
+
+# Peripherals that could delay suspend
 
 This is an ad-hoc list of things that keep me up at night when I think about suspend/resume.
 
