@@ -9,19 +9,28 @@ So what you have  to do is set MSTATUS such that when you return from an interru
 This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-core/blob/master/loader/src/main.rs#L1095-L1110
 
 Suspend process
-1. Suspend request
-1. Callbacks to all suspend subscribers to check if suspendable
-1. Stop thread scheduler
-1. Store HW state
+1. Suspend request to `susres` server
+1. Callbacks to all suspend subscribers to prep for suspend
+1. Suspend subscribers handle the suspend request per their own implementation, but at a minimum they all guarantee this behavior:
+* store hardware registers
+* send a blocking scalar `SuspendReady` to the `susres` `execution_gate` server
+* the subscriber thread that owns the CSR page does not modify registers after the `SuspendReady` message is sent
+4. `susres` server waits until the sooner of all suspend subscribers indicating `SuspendReady` or a timeout; and records any unclean suspends
+1. If not already running, the `susres` server starts at thread that is just polling a "resume" hardware register. The PID/TID of this thread is noted in the resume record as the next PID/TID to run.
+1. `susres` server stops the OS thread scheduler timer from running, effectively locking it in as the only thread that can run
 1. Set clean suspend marker
-1. Power off
+1. Send the power-off command.
+1. busy-wait
 
 Resume process
 1. Power on
 1. Check if clean suspend marker; if no, do cold boot. Either way, zero out the marker.
-1. Load HW state
-1. Resume thread scheduling
-1. Issue resume callbacks to resume subscribers
+1. Restore MMU state
+1. Flip the bit on the "resume" hardware register
+1. Resume kernel into TID/PID noted by the `susres` process. This hsould be the thread that is just polling a "resume" hardware register.
+1. The `execution_gate` server unblocks.
+1. All the blocking scalars from the `SuspendReady` call are unblocked. This allows thread execution to resume, at which point servers restore their hardware registers.
+1. Execution resumes as normal.
 
 Peripherals that could delay suspend:
 * I2C - split transactions in progress
