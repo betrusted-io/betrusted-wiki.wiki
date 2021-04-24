@@ -64,11 +64,10 @@ This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-co
 
 ... and who is responsible for saving and restoring them.
 
- x0-x31: stored on trap [kernel/asm.S](https://github.com/betrusted-io/xous-core/blob/3522e0ad5618e050da50eb5a87152ed7cc836944/kernel/src/asm.S#L51), manageed by [kernel/riscv/process.rs](https://github.com/betrusted-io/xous-core/blob/3522e0ad5618e050da50eb5a87152ed7cc836944/kernel/src/arch/riscv/process.rs#L335)
- sie:
- sim:
- satp:
-
+* x0-x31: stored on trap [kernel/asm.S](https://github.com/betrusted-io/xous-core/blob/3522e0ad5618e050da50eb5a87152ed7cc836944/kernel/src/asm.S#L51), manageed by [kernel/riscv/process.rs](https://github.com/betrusted-io/xous-core/blob/3522e0ad5618e050da50eb5a87152ed7cc836944/kernel/src/arch/riscv/process.rs#L335)
+* sie:
+* sim:
+* satp:
 
 
 # Peripherals that could delay suspend
