@@ -88,7 +88,7 @@ The "sstatus" registers are maintained by the kernel, and do not need an explici
 These need to be restored by the loader, prior to Xous resume:
 * 0x180: satp
 * 0x9c0: _zz_258_ -> [masks externalAinterruptArray_regNext](https://github.com/betrusted-io/pythondata-cpu-vexriscv/blob/82c3373af0c43241a0c43fea2e95e47d4c84556d/pythondata_cpu_vexriscv/verilog/VexRiscv_BetrustedSoC.v#L7675-L7678) for supervisor mode -> SIM
-* 0x344, 0x144 (true alias): sip
+* 0x344, 0x144 (true alias): sip - read prior to handling an interrupt. Does not seem to side-effect clearing the bit. No explicit restore is required, just need to trigger the resume software interrupt and the normal mechanisms should "do the right thing".
 * 0x104: sie - [static values](https://github.com/betrusted-io/xous-core/blob/33e89201c1017be726d6ef95227706583d8c2892/kernel/src/arch/riscv.rs#L22-L23) loaded in
 * In addition, the loader should block until the TRNG kernel port shows availability of data; then the first entry should be read and discarded as it is an invalid pipeline value.
 
