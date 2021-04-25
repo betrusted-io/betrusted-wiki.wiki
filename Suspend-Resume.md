@@ -60,15 +60,31 @@ So what you have  to do is set MSTATUS such that when you return from an interru
 
 This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-core/blob/master/loader/src/main.rs#L1095-L1110
 
-## RISC-V architectural registers
+## VexRISCV CPU registers
 
 ... and who is responsible for saving and restoring them.
 
-* x0-x31: stored on trap [kernel/asm.S](https://github.com/betrusted-io/xous-core/blob/3522e0ad5618e050da50eb5a87152ed7cc836944/kernel/src/asm.S#L51), manageed by [kernel/riscv/process.rs](https://github.com/betrusted-io/xous-core/blob/3522e0ad5618e050da50eb5a87152ed7cc836944/kernel/src/arch/riscv/process.rs#L335)
+### Architectural
+* x0-x31 + pc: stored on trap [kernel/asm.S](https://github.com/betrusted-io/xous-core/blob/3522e0ad5618e050da50eb5a87152ed7cc836944/kernel/src/asm.S#L51), manageed by [kernel/riscv/process.rs](https://github.com/betrusted-io/xous-core/blob/3522e0ad5618e050da50eb5a87152ed7cc836944/kernel/src/arch/riscv/process.rs#L335)
 * f0-f31: not implemented
-* sie:
-* sim:
-* satp:
+
+### Machine CSR
+
+Let's work back from the source code to figure out what we _can_ affect in a "restore" context.
+Here is a map of writable CSRs on the VexRiscV (as read out of [the source code](https://github.com/betrusted-io/pythondata-cpu-vexriscv/blob/82c3373af0c43241a0c43fea2e95e47d4c84556d/pythondata_cpu_vexriscv/verilog/VexRiscv_BetrustedSoC.v#L8196-L8339)):
+
+writable CSRs on the vexriscv (as read out of the source code)
+* 0xBC0: _zz_256_ -> [masks externalInteruptArray_regNext](https://github.com/betrusted-io/pythondata-cpu-vexriscv/blob/82c3373af0c43241a0c43fea2e95e47d4c84556d/pythondata_cpu_vexriscv/verilog/VexRiscv_BetrustedSoC.v#L7675-L7678) for machine mone -> MIM
+* 0x300: mstatus/sstatus/status
+* 0x303: mideleg
+* 0x9c0: _zz_258_ -> [masks externalAinterruptArray_regNext](https://github.com/betrusted-io/pythondata-cpu-vexriscv/blob/82c3373af0c43241a0c43fea2e95e47d4c84556d/pythondata_cpu_vexriscv/verilog/VexRiscv_BetrustedSoC.v#L7675-L7678) for supervisor mode -> SIM
+* 0x100: sstatus/status
+* 0x302: medeleg
+* 0x344: sip
+* 0x180: satp
+* 0x144: sip
+* 0x304: mie/sie
+* 0x104: sie
 
 
 # Peripherals that could delay suspend
