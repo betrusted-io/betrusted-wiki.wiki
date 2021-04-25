@@ -71,9 +71,10 @@ This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-co
 ### Machine CSR
 
 Let's work back from the source code to figure out what we _can_ affect in a "restore" context.
-Here is a map of writable CSRs on the VexRiscV (as read out of [the source code](https://github.com/betrusted-io/pythondata-cpu-vexriscv/blob/82c3373af0c43241a0c43fea2e95e47d4c84556d/pythondata_cpu_vexriscv/verilog/VexRiscv_BetrustedSoC.v#L8196-L8339)):
+Here is a map of writable CSRs on the VexRiscV (as read out of [the source code](https://github.com/betrusted-io/pythondata-cpu-vexriscv/blob/82c3373af0c43241a0c43fea2e95e47d4c84556d/pythondata_cpu_vexriscv/verilog/VexRiscv_BetrustedSoC.v#L8196-L8339) [these aren't analyzed yet](https://github.com/betrusted-io/pythondata-cpu-vexriscv/blob/82c3373af0c43241a0c43fea2e95e47d4c84556d/pythondata_cpu_vexriscv/verilog/VexRiscv_BetrustedSoC.v#L8847-L8943)):
 
-**Writable CSRs on the vexriscv (as read out of the source code)**
+**Writable CSRs on the vexriscv**
+
 These are not used by Xous, because Xous does not use machine mode:
 * 0xBC0: _zz_256_ -> [masks externalInteruptArray_regNext](https://github.com/betrusted-io/pythondata-cpu-vexriscv/blob/82c3373af0c43241a0c43fea2e95e47d4c84556d/pythondata_cpu_vexriscv/verilog/VexRiscv_BetrustedSoC.v#L7675-L7678) for machine mone -> MIM
 * 0x303: mideleg
