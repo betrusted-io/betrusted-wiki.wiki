@@ -73,19 +73,22 @@ This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-co
 Let's work back from the source code to figure out what we _can_ affect in a "restore" context.
 Here is a map of writable CSRs on the VexRiscV (as read out of [the source code](https://github.com/betrusted-io/pythondata-cpu-vexriscv/blob/82c3373af0c43241a0c43fea2e95e47d4c84556d/pythondata_cpu_vexriscv/verilog/VexRiscv_BetrustedSoC.v#L8196-L8339)):
 
-writable CSRs on the vexriscv (as read out of the source code)
+**Writable CSRs on the vexriscv (as read out of the source code)**
+These are not used by Xous, because Xous does not use machine mode:
 * 0xBC0: _zz_256_ -> [masks externalInteruptArray_regNext](https://github.com/betrusted-io/pythondata-cpu-vexriscv/blob/82c3373af0c43241a0c43fea2e95e47d4c84556d/pythondata_cpu_vexriscv/verilog/VexRiscv_BetrustedSoC.v#L7675-L7678) for machine mone -> MIM
-* 0x300: mstatus/sstatus/status
 * 0x303: mideleg
-* 0x9c0: _zz_258_ -> [masks externalAinterruptArray_regNext](https://github.com/betrusted-io/pythondata-cpu-vexriscv/blob/82c3373af0c43241a0c43fea2e95e47d4c84556d/pythondata_cpu_vexriscv/verilog/VexRiscv_BetrustedSoC.v#L7675-L7678) for supervisor mode -> SIM
-* 0x100: sstatus/status
 * 0x302: medeleg
-* 0x344: sip
-* 0x180: satp
-* 0x144: sip
-* 0x304: mie/sie
-* 0x104: sie
+* 0x304: can write both mie/sie; 0x104 (sie) used by Xous
 
+The "sstatus" registers are maintained by the kernel, and do not need an explicit "restore":
+* 0x300: mstatus/sstatus/status
+* 0x100: sstatus/status
+
+These need to be restored by the loader, prior to Xous resume:
+* 0x180: satp
+* 0x9c0: _zz_258_ -> [masks externalAinterruptArray_regNext](https://github.com/betrusted-io/pythondata-cpu-vexriscv/blob/82c3373af0c43241a0c43fea2e95e47d4c84556d/pythondata_cpu_vexriscv/verilog/VexRiscv_BetrustedSoC.v#L7675-L7678) for supervisor mode -> SIM
+* 0x344, 0x144 (true alias): sip
+* 0x104: sie
 
 # Peripherals that could delay suspend
 
