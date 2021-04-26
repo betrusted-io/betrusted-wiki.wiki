@@ -31,8 +31,8 @@ The purpose of this marker is to make sure we don't try to resume from a "random
 1. Callbacks to all suspend subscribers to prep for suspend
 1. Suspend subscribers handle the suspend request per their own implementation, but at a minimum they all guarantee this behavior:
 * store hardware registers
-* send a scalar to the `susres` server indicating it is ready for being suspended
-* send a blocking scalar `SuspendReady` to the `susres` `execution_gate` server
+* send a `SuspendReady` scalar to the `susres` server indicating it is ready for being suspended
+* send a blocking scalar `SuspendNow` to the `susres` `execution_gate` server
 * the subscriber thread that owns the CSR page does not modify registers after the `SuspendReady` message is sent
 4. `susres` server waits until the sooner of all suspend subscribers indicating `SuspendReady` or a timeout.
 1. record if any hardware did not successfully suspend within the timeout
