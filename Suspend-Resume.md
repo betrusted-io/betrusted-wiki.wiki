@@ -44,6 +44,7 @@ The purpose of this marker is to make sure we don't try to resume from a "random
 1. Check if clean suspend marker; if no, do cold boot. Either way, zero out the marker.
 1. Restore MMU state
 1. Flip the bit on the "resume" hardware register
+1. Flip the "paused" bit on the SUSRES ticktimer override
 1. Restore interrupt handler, and set the interrupt for the `susres_handler()`
 1. `susres_handler()` runs, and executes the resume arm, which sends a message to the `susres` server to resume
 1. The `susres` server gets the resume message, sets the `AtomicBool` that gates the `execution_gate` to ungate its execution
