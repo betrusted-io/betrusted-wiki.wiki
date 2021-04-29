@@ -14,7 +14,8 @@ the server, one for actual hardware, and one for emulation ("hosted mode"). The 
 which touches the hardware CSRs will need to allocate a `RegManager` structure, which is the backing
 storage for the hardware CSRs. The structure takes a parameter that specifies the number of registers
 or bitfields that need to be backed up. As a rough initial guess, a `_NUMREGS` constant is generated
-by the UTRA which is the number of registers in the CSR. Once the code is stabilized, this can be trimmed
+by the UTRA which is the number of registers in the CSR (don't forget to wrap it in curly braces so
+Rust knows it's a `const_generic` and not a type). Once the code is stabilized, this can be trimmed
 down. If too few entries are allocated, the manager will respond with a panic when trying to push
 the register that can't fit.
 * All CSRs that need backing should be added to the `RegManager` structure using a `.push()` method.
