@@ -1,6 +1,49 @@
-Currently a bunch of unorganized notes trying to piece together the suspend/resume story.
+# Supporting Suspend Resume
+The main SRAM for Precursor is battery-backed, and is persistent even when the SoC is fully
+powered down.
 
-# Strawman Process
+Therefore, not all servers need to be aware of suspend/resume: only servers which store state in
+volatile hardware registers or RAM require coordination. Thus, most "application-level" 
+servers will be unaware of suspend/resume, as their state is stored in non-volatile memory.
+
+Hardware servers which need to store volatile state (e.g. CSR configurations) will need to do
+the following:
+
+* Most hardware-facing servers have an `implementation` block which allows for two different views of
+the server, one for actual hardware, and one for emulation ("hosted mode"). The `implementation` block
+which touches the hardware CSRs will need to allocate a `RegManager` structure, which is the backing
+storage for the hardware CSRs. The structure takes a parameter that specifies the number of registers
+or bitfields that need to be backed up. As a rough initial guess, a `_NUMREGS` constant is generated
+by the UTRA which is the number of registers in the CSR. Once the code is stabilized, this can be trimmed
+down. If too few entries are allocated, the manager will respond with a panic when trying to push
+the register that can't fit.
+* All CSRs that need backing should be added to the `RegManager` structure using a `.push()` method.
+The `.push()` method takes as an argument the `Register` or `Field` you wish to store.
+* A pair of methods should be added to the `implementation` block that correspond to a `suspend` or a
+`resume` operation. In the simplest case, these methods simply call the `.suspend()` or `.resume()`
+auto-traits on the `RegManager` structure.
+* An `Opcode` should be added to the server's API for a Suspend callback. By convention, we name the
+Opcode `SuspendResume`
+* In the initialization routine, the server will allocate a `Susres` object, and call `.hook_suspend_callback()`
+on the object, handing it a local connection `CID` for the incoming `SuspendResume` message
+* In the main loop, the `SuspendResume` opcode should be handled. This is the general form of the handler:
+```Rust
+            Some(api::Opcode::SuspendResume) => xous::msg_scalar_unpack!(msg, token, _, _, _, {
+                implementation.suspend();
+                susres.suspend_until_resume(token).expect("couldn't execute suspend/resume");
+                implementation.resume();
+            }),
+```
+
+That's it. From the server's standpoint, when a `SuspendResume` message comes in, it comes with a `token`
+which is used to help the suspend/resume manager tally who is ready for the suspend operation. 
+The `suspend_until_resume()` call looks like it does nothing, but in fact it blocks execution
+until the system powers down. On power-up, the system resumes execution within the routine, and
+then returns back to the hardware server, which is why the `.resume()` call is the next method to
+be invoked.
+
+
+# Internal Process Overview
 It's assumed that there is a process called the `susres` server which coordinates suspend/resume.
 
 The process has a thread that runs an `execution_gate` server. This is a unique SID whose sole purpose is to receive blocking scalars, and block until a resume happens. The "resume" state is coordinated by some `AtomicBool` value within the `susres` server.
