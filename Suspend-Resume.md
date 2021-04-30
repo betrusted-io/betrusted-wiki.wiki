@@ -71,26 +71,31 @@ The "clean suspend" marker is a page in RAM should contain at a minimum:
 The purpose of this marker is to make sure we don't try to resume from a "random" state of RAM. The potential failure mode we'd like to avoid is that we had a partial power-down, such that RAM state had decayed, but not sufficiently so to cause the hash check to fail. Thus for the "random nonce" perhaps we should fill most of the page with random data, under the theory that it becomes increasingly unlikely that we miss an actual power outage event as more bits are included in the hash check.
 
 ### Suspend process
-1. Suspend request to `susres` server
+0. During the first boot, a copy of the kernel's computed arguments are kept in the loader page, and the loader page is mapped as used, preventing it from being overwritten in Xous.
+1. A Suspend request is sent to the `susres` server
 1. Callbacks to all suspend subscribers to prep for suspend
 1. Suspend subscribers handle the suspend request per their own implementation, but at a minimum they all guarantee this behavior:
 * store hardware registers
 * send a `SuspendReady` scalar to the `susres` server indicating it is ready for being suspended
 * send a blocking scalar `SuspendingNow` to the `susres` `execution_gate` server
-* the subscriber thread that owns the CSR page does not modify registers after the `SuspendReady` message is sent
+* the subscriber thread that owns the CSR page does not modify registers after the `SuspendReady` message is sent (this may include disabling any interrupt handlers by setting `EV_EVENT` to 0)
 4. `susres` server waits until the sooner of all suspend subscribers indicating `SuspendReady` or a timeout.
 1. record if any hardware did not successfully suspend within the timeout
 1. set the "clean suspend" marker in RAM. Note that this record should be derived from `BtSeed` as well, so we can catch if the FPGA image has updated during the suspend (in which case we should have a clean boot).
-1. `susres` server ensures the resume bit is cleared, and trips the interrupt to execute the `susres_handler()` noted above. This causes the kernel to save the last thread context and shut the system down somewhere in the interrupt handler.
+1. note the PID of the `susres` server in the "clean suspend" marker, so we know which process to resume into.
+1. `susres` server ensures the resume bit is cleared, and trips the interrupt to execute the `susres_handler()` noted above. This causes the kernel to save the last thread context and shut the system down somewhere inside the interrupt handler.
 
 ### Resume process
-1. Power on
-1. Check if clean suspend marker; if no, do cold boot. Either way, zero out the marker.
-1. Restore MMU state
-1. Flip the bit on the "resume" hardware register
-1. Flip the "paused" bit on the SUSRES ticktimer override
-1. Restore interrupt handler, and set the interrupt for the `susres_handler()`
-1. `susres_handler()` runs, and executes the resume arm, which sends a message to the `susres` server to resume
+1. Power on, parse kernel args to figure out how big RAM is, etc.
+1. Check if clean suspend marker; if no, do cold boot. Either way, zero out the marker. If yes, extract the `susres` PID.
+1. Re-initialize kernel peripherals (e.g. TRNG)
+1. Note if we had a clean suspend in the `susres` register, setup the resume interrupt, and trigger it (but interrupts are still masked -- we will handle this later)
+1. Flip the bit on the "resume" hardware `susres` register; ensure the ticktimer is paused so the user-space code can reload it right away.
+1. Reload the backup kernel arguments; patch the PID of `susres` server into SATP.
+1. Boot into the kernel with the resume argument set; the [asm.S post-amble](https://github.com/betrusted-io/xous-core/blob/bunnie-dev/loader/src/asm.S#L27) for the loader contains the code that sets up the SATP and brings us into virtual memory mode.
+1. A separate [asm.S pre-amble](https://github.com/betrusted-io/xous-core/blob/46fe3885dcd0830b1405aa7bc2a1b564fbd1a559/kernel/src/asm.S#L43) for the kernel checks the resume argument; if true, it sets up the system as if it were entering an interrupt context in the `susres` handler by setting the default stack pointer, enabling interrupts, and setting `scause` so an interrupt appears to be triggered.
+1. Jump to the interrupt dispatch routine in Xous, e.g. `_start_trap_rust`
+1. Xous enters the `susres` resume interrupt handler, but with the `resume` hardware bit set, causing it to pick the resume path.
 1. The `susres` server gets the resume message, sets the `AtomicBool` that gates the `execution_gate` to ungate its execution
 1. All the blocking scalars from the `SuspendReady` call are unblocked. This allows thread execution to resume, at which point servers restore their hardware registers.
 1. Execution resumes as normal.
