@@ -136,7 +136,7 @@ These need to be restored by the loader, prior to Xous resume:
 * 0x344, 0x144 (true alias): sip - read prior to handling an interrupt. Does not seem to side-effect clearing the bit. No explicit restore is required, just need to trigger the resume software interrupt and the normal mechanisms should "do the right thing".
 * 0x104: sie - [static values](https://github.com/betrusted-io/xous-core/blob/33e89201c1017be726d6ef95227706583d8c2892/kernel/src/arch/riscv.rs#L22-L23) loaded in
 * In addition, the loader should block until the TRNG kernel port shows availability of data; then the first entry should be read and discarded as it is an invalid pipeline value.
-* 0x105: stvec. This was not found in the code review, but this also needs to be setup properly.
+* 0x105: stvec. This was not found in the code review, but this also needs to be setup properly. This is statically mapped to `_start_trap`, and is necessary for the interrupt handler to return as it returns by triggering an "instruction page fault" (e.g. returning to a known "bad" instruction page, and using that mechanism as the dedicated return-from-interrupt handler)
 
 # Peripherals that could delay suspend
 
