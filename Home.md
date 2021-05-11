@@ -40,8 +40,8 @@
 * [COM](https://github.com/betrusted-io/betrusted-wiki/wiki/Embedded-Controller-(EC)-COM-Protocol) Protocol between the embedded controller (EC) and the main SoC
 
 ### Hardware Documentation
-* [SoC register set](https://ci.betrusted.io/betrusted-soc/doc/index.html) / [SoC Litex Design Source](https://github.com/betrusted-io/betrusted-soc/blob/master/betrusted_soc.py)
-* [EC register set](https://ci.betrusted.io/betrusted-ec/doc/) / [EC Litex Design Source](https://github.com/betrusted-io/betrusted-ec/blob/master/betrusted_ec.py)
+* [SoC register set](https://ci.betrusted.io/betrusted-soc/doc/index.html) / generated from [SoC Litex Design Source](https://github.com/betrusted-io/betrusted-soc/blob/master/betrusted_soc.py)
+* [EC register set](https://ci.betrusted.io/betrusted-ec/doc/) / generated from [EC Litex Design Source](https://github.com/betrusted-io/betrusted-ec/blob/master/betrusted_ec.py)
 * [Hardware design files](https://github.com/betrusted-io/betrusted-hardware) PDFs of schematics are in the "mainboard-*" directories
 
 ### Meta-Issues
