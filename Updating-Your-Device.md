@@ -150,6 +150,8 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
 
 The SoC FPGA can be updated directly by USB, while the EC FPGA requires a two-stage update which is mediated by the SoC FPGA. 
 
+If you are updating from Windows, you may have to install a USB driver for Precursor. This can be done by visiting [Zadig](https://zadig.akeo.ie/). Download the application, and run it with the Precursor device plugged in. Select "Precursor PVT2", and the default should be "WinUSB" as the driver, and hit "install". The process will take a couple minutes, and then `wishbone-tool` should work.
+
 ## Updating the SoC FPGA
 
 There are two components to the SoC FPGA: the gateware, and the firmware. The gateware is the FPGA bitstream itself. Re-imaging this can radically reshape the capabilities of your device, and also brick it if you do it wrong. The good news is that the gateware is not "execute in place" (XIP), in that you can update the gateware image, and it will not affect the current FPGA's operation until your next reboot. Thus if you botch the update, as long as you don't cold boot the device you can try to redo the update. On the other hand, the firmware is XIP; because you are changing "live" code, in order to update it the CPU is effectively halted and rebooted after the update. The good news is that the USB update process is entirely done using the FPGA. So long as the firmware hasn't crashed the Wishbone bus controller, you can redo the firmware update.
