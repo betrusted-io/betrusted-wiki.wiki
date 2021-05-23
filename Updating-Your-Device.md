@@ -247,11 +247,13 @@ Note that after you have flashed the gateware, **you need to insert a paperclip 
 
 ## Updating the EC FPGA
 
+EC Updates are done by Xous. However, the firmware itself needs to be staged into the Precursor device so that Xous may perform the update.
+
 1. Clone the [xous-core](https://github.com/betrusted-io/xous-core/) repo. Change into the repository's root directory.
 1. Install `usb_update.py` by following the instructions above.
 1. [Optional] build your firmware from scratch by running `cargo xtask hw-image`. This will overwrite the pre-built binaries in the `precursors` directory.
 1. Plug your device into your computer via USB. 
-1. Load your firmware into the staging area for Xous by running `cargo xtask update`.
+1. Stage the new firmware for Xous by running `cargo xtask stage-fw` and/or `cargo xtask stage-wf200`.
 1. *On the Precursor device* (not the host), type `ecup all` if you want to update everything, `ecup fw` to just update the firmware, and `ecup gw` if you just want to update the gateware. The update takes ~1 minute to do the "all". `ecup wf200` will update the WF200 firmware blob.
 1. Once you have burned the new EC firmware, you need to issue the `ecup reset` command on the Precursor device to reset the EC and get the code and gateware to load. 
 
