@@ -1,6 +1,6 @@
 There are two methods for doing an update: [Failsafe](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#failsafe-method) and [USB](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#usb-method).
 
-As of April 2021, Failsafe is the only stable method for updates. USB updates work, but they require you to know what you're doing, and there are numerous ways for you to shoot yourself in the foot doing them.
+As of May 2021, Failsafe is the only stable method for updates. We are starting to roll out a USB-based updated method, but it should be considered Beta.
 
 There are two FPGAs inside Precursor, each with different update paths. Read [this guide](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) or click on the overview block diagram below to understand the technical details of the update paths. 
 
@@ -146,38 +146,113 @@ Note that if you have UART key injection turned on, you can get spurious charact
 
 
 # USB Method
-Precursor supports firmware updates over USB, assuming you have not spoiled the base FPGA and firmware images (if you have, see the "Failsafe Method"). This method is preferred for end users and will stabilize/improve over time.
+Precursor supports firmware updates over USB, assuming you have not spoiled the base FPGA and firmware images (if you have, see the "Failsafe Method"). This method is preferred for end users and is currently in Beta.
 
 The SoC FPGA can be updated directly by USB, while the EC FPGA requires a two-stage update which is mediated by the SoC FPGA. 
 
-If you are updating from Windows, you may have to install a USB driver for Precursor. This can be done by visiting [Zadig](https://zadig.akeo.ie/). Download the application, and run it with the Precursor device plugged in. Select "Precursor PVT2", and the default should be "WinUSB" as the driver, and hit "install". The process will take a couple minutes, and then `wishbone-tool` should work.
+There are two components to the SoC FPGA: the gateware, and the firmware. The gateware is the FPGA bitstream itself. Re-imaging this can radically reshape the capabilities of your device, and also brick it if you do it wrong. 
+
+The good news is that the gateware is not "execute in place" (XIP), so a botched gateware update will not take hold until your next cold boot (e.g. pushing paperclip into the hole on the right hand side, issuing a cold boot command, or the battery dying altogether). Since the USB update process is coordinated entirely by hardware inside the FPGA, so long as the firmware hasn't crashed the Wishbone bus controller, you can redo a botched firmware update. Note that if your device is not responding over USB, it's more likely that you need to unplug and replug it back in to re-enumerate, rather than do a cold boot!
+
+## `usb_update.py`
+Maintainer's note: this is a mirror of the README.md file found in [betrusted-ec](https://github.com/betrusted-io/betrusted-ec/tools/README.md). This is not the master copy and may be stale.
+
+`usb_update.py` is the script for copying firmware packages from a host onto a Precursor device. It can be found in the `tools` directory of both the [betrusted-ec](https://github.com/betrusted-io/betrusted-ec) and [xous-core](https://github.com/betrusted-io/xous-core) repos.
+
+### Installation: Linux (Ubuntu/Debian)
+
+* `sudo pip3 install pyusb progressbar2` (you need `pyusb` and `progressbar2` in the sudo environment)
+* you probably need to run as `sudo`: `sudo ./usb_update.py [args]` to access the USB port; add the appropriate command line arguments
+
+If you don't like/can't use `sudo`, I hear something involving udev can solve this problem, but I've never been able to get it to work. If someone can contribute a simple, robust cross-distro guide to USB `udev` rules that ages well, I'm guessing the Internet would appreciate it.
+
+### Installation: Windows 10
+
+* You will need to install python3 from the Windows App store
+* Run `pip3 install pyusb progressbar2 [args]` from a Powershell
+* use [zadig](https://zadig.akeo.ie/) to remap `Precursor pvt2`'s Windows driver to `libusb-win32`
+* Run `python3 .\usb_update.py [args]` from a Powershell; elevated privs are not necessary after using `zadig`.
+
+![zadig screenshot](https://raw.githubusercontent.com/betrusted-io/betrusted-ec/master/tools/zadig.png)
+
+### Installation: iOS
+
+We have no experience with iOS, nor do we own any modern Apple machines. In short, we have no idea
+how to iOS.
+
+I hear it's popular with the cool kids in Silicon Valley. If someone can contribute a guide that'd be great.
+
+### Performance Note
+
+Systems using an AMD Ryzen chipset run about 5x
+slower than others (e.g. Raspberry Pi, Intel chipsets). This holds true across Linux/Windows OS. The
+effect has been confirmed on both B450 and B550 Socket AM4 motherboards. It seems to be linked with
+full-speed packet rates being throttled on AMD motherboards by the chipset, but TBD. Write speed is
+~8.5kiB/s on AMD, vs ~44kiB/s on Raspberry Pi.
+
+### Usage
+
+`usb_update.py` works with Precursor devices that have Xous 0.8 or 0.9. Later releases may work,
+but check the release notes.
+
+The updater encodes the offsets of every binary location in the script. When these locations shift,
+then the updater script should no longer be used for a given Precursor revision.
+
+```
+usage: usb_update.py [-h] [-s [SoC gateware file]] [-l [loader file]] [-k [kernel file]] [-e [EC gateware package]]
+                     [-w [WF200 firmware package]] [--peek ADDR] [--poke ADDR DATA] [--check-poke] [--config]
+
+Update/upload to a Precursor device running Xous 0.8/0.9
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -s [SoC gateware file], --soc [SoC gateware file]
+                        SoC gateware
+  -l [loader file], --loader [loader file]
+                        Loader
+  -k [kernel file], --kernel [kernel file]
+                        Kernel
+  -e [EC gateware package], --ec [EC gateware package]
+                        EC gateware
+  -w [WF200 firmware package], --wf200 [WF200 firmware package]
+                        WF200 firmware
+  --peek ADDR           Inspect an address
+  --poke ADDR DATA      Write to an address
+  --check-poke          Read data before and after the poke
+  --config              Print the descriptor
+```
+
+### Debugging
+You can try reading the first word out of the ROM to see if `usb_update.py` is working correctly.
+It's located at 0x20000000, and it's always `0x665599aa` (this is the Xilinx FPGA bitstream sync word),
+as follows:
+
+```
+% python3 ./usb_update.py --peek 0x20000000
+0x665599aa
+```
+
+Linux users can use `lsusb` to see a device with an entry similar to `Bus 003 Device 071: ID 1209:5bf0 InterBiometrics` to confirm it's plugged in and working correctly.
 
 ## Updating the SoC FPGA
 
-There are two components to the SoC FPGA: the gateware, and the firmware. The gateware is the FPGA bitstream itself. Re-imaging this can radically reshape the capabilities of your device, and also brick it if you do it wrong. The good news is that the gateware is not "execute in place" (XIP), in that you can update the gateware image, and it will not affect the current FPGA's operation until your next reboot. Thus if you botch the update, as long as you don't cold boot the device you can try to redo the update. On the other hand, the firmware is XIP; because you are changing "live" code, in order to update it the CPU is effectively halted and rebooted after the update. The good news is that the USB update process is entirely done using the FPGA. So long as the firmware hasn't crashed the Wishbone bus controller, you can redo the firmware update.
-
-**Assumption**: you've got https://github.com/betrusted-io/betrusted-soc cloned, and you can build the gateware or firmware as needed, so your problem is how do you get your build onto the device. In particular, you will need a copy of the `csr.csv` file that corresponds to the *current* version of the FPGA on your device. This file tells the flasher where the updating hardware exists in your current FPGA.
-
-**Compatibility**: these instructions have only been tested for Ubuntu Linux.
-
-1. Install (or build) `wishbone-tool`: https://wishbone-utils.readthedocs.io/en/latest/wishbone-tool/
-2. Plug your device into your computer via USB. Linux users can use `lsusb` to see a device with an entry similar to `Bus 003 Device 071: ID 1209:5bf0 InterBiometrics` to confirm it's plugged in and working correctly.
-3. To flash the firmware: `sudo wishbone-tool --csr-csv $CSR_CSV --load-name $KERNEL_IMAGE --load-address 0x500000 --load-flash`, where `$CSR_CSV` is a file typically found in `build/csr.csv`, and `$KERNEL_IMAGE` is the path to your firmware image. `csr.csv` must correspond to the *current* FPGA image on your device.
-4. To flash the gateware: `sudo wishbone-tool --csr-csv $CSR_CSV --load-name $FPGA_IMAGE --load-address 0x0 --load-flash`, where `$FPGA_IMAGE` is the path to the FPGA gateware. If you have burned encryption fuses on your FPGA, this gateware image may need to be encrypted to match the burned key (depending on how strict your security settings are). See https://github.com/betrusted-io/encrypt-bitstream-python for more details on bitstream encryption.
+1. Clone the [xous-core](https://github.com/betrusted-io/xous-core/) repo. Change into the repository's root directory.
+1. Install `usb_update.py` by following the instructions above.
+1. [Optional] build your firmware from scratch by running `cargo xtask hw-image`. This will overwrite the pre-built binaries in the `precursors` directory.
+1. Plug your device into your computer via USB. 
+1. Load your firmware by running `cargo xtask burn-kernel`, `cargo xtask burn-loader`, `cargo xtask burn-soc`. Use caution with `burn-soc`: this can hard-brick your system.
+1. **important** If you have burned encryption fuses on your FPGA, the SOC gateware image may need to be encrypted to match the burned key (depending on how strict your security settings are). As of now you must do this manually. See https://github.com/betrusted-io/encrypt-bitstream-python for more details on bitstream encryption. If you have never heard of encryption fuses on your FPGA, you can probably ignore this, unless someone set up your Precursor device for you.
 
 Note that after you have flashed the gateware, **you need to insert a paperclip into the hole on the right hand side of the device to load it into the FPGA**. Alternatively, if the new gateware didn't crash your existing firmware, you can issue commands to the EC to do the reboot cycle.
 
-Alternatively, you can use the "buildpush.sh" convenience script located in the `xous-core` repository's root, but this script is currently in flux and makes a lot of assumptions about the csr.csv file corresponding to the FPGA.
-
 ## Updating the EC FPGA
 
-**Assumption**: you've got https://github.com/betrusted-io/betrusted-ec cloned, and you can build the gateware or firmware as needed, so your problem is how do you get your build onto the device. You will also need to have your SoC running the validation firmware image for Precursor, as Xous does not yet have the functions built into it to do the update of the EC.
+1. Clone the [xous-core](https://github.com/betrusted-io/xous-core/) repo. Change into the repository's root directory.
+1. Install `usb_update.py` by following the instructions above.
+1. [Optional] build your firmware from scratch by running `cargo xtask hw-image`. This will overwrite the pre-built binaries in the `precursors` directory.
+1. Plug your device into your computer via USB. 
+1. Load your firmware into the staging area for Xous by running `cargo xtask update`.
+1. *On the Precursor device* (not the host), type `ecup all` if you want to update everything, `ecup fw` to just update the firmware, and `ecup gw` if you just want to update the gateware. The update takes ~1 minute to do the "all". `ecup wf200` will update the WF200 firmware blob.
+1. Once you have burned the new EC firmware, you need to issue the `ecup reset` command on the Precursor device to reset the EC and get the code and gateware to load. 
 
-1. Install (or build) `wishbone-tool`: https://wishbone-utils.readthedocs.io/en/latest/wishbone-tool/
-2. Plug your device into your computer via USB. Linux users can use `lsusb` to see a device with an entry similar to `Bus 003 Device 071: ID 1209:5bf0 InterBiometrics` to confirm it's plugged in and working correctly.
-3. Load the EC ROM image into the device RAM: `sudo wishbone-tool 0x40080000 --burst-source $EC_IMAGE` where `$EC_IMAGE` is the path to your fully-built EC image (typically called `bt-ec.bin`). This image is the concatenation of the gateware + firmware, and it's small enough and fast enough to upload that we always stage both.
-4. *On the Precursor device*, type `ecup all` if you want to update everything, `ecup fw` to just update the firmware, and `ecup gw` if you just want to update the gateware. The update takes ~1 minute to do the "all", and the UI will go a little staccato as the system locks out events to make the update process safer. **note** as of April 2021 this command has yet to be ported to Xous, but should arrive soon.
-5. Once you have burned the new FPGA image, you need to issue the `ecreset` command on the Precursor device to reset the EC and get the code and gateware to load. 
-
-Note that the EC is *not* XIP for either gateware or firmware, and so the reset is mandatory for any changes to show up. Also note that if you bork either the fw or gw for the EC, you may not be able to update it again, and you'll have to fall back to the Failsafe Method below to recover your device.
-
+Note that the EC is *not* XIP for either gateware or firmware, and so the reset is mandatory for any changes to show up. Also note that if you crash either the fw or gw update for the EC, you may not be able to update it again, and you'll have to fall back to the Failsafe Method to recover your device.
