@@ -247,7 +247,7 @@ Linux users can use `lsusb` to see a device with an entry similar to `Bus 003 De
 
 1. Clone the [xous-core](https://github.com/betrusted-io/xous-core/) repo. Change into the repository's root directory.
 1. Install `usb_update.py` by following the instructions above.
-1. [Optional] build your firmware from scratch by running `cargo xtask hw-image`. This will overwrite the pre-built binaries in the `precursors` directory.
+1. [Optional] build Xous from scratch by running `cargo xtask hw-image precursors/soc.svd`. This will overwrite the pre-built binaries in the `precursors` directory, based on the FPGA gateware version checked into the `xous-core` repo.
 1. Plug your device into your computer via USB. 
 1. Load your firmware by running `cargo xtask burn-kernel`, `cargo xtask burn-loader`, `cargo xtask burn-soc`. Use caution with `burn-soc`: this can hard-brick your system.
 1. **important** If you have burned encryption fuses on your FPGA, the SOC gateware image may need to be encrypted to match the burned key (depending on how strict your security settings are). As of now you must do this manually. See https://github.com/betrusted-io/encrypt-bitstream-python for more details on bitstream encryption. If you have never heard of encryption fuses on your FPGA, you can probably ignore this, unless someone set up your Precursor device for you.
