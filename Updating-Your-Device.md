@@ -167,7 +167,7 @@ Maintainer's note: this is a mirror of the README.md file found in [betrusted-ec
 In order to get `xtask` to work (it calls `usb_update.py`) you will need to add a udev rule. Under
 Ubuntu 18.04LTS, it looks something like this:
 
-1. Add a file called `99-precursor-usb.rules` to /etc/udev/rules.d/ with the following contents:
+1. Add a file called `99-precursor-usb.rules` to /etc/udev/rules.d/ with the following content as a single line terminated by a carriage return:
 `SUBSYSTEM=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="5bf0", GROUP="plugdev", TAG+="uaccess"`
 2. Run `sudo udevadm control --reload-rules`
 3. If the device was plugged in, you'll have to unplug it and plug it back in again for the new rules
