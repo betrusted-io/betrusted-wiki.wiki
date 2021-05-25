@@ -267,3 +267,8 @@ EC Updates are done by Xous. However, the firmware itself needs to be staged int
 1. Once you have burned the new EC firmware, you need to issue the `ecup reset` command on the Precursor device to reset the EC and get the code and gateware to load. 
 
 Note that the EC is *not* XIP for either gateware or firmware, and so the reset is mandatory for any changes to show up. Also note that if you crash either the fw or gw update for the EC, you may not be able to update it again, and you'll have to fall back to the Failsafe Method to recover your device.
+
+Click on the image below for a demo of what staging a firmware element might look like on an Ubuntu system:
+
+[![EC firmware staging demo](https://asciinema.org/a/nAWMMtN1IJuADpdOUnnVXamBq.png)](https://asciinema.org/a/nAWMMtN1IJuADpdOUnnVXamBq)
+
