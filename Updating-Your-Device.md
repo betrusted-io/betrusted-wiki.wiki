@@ -258,6 +258,8 @@ Note that after you have flashed the gateware, **you need to insert a paperclip 
 
 EC Updates are done by Xous. However, the firmware itself needs to be staged into the Precursor device so that Xous may perform the update.
 
+Therefore updates are a two-stage process. We refer to the host-to-Precursor copy as "staging", and the SoC-to-EC update as "updating".
+
 1. Clone the [xous-core](https://github.com/betrusted-io/xous-core/) repo. Change into the repository's root directory.
 1. Install `usb_update.py` by following the instructions above.
 1. [Optional] build your firmware from scratch by running `cargo xtask hw-image`. This will overwrite the pre-built binaries in the `precursors` directory.
@@ -268,7 +270,24 @@ EC Updates are done by Xous. However, the firmware itself needs to be staged int
 
 Note that the EC is *not* XIP for either gateware or firmware, and so the reset is mandatory for any changes to show up. Also note that if you crash either the fw or gw update for the EC, you may not be able to update it again, and you'll have to fall back to the Failsafe Method to recover your device.
 
-Click on the image below for a demo of what staging a firmware element might look like on an Ubuntu system:
+Click on the image below for a demo of what **staging** a firmware element might look like on an Ubuntu system:
+<p align="center">
+<a href="https://asciinema.org/a/nAWMMtN1IJuADpdOUnnVXamBq" title="EC staging demo"><img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/ec_staging.png" alt="Preview of EC staging" /></a>
+</p>
 
-[![EC firmware staging demo](https://asciinema.org/a/nAWMMtN1IJuADpdOUnnVXamBq.png)](https://asciinema.org/a/nAWMMtN1IJuADpdOUnnVXamBq)
+Watch the video below for how the actual firmware **update** happens on the Precursor device once the objects have been staged via USB:
+
+<p align="center">
+<a href="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/ec_update.mp4" title="EC update demo"><img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/ec_update.png" alt="Preview of EC updating" /></a>
+</p>
+
+### Debugging
+Note near the end of the video above, there is a brief glitch in the status bar, due to the EC reloading. This is normal; the glitch should last about 1-2 seconds.
+
+If the firmware update was unsuccessful, instead of a brief glitch, you would get a different number in the status bar. 
+ 
+* Gateware broken: something like "65536 -1%" prints in the status bar, as an unconfigured EC would just float the data line high and the SoC would interpret all 1's.
+* Firmware broken: something like "56797" might print on the status bar. This is 0xDDDD, which is the value sent by the SPI engine on the EC if the firmware doesn't load a response value in time. 
+
+In either case, you will have to plug in the debug cable and use the "Failsafe" method outlined on this page, because we rely upon a functional EC to update itself.
 
