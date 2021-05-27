@@ -27,6 +27,7 @@
 * [Startup Sequence](https://github.com/betrusted-io/xous-core/blob/master/docs/startup.md)
 * [Boot arguments](https://github.com/betrusted-io/xous-core/blob/master/docs/arguments.md)
 * [Loader](https://github.com/betrusted-io/xous-core/blob/master/loader/README.md) Stage 1 loader for the kernel
+* [Suspend/resume](https://github.com/betrusted-io/betrusted-wiki/wiki/Suspend-Resume)
 
 ### OS Services
 * [Services](https://github.com/betrusted-io/xous-core/blob/master/services/README.md) describes the various servers that compose the services provided by the Xous microkernel.
