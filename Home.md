@@ -1,14 +1,14 @@
 # Get Started
 
-### Update Your device
+## Update Your device
 * [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device.
 
-### Hello World!
+## Hello World!
 * One should be able to run `cargo xtask run` after cloning `xous-core`, and it will pop up a "host-mode" emulated version of Precursor. This works with stable Rust for version 1.51 or later.
 * [Adding a `shellchat` command](https://github.com/betrusted-io/xous-core/blob/master/services/shellchat/README.md) is a good starting point for newcomers to Xous.
 * [Jargon](https://github.com/betrusted-io/betrusted-wiki/wiki/Jargon): Confused by terms like SoC and EC? You're not alone.
 
-## Getting past Hello World: Xous API
+### Getting past Hello World: Xous API
 * [Xous v0.8](https://github.com/betrusted-io/xous-core/blob/master/RELEASE-v0.8.md#xous-08-messaging-api-in-practice) API documentation and examples
 
 ***
@@ -52,7 +52,9 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 * [Emulation](https://github.com/betrusted-io/xous-core/tree/master/emulation)
 * [Tools](https://github.com/betrusted-io/xous-core/tree/master/tools) Helper tools to build bootable images
 
-## External Talks and Papers
+***
+
+# External Talks and Papers
 
 * [RISC-V International](https://invidious.snopyta.org/watch?v=Ift4Pt7WJCI) Seattle RISC-V Group Betrusted Progress Call
 * [36c3](https://www.youtube.com/watch?v=Hzb37RyagCQ) Introducing the core principles that motivate the hardware architecture
@@ -71,6 +73,8 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 * [HCI target rationale](https://betrusted.io/hci-rationale/).
 * [Hardware systems architecture analysis](https://betrusted.io/betrusted-architecture/) for details on the analysis that lead us to our current architectural constraints.
 * [Betrusted development plan](https://betrusted.io/dev-plan/) a now largely historical document that outlined schedule and overall development plan.
+
+***
 
 # Acknowledgments
 This project is funded in part through the NGI0 PET Fund, a fund established by [NLnet](https://nlnet.nl/PET) with financial support from the European Commission's [Next Generation Internet](https://ngi.eu/) programme, under the aegis of DG Communications Networks, Content and Technology under grant agreement No 825310.
