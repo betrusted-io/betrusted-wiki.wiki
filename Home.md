@@ -18,7 +18,7 @@
 ### Pre-Boot
 * [What happens before boot?](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) fills in the details of everything that happens before the first instruction gets run.
 
-### Microkernel Core
+### Xous: Microkernel Core
 * [Quickstart](https://github.com/betrusted-io/xous-core/) is on the main page
 * [Memory layout](https://github.com/betrusted-io/xous-core/blob/master/docs/memory.md)
 * [FLASH layout](https://github.com/betrusted-io/xous-core/blob/master/docs/flash.md)
@@ -29,13 +29,13 @@
 * [Loader](https://github.com/betrusted-io/xous-core/blob/master/loader/README.md) Stage 1 loader for the kernel
 * [Suspend/resume](https://github.com/betrusted-io/betrusted-wiki/wiki/Suspend-Resume)
 
-### OS Services
+### Xous: OS Services
 * [Services](https://github.com/betrusted-io/xous-core/blob/master/services/README.md) describes the various servers that compose the services provided by the Xous microkernel.
 * [Push Events](https://github.com/betrusted-io/xous-core/wiki/Push-Events-and-Listeners)
 * [GAM](https://github.com/betrusted-io/xous-core/tree/master/services/gam) Graphical Abstraction Manager
 * [xous-names](https://github.com/betrusted-io/xous-core/tree/master/services/xous-names) Name resolution for server IDs
 
-### Hardware Abstractions
+### Between the Software and Hardware: Hardware Abstractions
 * [UTRA](https://github.com/betrusted-io/xous-core/tree/master/svd2utra) Hardware register access abstraction for Xous
 * [Peripheral access conventions](https://github.com/betrusted-io/xous-core/wiki/Peripheral-Access-Conventions) Goals for hardware register abstractions
 * [COM](https://github.com/betrusted-io/betrusted-wiki/wiki/Embedded-Controller-(EC)-COM-Protocol) Protocol between the embedded controller (EC) and the main SoC
