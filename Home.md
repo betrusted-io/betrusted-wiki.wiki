@@ -8,15 +8,20 @@
 * [Adding a `shellchat` command](https://github.com/betrusted-io/xous-core/blob/master/services/shellchat/README.md) is a good starting point for newcomers to Xous.
 * [Jargon](https://github.com/betrusted-io/betrusted-wiki/wiki/Jargon): Confused by terms like SoC and EC? You're not alone.
 
-### Xous API
+## Getting past Hello World: Xous API
 * [Xous v0.8](https://github.com/betrusted-io/xous-core/blob/master/RELEASE-v0.8.md#xous-08-messaging-api-in-practice) API documentation and examples
-
 
 ***
 
 # In Depth
-### Pre-Boot
-* [What happens before boot?](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) fills in the details of everything that happens before the first instruction gets run.
+Organized, roughly, from top of the stack and drilling into the hardware.
+
+### Xous: OS Services
+* [Xous v0.8 API](https://github.com/betrusted-io/xous-core/blob/master/RELEASE-v0.8.md#xous-08-messaging-api-in-practice) documentation and examples
+* [Services](https://github.com/betrusted-io/xous-core/blob/master/services/README.md) describes the various servers that compose the services provided by the Xous microkernel.
+* [Push Events](https://github.com/betrusted-io/xous-core/wiki/Push-Events-and-Listeners)
+* [GAM](https://github.com/betrusted-io/xous-core/tree/master/services/gam) Graphical Abstraction Manager
+* [xous-names](https://github.com/betrusted-io/xous-core/tree/master/services/xous-names) Name resolution for server IDs
 
 ### Xous: Microkernel Core
 * [Quickstart](https://github.com/betrusted-io/xous-core/) is on the main page
@@ -29,11 +34,8 @@
 * [Loader](https://github.com/betrusted-io/xous-core/blob/master/loader/README.md) Stage 1 loader for the kernel
 * [Suspend/resume](https://github.com/betrusted-io/betrusted-wiki/wiki/Suspend-Resume)
 
-### Xous: OS Services
-* [Services](https://github.com/betrusted-io/xous-core/blob/master/services/README.md) describes the various servers that compose the services provided by the Xous microkernel.
-* [Push Events](https://github.com/betrusted-io/xous-core/wiki/Push-Events-and-Listeners)
-* [GAM](https://github.com/betrusted-io/xous-core/tree/master/services/gam) Graphical Abstraction Manager
-* [xous-names](https://github.com/betrusted-io/xous-core/tree/master/services/xous-names) Name resolution for server IDs
+### Pre-Boot
+* [What happens before boot?](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) fills in the details of everything that happens before the first instruction gets run.
 
 ### Between the Software and Hardware: Hardware Abstractions
 * [UTRA](https://github.com/betrusted-io/xous-core/tree/master/svd2utra) Hardware register access abstraction for Xous
