@@ -42,7 +42,10 @@ Linux kernel as well as by [cryptech.is's
 HSM](https://www.crowdsupply.com/cryptech/open-hardware-security-module)
 and a few other implementations. The devil, of course, is always in the
 details. Cryptech.is takes the output of their TRNGs, hashes them with a
-SHA2 block, and then feeds it into a ChaCha20 cipher. Linux maintains an
+SHA2 block, and then feeds it into a ChaCha20 stream cipher (I refer to it as a "cipher" in this
+post, but I think more technically because of the way I'm using it, it
+should be referred to as a CSPRNG - Cryptographically Secure Pseudo Random
+Number Generator). Linux maintains an
 entropy pool that is collected from a variety of low-and-high-quality
 sources, blends them using some fast and slow techniques based upon the
 nature of the source, runs it through SHA1, and then into ChaCha20 to
@@ -160,15 +163,18 @@ So, that's some good news -- the changes I thought I needed to the
 ChaCha block are almost negligible. I was considering submoduling their
 block, except I still couldn't let go of the idea of allowing the cipher
 to advance its round function while the CPU is idle. I noted in
-Cryptech.is's presentations that they were using a 24-round variant with
+[Cryptech.is's presentations](https://trac.cryptech.is/log/doc/presentations/Cryptech_TRNG_Ideas_2014-03-17.pdf?rev=8bf28a9b707418a1b113d0a40fd9b17971e3edfb) 
+that they were using a 24-round variant with
 a potential to go to 32; and even though cryptanalysis shows its solid
-with 20 rounds, there is still a potential that maybe some knowledge of
+with 20 rounds, perhaps there is still a potential that maybe some knowledge of
 the output could be used to infer something about the next set of
-outputs. So, I still made a very light-fingered change, where the core
-round function could be advanced by one based on a `force_round`
-input. The output of the ChaCha cipher is not used until at least 20
-rounds, but on average it will go many more rounds before the output is
-used, and the number of rounds advanced depends upon the exact timing of
+outputs. 
+
+So, I still made a very light-fingered change, where the core
+round function could be advanced by one during idle periods based on a `force_round`
+input. In any case, the output of the ChaCha cipher is not used until at least 20
+rounds, but on average it will go many more rounds (thousands of rounds) before 
+the output is used, and the number of rounds advanced depends upon the exact timing of
 the code that accesses the TRNG.
 
 Thus, the overall flow of events for the conditioning block are as
