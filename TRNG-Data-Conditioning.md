@@ -59,9 +59,9 @@ pool, for the following reasons:
     stamps and network traffic patterns, so using SHA-1 to blind that is
     quite reasonable); and, we have two entropy sources of different
     architectures, each source consisting of multiple raw entropy
-    generation elements.
+    generation elements. In other words, we're starting from a pretty good place already.
 3.  The ChaCha20 cipher is mainly to protect against transient drop-out
-    or unpredicted aging issues in the TRNG
+    or unpredicted aging issues in the TRNG.
 4.  The ChaCha20 cipher itself is considered to be cryptographically
     secure; augmenting it with a SHA pre-hash does not seem to lend any
     clear benefit in our case.
