@@ -815,3 +815,10 @@ Preparing to run test 209.  ntuple = 0
 # The file file_input_raw was rewound 358 times
         dab_monobit2|  12|  65000000|       1|0.77076163|  PASSED 
 ```
+
+***
+
+_Note_: We now have a CI setup generating data continuously and recording gigabytes of data to a spinning disk. Each of the two types of generators (ring oscillator and avalanche), plus the conditioned output (after going through a ChaCha CSPRNG) are recorded. We then run the Dieharder, [NIST STS tests](https://github.com/arcetri/sts) and [`rngtest` from `rng-tools`](https://trac.cryptech.is/wiki/RandomnessTesting) against the traces. 
+
+So far, no significant problems have been found. In practice, the ring oscillator's entropy quality seems less than the others, but it's hard to say by how much. It doesn't fail any tests, but it does show more weak results than the other sources. Inspection of on-line health tests during the long runs shows occassional (once every few minutes generating at a 50kiB/s rate) marginal readings on one of the four cores, so I'm guessing every now and then there are resonance effects between the ring oscillators that can reduce their effectiveness. But, that's why we're using four cores instead of just one.
+
