@@ -1,5 +1,17 @@
 Setting Up Precursor/Betrusted SoC from scratch
 -----------------------------------------------
+- [Tools -- This Will Take a While](#tools----this-will-take-a-while)
+  - [Vivado.](#vivado)
+  - [Python.](#python)
+  - [Git.](#git)
+  - [Make.](#make)
+  - [Rust.](#rust)
+  - [Clone and Test.](#clone-and-test)
+- [Installing SoC Source Code](#installing-soc-source-code)
+  - [Running Simulations](#running-simulations)
+  - [One more Thing....the OS.](#one-more-thingthe-os)
+
+***
 
 This describes how to install a fresh set of tools to build the
 Precursor/Betrusted SoC from scratch. When you're done with this, you
