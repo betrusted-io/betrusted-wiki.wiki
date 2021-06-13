@@ -25,7 +25,8 @@ writing this guide I hadn't tried validating that personally and have
 been using Linux exclusively for development.
 
 If you're a Linux user, I'm assuming you're already pretty comfortable
-with command line tools and don't need as much hand-holding. Most of the steps
+with command line tools and don't need as much hand-holding. I try to
+annotate hints for what to do on Linux, but most of the steps
 outlined here are easier on Linux than on Windows or otherwise identical.
 
 If you're an iOS user...sorry, I can't help you. I simply have no experience
@@ -118,26 +119,33 @@ For Windows 10, I've found the easiest way to get Python is to go to the
 Microsoft Store and type in "Python3", and click on the version of
 Python you want to use. For this guide, I picked Python3.9, although in
 theory our infrastructure should work on Pythons all the way down to
-3.6. Windows 10 will try to force you through a bunch of dark patterns
+3.6. If you _already_ have Python installed on Windows, don't overlay a second
+Python install. It'll screw up your environment in weird ways that I
+couldn't figure out how to fix, except for uninstalling one of the two
+versions.
+
+:warning: As of 2H2021, Windows 10 will try to force you through a bunch of dark patterns
 that encourage you to create a Microsoft account.
 
-It turns out if you leave your computer unplugged from the Internet when
-you boot for the first time, Windows 10 will grudgingly register you
-without any Microsoft account (if it's plugged in, it will insist that
+However, at least for now, if you leave your computer unplugged from the Internet when
+you boot for the first time after a fresh installation, Windows 10 will grudgingly register you
+without any Microsoft account. (If it's plugged in, it will insist that
 you create a cloud account and associate a bunch of private data with
 your machine as some sort of perverse favor for you). If you provisioned
 your machine with a local-only account, it turns out if you just hit the
 X in the top right corner wherever it prompts you to log in it'll just
-keep trundling on; just ignore the warnings blathering on something
+keep trundling on; just ignore the warnings blathering
 about not having it automatically installed on all your machines.
 
 ### Git.
 
 You'll also want git on your machine, so you can clone our repositories.
-I "cheat" here and install [WSL (Windows Subsystem for
+Git is pretty easy on Linux (`apt install git` or whatever the equivalent
+is for your distro). For Windows, I "cheat" here and install [WSL (Windows Subsystem for
 Linux)](https://docs.microsoft.com/en-us/windows/wsl/install-win10) and
-run Ubuntu in WSL, and then `apt-get install git`. The main reason I
-do this is that git on WSL understands Linux permissions and can overlay
+run Ubuntu in WSL, and then `apt-get install git`. 
+
+The main reason I do this is that git on WSL understands Linux permissions and can overlay
 them on NTFS, so you don't end up checking every file into git with
 all-execute, all-read, all-write permissions for everything (but you
 still have some annoying CR/LF problems). However, you can use whichever
@@ -145,8 +153,10 @@ native version of git you're most comfortable with.
 
 ### Make.
 
-Make is used to manage some dependencies in our environment. If you're
-running Windows, you'll need to grab
+Make is used to manage some dependencies in our environment. This is
+easy on Linux, and likely you already have it installed.
+
+If you're running Windows, you'll need to grab
 [gnuwin32](<http://gnuwin32.sourceforge.net/packages/make.htm>) and
 install it. You may also need to add the path to the binary to your
 "environment variables". You can open the GUI to edit this by typing
@@ -160,8 +170,8 @@ C:\\Program Files (x86)\\GnuWin32\\bin).
 ### Rust.
 
 You'll want Rust on your machine. If you're running Linux, you can do
-the curl-pipe-sh trick `*curl --proto '=https' --tlsv1.2 -sSf
-https://sh.rustup.rs | sh*`. You'll need both the stable and nightly
+the (still weird to me) curl-pipe-sh trick `curl --proto '=https' --tlsv1.2 -sSf
+https://sh.rustup.rs | sh`. You'll need both the stable and nightly
 toolchains via `rustup toolchain install nightly` and `rustup
 toolchain install stable` -- Xous is stable-only, but some of our
 testbenches and legacy firmware use nightly tricks. You'll also need
