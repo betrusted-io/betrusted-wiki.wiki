@@ -52,6 +52,7 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 * [imports](https://github.com/betrusted-io/xous-core/tree/master/imports) How imported repositories that are not yet stand-alone crates are managed
 * [Emulation](https://github.com/betrusted-io/xous-core/tree/master/emulation)
 * [Tools](https://github.com/betrusted-io/xous-core/tree/master/tools) Helper tools to build bootable images
+* [Converting Wiki Pages](https://github.com/betrusted-io/betrusted-wiki/wiki/Going-from-ODT-to-Github-Wiki) from ODT to Markdown
 
 ***
 
