@@ -49,8 +49,8 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 * [Hardware design files](https://github.com/betrusted-io/betrusted-hardware) PDFs of schematics are in the "mainboard-*" directories
 
 ### TRNG Chronicles
-* [Physics and electrical design](https://betrusted.io/avalanche-noise) of an Avalanche generator
-* [Characterization](https://github.com/betrusted-io/betrusted-wiki/wiki/TRNG-characterization) and debugging of raw sources
+* [Physics and electrical design](https://betrusted.io/avalanche-noise) of the external Avalanche generator
+* Notes on [Characterization](https://github.com/betrusted-io/betrusted-wiki/wiki/TRNG-characterization) and debugging of raw sources
 * [On-line health monitoring](https://github.com/betrusted-io/betrusted-wiki/wiki/TRNG-Online-Health-Monitors)
 * [Post-Generation Conditioning](https://github.com/betrusted-io/betrusted-wiki/wiki/TRNG-Data-Conditioning) with ChaCha
 
@@ -75,8 +75,6 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 
 ## Other Documents of Interest
 
-* [[avalanche noise source notes]] Notes on the design of the external TRNGs
-* [TRNG characterization](https://github.com/betrusted-io/betrusted-wiki/wiki/TRNG-characterization) How we went about characterizing the TRNGS.
 * [Spartan 7 JTAG](https://github.com/betrusted-io/betrusted-wiki/wiki/Spartan7-JTAG-Notes) notes on the eFuse structure (for self-provisioning of security keys)
 * [HCI target rationale](https://betrusted.io/hci-rationale/).
 * [Hardware systems architecture analysis](https://betrusted.io/betrusted-architecture/) for details on the analysis that lead us to our current architectural constraints.
