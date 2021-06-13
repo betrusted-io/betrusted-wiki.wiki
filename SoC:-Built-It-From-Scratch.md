@@ -28,7 +28,8 @@ If you're a Linux user, I'm assuming you're already pretty comfortable
 with command line tools and don't need as much hand-holding. Most of the steps
 outlined here are easier on Linux than on Windows or otherwise identical.
 
-If you're an iOS user...sorry, I can't help you.
+If you're an iOS user...sorry, I can't help you. I simply have no experience
+with iOS.
 
 ## Tools -- This Will Take a While
 
