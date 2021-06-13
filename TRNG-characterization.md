@@ -818,7 +818,7 @@ Preparing to run test 209.  ntuple = 0
 
 ***
 
-_Note_: We now have a CI setup generating data continuously and recording (many, many) gigabytes of data to a spinning disk. Each of the two types of generators (ring oscillator and avalanche), plus the conditioned output (after going through a ChaCha CSPRNG) are recorded. We then run the Dieharder, [NIST STS tests](https://github.com/arcetri/sts) and [`rngtest` from `rng-tools`](https://trac.cryptech.is/wiki/RandomnessTesting) against the traces. 
+_Note_: We now have a CI setup generating data continuously and recording many gigabytes of data to a spinning disk -- about 2GiB/day, and we've got 2TiB of space to fill still. Each of the two types of generators (ring oscillator and avalanche), plus the conditioned output (after going through a ChaCha CSPRNG) are recorded. We then run the Dieharder, [NIST STS tests](https://github.com/arcetri/sts) and [`rngtest` from `rng-tools`](https://trac.cryptech.is/wiki/RandomnessTesting) against the traces. 
 
 Significantly, this table is from the [cryptech.is site](https://trac.cryptech.is/wiki/RandomnessTesting) for the `rngtest` tool:
 
