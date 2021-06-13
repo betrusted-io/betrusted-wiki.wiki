@@ -36,7 +36,7 @@ Thinking
 --------
 
 The first thing I do before doing any changes is some book research. As
-my advisor, Tom Knight, used to say, "Did you know you could save a
+my graduate advisor, Tom Knight, used to say, "Did you know you could save a
 whole afternoon in the library by spending two weeks at the lab bench?"
 
 NIST SP 800-90B section 4.4 specifies some health tests. The NIST spec
@@ -124,8 +124,7 @@ probably best to apply the Repetition Count and Adaptive Proportion test
 a bit upstream of the final generated number, at the sampled output of
 each ring oscillator, just to confirm that no constituent ring
 oscillator is "stuck" for any reason. However, the amount of logic
-resources consumed by adding this must be considered, since we have 33
-* 4 = 132 separate oscillators to consider. Thus, for practical
+resources consumed by adding this must be considered, since we have (33 * 4) = 132 separate oscillators to consider. Thus, for practical
 reasons, it may only be feasible to instrument an output that can be
 indicative of the health of one bank of oscillators.
 
