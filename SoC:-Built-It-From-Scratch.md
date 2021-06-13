@@ -24,6 +24,12 @@ tooling should be multi-platform between Linux and Windows, but until
 writing this guide I hadn't tried validating that personally and have
 been using Linux exclusively for development.
 
+If you're a Linux user, I'm assuming you're already pretty comfortable
+with command line tools and don't need as much hand-holding. Most of the steps
+outlined here are easier on Linux than on Windows or otherwise identical.
+
+If you're an iOS user...sorry, I can't help you.
+
 ## Tools -- This Will Take a While
 
 ### Vivado.
