@@ -48,6 +48,12 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 * [EC register set](https://ci.betrusted.io/betrusted-ec/doc/) / generated from [EC Litex Design Source](https://github.com/betrusted-io/betrusted-ec/blob/master/betrusted_ec.py)
 * [Hardware design files](https://github.com/betrusted-io/betrusted-hardware) PDFs of schematics are in the "mainboard-*" directories
 
+### TRNG Chronicles
+* [Physics and electrical design](https://betrusted.io/avalanche-noise) of an Avalanche generator
+* [Characterization](https://github.com/betrusted-io/betrusted-wiki/wiki/TRNG-characterization) and debugging of raw sources
+* [On-line health monitoring](https://github.com/betrusted-io/betrusted-wiki/wiki/TRNG-Online-Health-Monitors)
+* [Post-Generation Conditioning]() with ChaCha
+
 ### Meta-Issues
 * [imports](https://github.com/betrusted-io/xous-core/tree/master/imports) How imported repositories that are not yet stand-alone crates are managed
 * [Emulation](https://github.com/betrusted-io/xous-core/tree/master/emulation)
