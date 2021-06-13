@@ -37,15 +37,15 @@ improving the availability of entropy.
 So in Precursor, we'd like to add some conditioning on the collected entropy. To be clear, we will always make the raw entropy pool available for inspection -- this is absolutely necessary for testing and CI coverage -- but it's a good idea to throw the output of your TRNG into a cryptographically sound stream cipher of some type, so that in the case that your TRNG suffers a sporadic drop-out, you don't have a disastrous, instantaneous collapse of entropy. Depending on how you configure the conditioning, you can also increase the effective rate of entropy.
 
 After poking around a bit on the Internet, it seems popular to feed a
-seed of entropy into the ChaCha20 stream cipher. This is done in the
+seed of entropy into the ChaCha20 stream cipher (I refer to it as a "cipher" in this
+post, but I think more technically because of the way I'm using it, it
+should be referred to as a CSPRNG - Cryptographically Secure Pseudo Random
+Number Generator). This is done in the
 Linux kernel as well as by [cryptech.is's
 HSM](https://www.crowdsupply.com/cryptech/open-hardware-security-module)
 and a few other implementations. The devil, of course, is always in the
 details. Cryptech.is takes the output of their TRNGs, hashes them with a
-SHA2 block, and then feeds it into a ChaCha20 stream cipher (I refer to it as a "cipher" in this
-post, but I think more technically because of the way I'm using it, it
-should be referred to as a CSPRNG - Cryptographically Secure Pseudo Random
-Number Generator). Linux maintains an
+SHA2 block, and then feeds it into a ChaCha20 stream cipher. Linux maintains an
 entropy pool that is collected from a variety of low-and-high-quality
 sources, blends them using some fast and slow techniques based upon the
 nature of the source, runs it through SHA1, and then into ChaCha20 to
