@@ -90,7 +90,7 @@ We can see from the diagram that entropy comes from the following
 sources:
 
 -   Random phase accumulated in the smaller ring oscillators due to
-    thermal noise during a "dwell" phase that can be set by software
+    the accumulation of phase noise during a "dwell" phase that can be set by software
     (nominally 1000 ns)
 -   Decision noise associated with the sampling jitter of the smaller
     ring oscillators with an initial sampling flip-flop. Note that the
