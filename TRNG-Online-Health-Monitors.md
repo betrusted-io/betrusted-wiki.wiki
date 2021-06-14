@@ -221,8 +221,8 @@ environmental conditions.
 Developing
 ----------
 
-After installing the tooling necessary to build a (Precursor/Betrusted
-SoC)[https://github.com/betrusted-io/betrusted-wiki/wiki/SoC:-Built-It-From-Scratch],
+After installing the tooling necessary to build a [Precursor/Betrusted
+SoC](https://github.com/betrusted-io/betrusted-wiki/wiki/SoC:-Built-It-From-Scratch),
 I started writing the code.
 
 Here's the general method I use to develop code:
