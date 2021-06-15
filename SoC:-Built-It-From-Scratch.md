@@ -217,8 +217,8 @@ Are we having fun yet? After at least an afternoon of wrangling tools,
 settings and dealing with system-level quirks, we're ready to try
 cloning our repository and running a simulation test bench to see if
 it's all working. If you're frustrated, this is not a bad time to get
-up, take a walk, and clear your head. If it makes you feel any better
-"back in my day", we downloaded Linux 0.99 over a 56k frame relay, used
+up, take a walk, and clear your head. If it makes you feel any better,
+"back in my day" we downloaded Linux 0.99 over a 56k frame relay, used
 a couple floppy disks to load up some missing tools, and then spent a
 couple days doing `make mrproper`, `make menuconfig`, tweaking files
 and dependencies, then waiting a couple hours for the compile to finish,
