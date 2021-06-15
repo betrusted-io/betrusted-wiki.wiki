@@ -415,7 +415,7 @@ was so "raw" that all we caught was problems.
 
 ![](https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/pictures_monitoring/10000201000002E500000500BB910721BE34CCC0.png)
 
-Above is an example of the trng test data output on Precursor, set where
+Above is an example of the `trng` test data output on Precursor, set where
 `RO 0` is connected to the "large" oscillator that runs too slowly,
 and the others are connected to the final output tap for the test. In
 the output, you can see the four ring oscillators (numbered 0-3) with
