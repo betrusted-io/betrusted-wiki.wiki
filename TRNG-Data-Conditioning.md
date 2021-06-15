@@ -243,7 +243,7 @@ half an hour routing cross-clock-domain that are actually relaxed, I
 finally have the design building with timing closure. The next step is
 going back into the simulation bench and checking all the corner cases.
 
-I modified the existing trng_managed simulation bench to add a series
+I modified the existing `trng_managed` simulation bench to add a series
 of tests that would exercise all the new features -- including checking
 the rate of read, all the dual port options, and deliberately forcing
 some reads to fail by bypassing certain checks on validity of data to
@@ -365,7 +365,7 @@ summon more TRNG data even when the CPU is asleep; as such its clock
 can't be gated off, but it is better than the alternative of running the
 CPU to manage these processes. A quick test tweaking the knobs on the
 duty cycle of the self-mixing for the ChaCha core shows it doesn't have
-a measureable impact on the power, which means that probably most of the
+a measurable impact on the power, which means that probably most of the
 extra power is just the fixed cost of clocking that much more logic on
 the fabric.
 
@@ -426,7 +426,7 @@ one of the TRNG tester options. On the Precursor side, a pair of 512kiB
 buffers are filled and the host is told which of the two to read from.
 The host-side Python script then reads the buffers and echos its
 contents out as binary data to stdout, which can then by piped into
-dieharder or recorded to disk for later analysis. This whole mess is
+`dieharder` or recorded to disk for later analysis. This whole mess is
 then wrapped in some other shell-script Frankenstein that's fired off by
 a cron job which manages the rebuild, reflashing, and logging of data
 via a Raspberry Pi that can keep an eye on the serial console for errors
