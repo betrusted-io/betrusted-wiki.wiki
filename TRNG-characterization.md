@@ -6,7 +6,7 @@ We have a CI bench that collects data from:
 - raw avalanche generator `av`
 - XOR of both AV+RO outputs seeded into a ChaCha CSPRNG (`trng`) 
 
-The results of the CI bench are [available for you to download](https://ci.betrusted.io/trng) and run an independent analysis to confirm that our TRNGs are working correctly. If you find any problems, please open a detailed [issue on github](https://github.com/betrusted-io/betrusted-soc/issues), or contact us via IRC (#betrusted:matrig.org).
+The results of the CI bench are [available for you to download](https://ci.betrusted.io/trng/) and run an independent analysis to confirm that our TRNGs are working correctly. If you find any problems, please open a detailed [issue on github](https://github.com/betrusted-io/betrusted-soc/issues), or contact us via IRC (#betrusted:matrig.org).
 
 We would like to get this right.
 
