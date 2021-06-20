@@ -155,7 +155,7 @@ There are two components to the SoC FPGA: the gateware, and the firmware. The ga
 The good news is that the gateware is not "execute in place" (XIP), so a botched gateware update will not take hold until your next cold boot (e.g. pushing paperclip into the hole on the right hand side, issuing a cold boot command, or the battery dying altogether). Since the USB update process is coordinated entirely by hardware inside the FPGA, so long as the firmware hasn't crashed the Wishbone bus controller, you can redo a botched firmware update. Note that if your device is not responding over USB, it's more likely that you need to unplug and replug it back in to re-enumerate, rather than do a cold boot!
 
 ## `usb_update.py`
-Maintainer's note: this is a mirror of the README.md file found in [betrusted-ec](https://github.com/betrusted-io/betrusted-ec/blob/master/tools/README.md). This is not the master copy and may be stale.
+Maintainer's note: this is a mirror of the README.md file found in [betrusted-ec](https://github.com/betrusted-io/betrusted-ec/blob/main/tools/README.md). This is not the main copy and may be stale.
 
 `usb_update.py` is the script for copying firmware packages from a host onto a Precursor device. It can be found in the `tools` directory of both the [betrusted-ec](https://github.com/betrusted-io/betrusted-ec) and [xous-core](https://github.com/betrusted-io/xous-core) repos.
 
@@ -184,7 +184,7 @@ We would appreciate any improvements/suggestions for alternate Linux distros. `u
 
 Users have reported trouble navigating the Zadig UI. Here is a guide:
 
-![zadig screenshot](https://raw.githubusercontent.com/betrusted-io/betrusted-ec/master/tools/zadig.png)
+![zadig screenshot](https://raw.githubusercontent.com/betrusted-io/betrusted-ec/main/tools/zadig.png)
 
 1. Select "Precursor pvt2" from the large pull-down box. Click the "Edit" checkbox if the menu is blank or unselectable.
 1. Select the driver to be "libusb-win32", using the red highlighted arrows, as shown in the *right* text box. You can ignore the text in the left box.

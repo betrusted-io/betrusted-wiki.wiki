@@ -37,7 +37,7 @@ In the first step of provisioning, the Raspberry Pi configures, via the JTAG int
 
 Once configured, the FPGA does nothing but interpret reserved JTAG codes into states on the SPI pins (if you're familiar with JTAG, four TAP registers, USER1-4, are made available by Xilinx to twiddle logic fabric resources via the JTAG port). This effectively creates a path for the Raspberry Pi to "bitbang" the SPI pins via JTAG.
 
-In the second step of provisioning, the Raspberry Pi bitbangs the SPI pins via these JTAG USER TAP registers to write data into the SPI ROM. This includes the SoC bitstream (always located at address 0x0), and then the loader/kerne/data artifacts (locations are not hardwired, but [documented](https://github.com/betrusted-io/xous-core/blob/master/docs/flash.md)).
+In the second step of provisioning, the Raspberry Pi bitbangs the SPI pins via these JTAG USER TAP registers to write data into the SPI ROM. This includes the SoC bitstream (always located at address 0x0), and then the loader/kerne/data artifacts (locations are not hardwired, but [documented](https://github.com/betrusted-io/xous-core/blob/main/docs/flash.md)).
 
 # Provisioning the UP5K FPGA
 The image below focuses on the answer to how the EC is provisioned.
@@ -61,8 +61,8 @@ The EC FPGA's hard-wired Configuration Interface loads a bitsream out of the QSP
 
 For performance reasons, however, the first instructions run by the RISC-V CPU are to copy the rest of the firmware into on-chip RAM, and then it jumps to a local copy inside RAM. Code running in RAM is about 20x faster than code running XIP out of FLASH.
 
-* The loader code is [here](https://github.com/betrusted-io/betrusted-ec/blob/master/sw/loader.S)
-* The Rust main routine is [here](https://github.com/betrusted-io/betrusted-ec/blob/master/sw/src/main.rs)
+* The loader code is [here](https://github.com/betrusted-io/betrusted-ec/blob/main/sw/loader.S)
+* The Rust main routine is [here](https://github.com/betrusted-io/betrusted-ec/blob/main/sw/src/main.rs)
 
 The reader is referred to documentation within the EC repository for further information on how this firmware functions.
 
@@ -80,8 +80,8 @@ The last item is used to ensure the SoC can stay powered on even if the EC tries
 
 1. The SoC FPGA's hard-wired Configuration Interface loads a bitstream out of the SPI-DOPI device, thus creating the ephermal RISC-V CPU, its memory interface, a boot ROM, and other peripherals not shown for clarity. As indicated in the diagram, this bitstream is XOR'd with a CBC-mode AES stream generated from an AES key. Precursor always uses an encrypted image; however, the eFuse is initialized to its default key (0x0) when shipped to users. It is up to a user to provision and burn their own AES key, and a [set of tools are made available for this](https://github.com/betrusted-io/encrypt-bitstream-python) which are still in the process of being refined into a more user-ready tool.
 
-2. The RISC-V CPU fetches instructions from a Boot ROM, which is built into the gateware/bitstream of the device. Thus the boot ROM's provenance is the bitstream image loaded in step 1, but logically it appears as a separate peripheral to the RISC-V CPU. The boot ROM's contents can be found [here](https://github.com/betrusted-io/betrusted-soc/blob/master/loader/loader.S). As of April 2021, it's a simple jump to the loader, but later on it will be augmented to include features to check public key signatures on the initial kernel image.
+2. The RISC-V CPU fetches instructions from a Boot ROM, which is built into the gateware/bitstream of the device. Thus the boot ROM's provenance is the bitstream image loaded in step 1, but logically it appears as a separate peripheral to the RISC-V CPU. The boot ROM's contents can be found [here](https://github.com/betrusted-io/betrusted-soc/blob/main/loader/loader.S). As of April 2021, it's a simple jump to the loader, but later on it will be augmented to include features to check public key signatures on the initial kernel image.
 
-3. The RISC-V CPU starts running code out of the SPINOR ROM which loads the kernel and runs it. There are work-in-progress docs on the [startup sequence](https://github.com/betrusted-io/xous-core/blob/master/docs/startup.md), or you can refer to the code ([assembly preamble](https://github.com/betrusted-io/xous-core/blob/master/loader/src/asm.S#L4) (**note**: the assembly preamble is not automatically built, please refer to the README in the loader directory) and [Rust main](https://github.com/betrusted-io/xous-core/blob/master/loader/src/main.rs) of the Loader, which then sets things up for the [assembly preamble](https://github.com/betrusted-io/xous-core/blob/master/kernel/src/asm.S#L23) and [Rust main](https://github.com/betrusted-io/xous-core/blob/master/kernel/src/main.rs) of the kernel). 
+3. The RISC-V CPU starts running code out of the SPINOR ROM which loads the kernel and runs it. There are work-in-progress docs on the [startup sequence](https://github.com/betrusted-io/xous-core/blob/main/docs/startup.md), or you can refer to the code ([assembly preamble](https://github.com/betrusted-io/xous-core/blob/main/loader/src/asm.S#L4) (**note**: the assembly preamble is not automatically built, please refer to the README in the loader directory) and [Rust main](https://github.com/betrusted-io/xous-core/blob/main/loader/src/main.rs) of the Loader, which then sets things up for the [assembly preamble](https://github.com/betrusted-io/xous-core/blob/main/kernel/src/asm.S#L23) and [Rust main](https://github.com/betrusted-io/xous-core/blob/main/kernel/src/main.rs) of the kernel). 
 
 And that's it! That is how you get from a blank, no-CPU-but-two-FPGA device to a Precursor that is running a Xous kernel.

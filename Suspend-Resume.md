@@ -102,13 +102,13 @@ The purpose of this marker is to make sure we don't try to resume from a "random
 
 # Low-Level Notes on Resume Preparation
 
-This is the meat of the code that enables the MMU, given that the tables have been set up already: https://github.com/betrusted-io/xous-core/blob/master/loader/src/asm.S#L26-L54
+This is the meat of the code that enables the MMU, given that the tables have been set up already: https://github.com/betrusted-io/xous-core/blob/main/loader/src/asm.S#L26-L54
 
 With RISC-V, there are three modes: Machine, Supervisor, and User.
 Machine mode is always physical, Supervisor and User depend on the state of a bit in... I want to say MSTATUS.
 So what you have  to do is set MSTATUS such that when you return from an interrupt, it goes into Supervisor mode. You set the return-from-interrupt address to be the address of main. When that happens, the MMU gets enabled and you enter Supervisor mode.
 
-This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-core/blob/master/loader/src/main.rs#L1095-L1110
+This is the loader-to-kernel jump point: https://github.com/betrusted-io/xous-core/blob/main/loader/src/main.rs#L1095-L1110
 
 ## VexRISCV CPU registers
 
