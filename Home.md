@@ -5,11 +5,11 @@
 
 ## Hello World!
 * One should be able to run `cargo xtask run` after cloning `xous-core`, and it will pop up a "host-mode" emulated version of Precursor. This works with stable Rust for version 1.51 or later. You may need to install some libraries, such as `libxkbdcommon-dev`, depending upon your local config.
-* [Adding a `shellchat` command](https://github.com/betrusted-io/xous-core/blob/master/services/shellchat/README.md) is a good starting point for newcomers to Xous.
+* [Adding a `shellchat` command](https://github.com/betrusted-io/xous-core/blob/main/services/shellchat/README.md) is a good starting point for newcomers to Xous.
 * [Jargon](https://github.com/betrusted-io/betrusted-wiki/wiki/Jargon): Confused by terms like SoC and EC? You're not alone.
 
 ### Getting past Hello World
-* [Xous v0.8](https://github.com/betrusted-io/xous-core/blob/master/RELEASE-v0.8.md#xous-08-messaging-api-in-practice) API documentation and examples
+* [Xous v0.8](https://github.com/betrusted-io/xous-core/blob/main/RELEASE-v0.8.md#xous-08-messaging-api-in-practice) API documentation and examples
 * [Build the SoC from Scratch](https://github.com/betrusted-io/betrusted-wiki/wiki/SoC:-Built-It-From-Scratch)
 
 ***
@@ -18,34 +18,34 @@
 Organized, roughly, from top of the stack and drilling into the hardware.
 
 ### Xous: OS Services
-* [Xous v0.8 API](https://github.com/betrusted-io/xous-core/blob/master/RELEASE-v0.8.md#xous-08-messaging-api-in-practice) documentation and examples
-* [Services](https://github.com/betrusted-io/xous-core/blob/master/services/README.md) describes the various servers that compose the services provided by the Xous microkernel.
+* [Xous v0.8 API](https://github.com/betrusted-io/xous-core/blob/main/RELEASE-v0.8.md#xous-08-messaging-api-in-practice) documentation and examples
+* [Services](https://github.com/betrusted-io/xous-core/blob/main/services/README.md) describes the various servers that compose the services provided by the Xous microkernel.
 * [Push Events](https://github.com/betrusted-io/xous-core/wiki/Push-Events-and-Listeners)
-* [GAM](https://github.com/betrusted-io/xous-core/tree/master/services/gam) Graphical Abstraction Manager
-* [xous-names](https://github.com/betrusted-io/xous-core/tree/master/services/xous-names) Name resolution for server IDs
+* [GAM](https://github.com/betrusted-io/xous-core/tree/main/services/gam) Graphical Abstraction Manager
+* [xous-names](https://github.com/betrusted-io/xous-core/tree/main/services/xous-names) Name resolution for server IDs
 
 ### Xous: Microkernel Core
 * [Quickstart](https://github.com/betrusted-io/xous-core/) is on the main page
-* [Memory layout](https://github.com/betrusted-io/xous-core/blob/master/docs/memory.md)
-* [FLASH layout](https://github.com/betrusted-io/xous-core/blob/master/docs/flash.md)
-* [Processes](https://github.com/betrusted-io/xous-core/blob/master/docs/processes.md)
-* [Syscalls](https://github.com/betrusted-io/xous-core/blob/master/docs/syscalls.md)
-* [Startup Sequence](https://github.com/betrusted-io/xous-core/blob/master/docs/startup.md)
-* [Boot arguments](https://github.com/betrusted-io/xous-core/blob/master/docs/arguments.md)
-* [Loader](https://github.com/betrusted-io/xous-core/blob/master/loader/README.md) Stage 1 loader for the kernel
+* [Memory layout](https://github.com/betrusted-io/xous-core/blob/main/docs/memory.md)
+* [FLASH layout](https://github.com/betrusted-io/xous-core/blob/main/docs/flash.md)
+* [Processes](https://github.com/betrusted-io/xous-core/blob/main/docs/processes.md)
+* [Syscalls](https://github.com/betrusted-io/xous-core/blob/main/docs/syscalls.md)
+* [Startup Sequence](https://github.com/betrusted-io/xous-core/blob/main/docs/startup.md)
+* [Boot arguments](https://github.com/betrusted-io/xous-core/blob/main/docs/arguments.md)
+* [Loader](https://github.com/betrusted-io/xous-core/blob/main/loader/README.md) Stage 1 loader for the kernel
 * [Suspend/resume](https://github.com/betrusted-io/betrusted-wiki/wiki/Suspend-Resume)
 
 ### Pre-Boot
 * [What happens before boot?](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) fills in the details of everything that happens before the first instruction gets run.
 
 ### Between the Software and Hardware: Hardware Abstractions
-* [UTRA](https://github.com/betrusted-io/xous-core/tree/master/svd2utra) Hardware register access abstraction for Xous
+* [UTRA](https://github.com/betrusted-io/xous-core/tree/main/svd2utra) Hardware register access abstraction for Xous
 * [Peripheral access conventions](https://github.com/betrusted-io/xous-core/wiki/Peripheral-Access-Conventions) Goals for hardware register abstractions
 * [COM](https://github.com/betrusted-io/betrusted-wiki/wiki/Embedded-Controller-(EC)-COM-Protocol) Protocol between the embedded controller (EC) and the main SoC
 
 ### Hardware Documentation
-* [SoC register set](https://ci.betrusted.io/betrusted-soc/doc/index.html) / generated from [SoC Litex Design Source](https://github.com/betrusted-io/betrusted-soc/blob/master/betrusted_soc.py)
-* [EC register set](https://ci.betrusted.io/betrusted-ec/doc/) / generated from [EC Litex Design Source](https://github.com/betrusted-io/betrusted-ec/blob/master/betrusted_ec.py)
+* [SoC register set](https://ci.betrusted.io/betrusted-soc/doc/index.html) / generated from [SoC Litex Design Source](https://github.com/betrusted-io/betrusted-soc/blob/main/betrusted_soc.py)
+* [EC register set](https://ci.betrusted.io/betrusted-ec/doc/) / generated from [EC Litex Design Source](https://github.com/betrusted-io/betrusted-ec/blob/main/betrusted_ec.py)
 * [Hardware design files](https://github.com/betrusted-io/betrusted-hardware) PDFs of schematics are in the "mainboard-*" directories
 
 ### TRNG Chronicles
@@ -55,9 +55,9 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 * [Post-Generation Conditioning](https://github.com/betrusted-io/betrusted-wiki/wiki/TRNG-Data-Conditioning) with ChaCha
 
 ### Meta-Issues
-* [imports](https://github.com/betrusted-io/xous-core/tree/master/imports) How imported repositories that are not yet stand-alone crates are managed
-* [Emulation](https://github.com/betrusted-io/xous-core/tree/master/emulation)
-* [Tools](https://github.com/betrusted-io/xous-core/tree/master/tools) Helper tools to build bootable images
+* [imports](https://github.com/betrusted-io/xous-core/tree/main/imports) How imported repositories that are not yet stand-alone crates are managed
+* [Emulation](https://github.com/betrusted-io/xous-core/tree/main/emulation)
+* [Tools](https://github.com/betrusted-io/xous-core/tree/main/tools) Helper tools to build bootable images
 * [Converting Wiki Pages](https://github.com/betrusted-io/betrusted-wiki/wiki/Going-from-ODT-to-Github-Wiki) from ODT to Markdown
 
 ***
