@@ -1,3 +1,18 @@
+# TL;DR
+We built some TRNGs. They seem to work. You're welcome to check our work.
+
+We have a CI bench that collects data from:
+- raw ring oscillator `ro`
+- raw avalanche generator `av`
+- XOR of both AV+RO outputs seeded into a ChaCha CSPRNG (`trng`) 
+
+The results of the CI bench are [available for you to download](https://ci.betrusted.io/trng) and run an independent analysis to confirm that our TRNGs are working correctly. If you find any problems, please open a detailed [issue on github](https://github.com/betrusted-io/betrusted-soc/issues), or contact us via IRC (#betrusted:matrig.org).
+
+We would like to get this right.
+
+This link will stay live, subject to bandwidth limitations; each CI run generates ~10GiB of random data, and eventually we're going to fill up some terabyte of data with random data available at this URL.
+
+
 # Background
 Betrusted contains two TRNGs: a ring oscillator, and an avalanche noise source. The ring oscillator is fully internal to the FPGA, whereas the avalanche noise source is fully external to the FPGA. The ring oscillator is more difficult to disturb by an attacker with physical access to the device, but it is impossible to inspect its construction; the avalanche generator can be visually inspected and verified for correct construction, but likewise can be tampered with by an a attacker with physical access to the hardware.
 
