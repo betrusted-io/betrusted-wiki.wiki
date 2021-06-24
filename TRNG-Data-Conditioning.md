@@ -98,7 +98,8 @@ exposed to complicate certain classes of attacks.
 ![](https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/pictures_conditioning/1000020100000734000003EA4147CE4AEEE53239.png)
 
 The diagram above gives a general idea of the architecture of the
-system. Not shown is logic that ensures the ChaCha20 cipher has
+system; note that the final implementation differs slightly, so take
+this only as an artist's impression. Not shown is logic that ensures the ChaCha20 cipher has
 completed its minimum amount of rounds between each output sample, and
 automatic re-seeding logic that pulls in 32 bits of entropy from the
 TRNGs on a regular basis at some re-seeding interval that can be
