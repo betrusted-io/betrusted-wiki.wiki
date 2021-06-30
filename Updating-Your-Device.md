@@ -175,6 +175,29 @@ to take effect.
 
 We would appreciate any improvements/suggestions for alternate Linux distros. `udev` rules seem very distro-specific and change with time.
 
+If you are using a Raspberry Pi, the following script to install a udev rule has been tested to work on Rasbpian:
+
+```shell
+mkdir -p /home/pi/code
+cd /home/pi/code
+sudo apt update
+sudo apt install python3-venv python3-wheel libusb-1.0-0
+python3 -m venv venv
+source venv/bin/activate
+pip3 install pyusb progressbar2
+cat <<EOF | sudo tee /etc/udev/rules.d/50-precursor.rules
+ATTR{idVendor}=="1209", ATTR{idProduct}=="5bf0", SYMLINK+="precursor%k", MODE="660", GROUP="plugdev"
+EOF
+```
+
+If you log out and log back in again, you will need to activate the venv before running the updating script:
+```
+source venv/bin/activate  # use this to enter the venv
+./usb_update.py ...
+deactivate  # use this to leave the venv
+```
+
+
 ### Installation: Windows 10
 
 * You will need to install python3 from the Windows App store if you don't already have it
@@ -190,10 +213,10 @@ Users have reported trouble navigating the Zadig UI. Here is a guide:
 1. Select the driver to be "libusb-win32", using the red highlighted arrows, as shown in the *right* text box. You can ignore the text in the left box.
 1. Click the "Install Driver" (or "Reinstall driver") button (highlighted in green) once these settings are made. This step can take several minutes.
 
-### Installation: iOS
+### Installation: MacOS/iOS
 
-We have no experience with iOS, nor do we own any modern Apple machines. In short, we have no idea
-how to iOS.
+We have no experience with MacOS, nor do we own any modern Apple machines. In short, we have no idea
+how to MacOS.
 
 I hear it's popular with the cool kids in Silicon Valley. If someone can contribute a guide that'd be great.
 
