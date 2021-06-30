@@ -58,4 +58,5 @@ An extra key slot is provided in the key store for a third party public key. Dur
 3. Check that dev key boots have not been disabled; if they have been, display an error condition and idle the device in a mode that can accept a firmware update.
 4. If the third party key does not check out, attempt to validate with the dev key. If it checks out, skip to the self-signing check.
 5. If nothing checks out, display an error condition and idle the device in a mode that can accept a firmware update.
-6. If the self-signing key is not 0, the loader is also checked against the self-signing key. If it checks out, or self-signing is 0, load the loader and run it. If it fails, display an error condition. This failure is unrecoverable, as at this point, the self-signing key is inaccessible.
+6. If the self-signing key is not 0, the loader is also checked against the self-signing key. If it checks out, or self-signing is 0, load the loader and run it. If it fails, display an error condition. This failure is unrecoverable, as at this point, the self-signing key is inaccessible; the ROM must be re-imaged using a failsafe burning procedure. However, if the device is _also_ fused to boot using the eFuse AES key _and_ the eFuse key is lost, then the device is effectively a brick, and unrecoverable.
+
