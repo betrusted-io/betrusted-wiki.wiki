@@ -103,8 +103,12 @@ The `KEYROM` has 32 slots for 256-bit keys, or 64 slots for 128-bit keys. All ke
 | 0x28-0x2F  | password root key     | AES256              | Root key for the password manager |
 | 0x30-0x37  | pddb root key         | AES256              | Root key for the PDDB |
 | 0x30-0xF7  | unallocated           | TBD                 | Unallocated key store (space for ~25 additional 256-bit keys) |
-| 0xF8-0xFB  | salt                  | 128 bits salt       | 128 bits of salt, unique per device, used for password hashes |
+| 0xF8-0xFB  | pepper [2]            | 128 bits pepper     | 128 bits of pepper, unique per device, used for password hashes |
 | 0xFC-0xFE  | unallocated           | TBD                 | Unallocated key store |
 | 0xFE-0xFF  | config flags          | config data         | 32 bits for config flags. Currently, only bit 0 is mapped: if bit 0 == 0, dev boots are allowed; if bit 0 == 1, dev boots are disallowed |
 
-All secret keys (AES256 & private keys) are protected with a supplemental user password. User passwords are hashed with 128 bits of salt using bcrypt or scrypt prior to mixing with keys.
+[2] the way this is being used is actually closer to "pepper". Salt is unique per-password, "pepper" is stored in an HSM and shared across passwords. Since the password computations are happening "in the HSM", this is "pepper". Salt is relatively "expensive" due to the limited space of the `KEYROM`. Any per-password salt would be stored in FLASH memory, not the `KEYROM`, and thus outside the scope of this table.
+
+All secret keys (AES256 & private keys) are protected with a supplemental user password. User passwords are hashed with 128 bits of pepper (plus any salt provided) using bcrypt prior to mixing with keys. 
+
+bcrypt is chose according to the [recommendations of OSWAP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), as a trade-off against the limited memory available in Precursor. We can't reliably allocate 15MiB for Argon2, therefore, we "use bcrypt with a work factor of 10 or more and with a password limit of 72 bytes".
