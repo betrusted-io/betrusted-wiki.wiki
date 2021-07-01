@@ -12,6 +12,10 @@ Here is what we will _not_ achieve with firmware signing:
 * A "one-stop-shop" to assist with the delegation of important trust decisions.
 * A central arbiter of what is trustworthy, or what is not.
 
+Here's a diagram. It's fun to stare at these, not read the text, and draw all kinds of conclusions. They also help you understand the text better, should you care to read it.
+
+[[images/signed-boot.png]]
+
 # Hardware Root of Trust
 
 Reading [How Does Precursor Get to the Reset Vector?](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) will help make sense of this page. We're not going to recap it here.
