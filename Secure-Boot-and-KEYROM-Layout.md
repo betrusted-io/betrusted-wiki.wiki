@@ -12,6 +12,8 @@ Here is what we will _not_ achieve with firmware signing:
 * A "one-stop-shop" to assist with the delegation of important trust decisions.
 * A central arbiter of what is trustworthy, or what is not.
 
+Phrased in terms of a threat model, the primary role of code signing on Precursor/Betrusted is to complicate the insertion of root kits via _remote_ exploits, and it can also foil attempts to tamper with firmware updates being transmitted over insecure links from an otherwise trusted source. Code signing does not do much to foil an adversary with unlimited physical access to your device -- picking a good unlock password is the final line of defense against that. Code signing also doesn't solve the problem of _who_ to trust as the vendor for your firmware updates. It gives a mechanism for a much larger meta-solution to this problem, but in and of itself, digital signatures are not a magic bullet. Trust is not a technology problem -- it's a people problem. Precursor makes it easier and safer to interact with the people you trust, but it cann't help you to pick who to trust.
+
 Here's a diagram. It's fun to stare at these, not read the text, and draw all kinds of conclusions. They also help you understand the text better, should you care to read it.
 
 [[images/signed-boot.png]]
