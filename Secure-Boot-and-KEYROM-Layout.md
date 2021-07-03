@@ -114,8 +114,8 @@ The `KEYROM` has 32 slots for 256-bit keys, or 64 slots for 128-bit keys. All ke
 | 0x30-0x37  | pddb root key         | AES256              | Root key for the PDDB |
 | 0x30-0xF7  | unallocated           | TBD                 | Unallocated key store (space for ~25 additional 256-bit keys) |
 | 0xF8-0xFB  | pepper [2]            | 128 bits pepper     | 128 bits of pepper, unique per device, used for password hashes |
-| 0xFC       | anti-rollback         | u32                 | version number for FPGA firmware |
-| 0xFD       | anti-rollback         | u32                 | version number for loader firmware |
+| 0xFC       | anti-rollback [3]     | u8.u8.u8.u8         | min version code for FPGA gateware (maj.min.rev.ext) |
+| 0xFD       | anti-rollback         | u8.u8.u8.u8         | min version code for loader firmware (maj.min.rev.ext) |
 | 0xFE       | reseved               | reserved            | reserved |
 | 0xFF       | config flags          | config data         | 32 bits for config flags. See table below for config flags.
 
@@ -124,9 +124,17 @@ Config flags (32-bit field)
 | ---------- | --------------------- | ------------------- | -------------- |
 | 0-15       | version               | u8.u8               | version number (major.minor) of fuse table |
 | 16         | devboot disable       | bool                | if 0, devboots allowed; 1, devboots disallowed |
-| 17-31      | reserved              | reserved            | reserved       |
+| 17         | anti-rollback enable  | bool                | if 1, version codes can't go backward in updates |
+| 18         | anti-rollforward ena  | bool                | if 1, version codes can't go forward too fast [4] |
+| 19-22      | roll-forward limit    | 4-bit nybble        | limit 0-15 of fast-forward updates (rev field); 0 locks out updates (all other roll-forward limits disregarded) |
+| 23-26      | roll-forward limit    | 4-bit nybble        | limit 0-15 of fast-forward updates (min field); 0 locks out updates (all other roll-forward limits disregarded |
+| 27-31      | reserved              | reserved            | reserved  |
 
 [2] the way this is being used is actually closer to "pepper". Salt is unique per-password, "pepper" is stored in an HSM and shared across passwords. Since the password computations are happening "in the HSM", this is "pepper". Salt is relatively "expensive" due to the limited space of the `KEYROM`. Any per-password salt would be stored in FLASH memory, not the `KEYROM`, and thus outside the scope of this table.
+
+[3] only maj.min.rev are considered for rollback prevention; ext field is unused for version computations. When computing anti-rollback, maj > min > rev in terms of precedence. The next lower field is only considered if the higher precedence field is equal.
+
+[4] maj updates are always limited by one rev. min/rev may skip forward by up to 15. If min changes, rev is disregarded; rev is only considered if maj.min are equal when comparing updates. Setting anti-rollforward, anti-rollback, and zero to either of the roll-forward limits effectively locks out all updates.
 
 All secret keys (AES256 & private keys) are protected with a supplemental user password. User passwords are hashed with 128 bits of pepper (plus any salt provided) using bcrypt prior to mixing with keys. 
 
