@@ -114,8 +114,17 @@ The `KEYROM` has 32 slots for 256-bit keys, or 64 slots for 128-bit keys. All ke
 | 0x30-0x37  | pddb root key         | AES256              | Root key for the PDDB |
 | 0x30-0xF7  | unallocated           | TBD                 | Unallocated key store (space for ~25 additional 256-bit keys) |
 | 0xF8-0xFB  | pepper [2]            | 128 bits pepper     | 128 bits of pepper, unique per device, used for password hashes |
-| 0xFC-0xFE  | unallocated           | TBD                 | Unallocated key store |
-| 0xFE-0xFF  | config flags          | config data         | 32 bits for config flags. Currently, only bit 0 is mapped: if bit 0 == 0, dev boots are allowed; if bit 0 == 1, dev boots are disallowed |
+| 0xFC       | anti-rollback         | u32                 | version number for FPGA firmware |
+| 0xFD       | anti-rollback         | u32                 | version number for loader firmware |
+| 0xFE       | reseved               | reserved            | reserved |
+| 0xFF       | config flags          | config data         | 32 bits for config flags. See table below for config flags.
+
+Config flags (32-bit field)
+| offset     | function              | type                |     notes      |
+| ---------- | --------------------- | ------------------- | -------------- |
+| 0-15       | version               | u8.u8               | version number (major.minor) of fuse table |
+| 16         | devboot disable       | bool                | if 0, devboots allowed; 1, devboots disallowed |
+| 17-31      | reserved              | reserved            | reserved       |
 
 [2] the way this is being used is actually closer to "pepper". Salt is unique per-password, "pepper" is stored in an HSM and shared across passwords. Since the password computations are happening "in the HSM", this is "pepper". Salt is relatively "expensive" due to the limited space of the `KEYROM`. Any per-password salt would be stored in FLASH memory, not the `KEYROM`, and thus outside the scope of this table.
 
