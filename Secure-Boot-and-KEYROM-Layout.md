@@ -101,7 +101,7 @@ The `KEYROM` is a 256-entry, 32-bit wide ROM that is "baked into" the FPGA bitst
 5. Re-encrypt the FPGA image, and write the changed sectors to FLASH
 6. Verify the FPGA image (by decrypting and checking the HMAC)
 
-The `KEYROM` has 32 slots for 256-bit keys, or 64 slots for 128-bit keys. All key data is stored in big-endian format.
+The `KEYROM` has 32 slots for 256-bit keys, or 64 slots for 128-bit keys. All key data is stored in big-endian format. This is meant to be a proto-efuse implementation, but we are taking advantage of its ability to be erased and re-written for setting anti-rollback revs (normally on an eFuse you would have to "notch a belt", here we do a binary code, which is not possible on an eFuse). `0` is the default state. Note that an eFuse would also typically have an ECC code attached to every field, which further complicates versioning.
 
 | offset     | function              | type                |     notes      |
 | ---------- | --------------------- | ------------------- | -------------- |
