@@ -108,7 +108,7 @@ The `KEYROM` has 32 slots for 256-bit keys, or 64 slots for 128-bit keys. All ke
 | 0x00-0x07  | eFuse key             | AES256              | this is necessary for bitstream updates. Erasing this makes the gateware immutable. Defaults to `0` |
 | 0x08-0x0F  | self-signing privkey  | ed25519 private key | Defaults to `0` (not used). Erased upon disable, regenerated from TRNG when enabled. Never disclosed to user. |
 | 0x10-0x17  | self-signing pubkey   | ed25519 public key  | Defaults to `0` (not used). Derived from privkey. |
-| 0x17-0x1F  | developer pubkey      | ed25519 public key  | `Well-known` key. When used, signatures are still validated, but UX is defaced with a strikethrough in the status bar. |
+| 0x18-0x1F  | developer pubkey      | ed25519 public key  | `Well-known` key. When used, signatures are still validated, but UX is defaced with a strikethrough in the status bar. |
 | 0x20-0x27  | third party pubkey    | ed25519 public key  | Reserved for users to provide a third-party public key for Boot ROM verification of loader packages. |
 | 0x28-0x2F  | password root key     | AES256              | Root key for the password manager |
 | 0x30-0x37  | pddb root key         | AES256              | Root key for the PDDB |
