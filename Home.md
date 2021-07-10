@@ -37,6 +37,7 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 
 ### Pre-Boot
 * [What happens before boot?](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) fills in the details of everything that happens before the first instruction gets run.
+* "[Secure Boot](https://github.com/betrusted-io/betrusted-wiki/wiki/Secure-Boot-and-KEYROM-Layout)" and key ROM layout
 
 ### Between the Software and Hardware: Hardware Abstractions
 * [UTRA](https://github.com/betrusted-io/xous-core/tree/main/svd2utra) Hardware register access abstraction for Xous
