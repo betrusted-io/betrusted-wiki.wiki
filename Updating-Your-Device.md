@@ -1,5 +1,7 @@
 There are two methods for doing an update: [Failsafe](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#failsafe-method) and [USB](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#usb-method).
 
+Bleeding-edge binaries can be found at the [CI server](https://ci.betrusted.io/latest-ci/).
+
 As of May 2021, Failsafe is the only stable method for updates. We are starting to roll out a USB-based updated method, but it should be considered Beta.
 
 There are two FPGAs inside Precursor, each with different update paths. Read [this guide](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) or click on the overview block diagram below to understand the technical details of the update paths. 
