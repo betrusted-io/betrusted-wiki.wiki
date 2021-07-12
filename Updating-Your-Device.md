@@ -1,6 +1,6 @@
 There are two methods for doing an update: [Failsafe](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#failsafe-method) and [USB](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#usb-method).
 
-Bleeding-edge binaries can be found at the [CI server](https://ci.betrusted.io/latest-ci/).
+Bleeding-edge binaries can be found at the [CI server](https://ci.betrusted.io/latest-ci/). Use at your own risk.
 
 As of May 2021, Failsafe is the only stable method for updates. We are starting to roll out a USB-based updated method, but it should be considered Beta.
 
