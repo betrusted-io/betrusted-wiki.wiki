@@ -2,6 +2,8 @@
 
 ## Update Your device
 * [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device.
+* [Bleeding-edge binaries](https://ci.betrusted.io/latest-ci/) can be found at the CI server. Use at your own risk.
+* Stable binaries are still a WIP.
 
 ## Hello World!
 * One should be able to run `cargo xtask run` after cloning `xous-core`, and it will pop up a "host-mode" emulated version of Precursor. This works with stable Rust for version 1.51 or later. You may need to install some libraries, such as `libxkbdcommon-dev`, depending upon your local config.
