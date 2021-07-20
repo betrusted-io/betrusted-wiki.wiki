@@ -51,7 +51,7 @@ There are two primary methods to do this.
 
 1. Self-provisioning. In this method, the key is generated inside the Precursor using its internal TRNG, and recorded within the bitstream for future updates. The eFuse can then be burned by the FPGA without help of external tools. In this flow, the key is never disclosed outside the Precursor device. _Note: work in progress as of July 2021; status: all primitives available, but awaiting integration into a single user-friendly command._
 
-2. External provisioning. In this method, the key is written to a `.nky` file, and the bitstream is encrypted to match the key in this file. The `.nky` file is also used to drive an external script to burn the fuses on the FPGA. This method necessarily requires a trusted environment for storing and provisioning the secret material.
+2. External provisioning. In this method, the key is written to a `.nky` file, and the bitstream is encrypted to match the key in this file. The `.nky` file is also used to drive an external script to burn the fuses on the FPGA. This method necessarily requires a trusted environment for storing and provisioning the secret material. The rest of this FAQ addresses how to do this.
 
 ## What is the `.nky` format?
 
