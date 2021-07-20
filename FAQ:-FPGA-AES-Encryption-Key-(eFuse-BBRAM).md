@@ -102,7 +102,7 @@ The `-e mmy_key.nky` instructs the script to use your key to encrypt the final b
 Once you have finished this step, you can skip to [Provision Your Device](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#provision-to-your-device)
 
 ### Use the Key (without build environment)
-The "hard way" is more privacy-friendly, and requires only some local scripts to be run, but involves multiple, manual commands.
+The "hard way" is more privacy-friendly, and requires only some local scripts to be run, but involves multiple, manual commands. However, the process has not been automated because I, the developer, almost always build the FPGA from source, and thus I have no personal use for this tool flow. If you prefer this flow, maybe you can turn it into an "easy" script; it's all open source.
 
 Assume that:
 - you have cloned, recursively, the [betrusted-soc](https://github.com/betrusted-io/betrusted-soc) repo
