@@ -99,6 +99,8 @@ The `-e mmy_key.nky` instructs the script to use your key to encrypt the final b
 
 "Simplest way" is put in quotes because this requires you to [set up the Litex+Vivado toolchain](https://github.com/betrusted-io/betrusted-wiki/wiki/SoC:-Built-It-From-Scratch), which consumes many gigabytes of data and requires many privacy-invasive steps.
 
+Once you have finished this step, you can skip to [Provision Your Device](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#provision-to-your-device)
+
 ### Use the Key (without build environment)
 The "hard way" is more privacy-friendly, and requires only some local scripts to be run, but involves multiple, manual commands.
 
