@@ -127,7 +127,8 @@ Config flags (32-bit field)
 | 18         | anti-rollforward ena  | bool                | if 1, version codes can't go forward too fast [4] |
 | 19-22      | roll-forward limit    | 4-bit nybble        | limit 0-15 of fast-forward updates (rev field); 0 locks out updates (all other roll-forward limits disregarded) |
 | 23-26      | roll-forward limit    | 4-bit nybble        | limit 0-15 of fast-forward updates (min field); 0 locks out updates (all other roll-forward limits disregarded |
-| 27-31      | reserved              | reserved            | reserved  |
+| 27         | initialized flag      | bool                | if 1, keys have gone through an initial provisioning step |
+| 28-31      | reserved              | reserved            | reserved  |
 
 [2] the way this is being used is actually closer to "pepper". Salt is unique per-password, "pepper" is stored in an HSM and shared across passwords. Since the password computations are happening "in the HSM", this is "pepper". Salt is relatively "expensive" due to the limited space of the `KEYROM`. Any per-password salt would be stored in FLASH memory, not the `KEYROM`, and thus outside the scope of this table.
 
