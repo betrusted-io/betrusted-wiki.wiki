@@ -115,7 +115,7 @@ The `KEYROM` has 32 slots for 256-bit keys, or 64 slots for 128-bit keys. All ke
 | 0xF8-0xFB  | pepper [2]            | 128 bits pepper     | 128 bits of pepper, unique per device, used for password hashes |
 | 0xFC       | anti-rollback [3]     | u8.u8.u8.u8         | min version code for FPGA gateware (maj.min.rev.ext) |
 | 0xFD       | anti-rollback         | u8.u8.u8.u8         | min version code for loader firmware (maj.min.rev.ext) |
-| 0xFE       | reseved               | reserved            | reserved |
+| 0xFE       | reserved              | reserved            | reserved |
 | 0xFF       | config flags          | config data         | 32 bits for config flags. See table below for config flags.
 
 Config flags (32-bit field)
