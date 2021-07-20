@@ -86,7 +86,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>>
 ```
 
-Copy and paste the hex string into my_key.nky.
+Copy and paste the hex string into `my_key.nky`.
 
 ### Use the Key (With Build Environment)
 The "simplest way" to embed your key into the SoC is to invoke the FPGA build script with the following arguments:
@@ -152,7 +152,7 @@ The following command takes your encrypted image and appends the plaintext CSR l
 python ./append_csr.py -b ./my_encrypted.bin -c ./build/csr.csv -o ./soc_csr.bin
 ```
 
-#### Provision to Your Device
+### Provision to Your Device
 
 The next steps would be run on a Raspberry Pi, which is used to drive the JTAG pins of the Precursor device directly. You need _something_ to drive the JTAG pins, because BBRAM fusing can only be done through JTAG; you can't do it through USB or via the internal JTAG loop-back alone (because BBRAM fusing forces the device into a reset state, while ironically, eFUse fusing does not). We've prepared the debug HAT for the Raspberry Pi and its matching debug cable to make it easy for you, but you could just as well do this with a Xilinx proprietary platform cable. Of course, the commands would be different, and we don't support that flow.
 
@@ -160,7 +160,7 @@ To set up the Raspberry Pi, please refer to the [README in betrusted-scripts](ht
 
 The output file of the final `append_csr.py` script above, `soc_csr.bin`, has been given a name that is default-compatible with the `provision-xous.sh` script from the betrusted-scripts repo. Copy this file to the `precursors` directory on your Raspberry Pi, and then run `provision-xous.sh -l -k` (the `-l -k` arguments suppress burning of the loader and the kernel, correspondingly). This will burn the BBRAM-fuse encrypted image. Upon completion of the burn, the Precursor device should _not_ boot, as it does not yet have the BBRAM key.
 
-#### Provision the BBRAM Key
+### Provision the BBRAM Key
 
 The final step is to provision the BBRAM key.
 
