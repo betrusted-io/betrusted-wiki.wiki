@@ -116,7 +116,7 @@ Let's also assume that you're grabbing a pre-built FPGA image, such as [those av
 * `csr.csv` is the CSR map in plaintext, necessary for USB updaters to operate
 * `rom.db` is the map of SLICE primitives in the FPGA to patch to inject your new KEYROM
 
-##### Populate the Key data and Re-Encrypt
+##### Populate the Key data
 
 The following commands takes your fuse key, and merges it with various other keys needed for secure boot, into an image that is the KEYROM accessible by Xous. You could skip this step, but then you couldn't do self-updates of the FPGA image, as the BBRAM or eFuse key would not exist in an area that the OS can read.
 
@@ -125,13 +125,40 @@ python ./gen_keyrom.py --efuse-key my_key.nky --dev-pubkey devkey/dev-x509.crt -
 python ./deps/rom-locate/key2bits.py -k keystore.bin -r rom.db > keystore.patch
 ```
 
+##### Re-Encrypt to Your Own Key
+
 The following commands takes the patch file you prepared in the previous command, and combines it with `my_key.nky`, and re-encrypts the FPGA bitstream to your new key.
 
 ```
 python .\deps\encrypt-bitstream-python\encrypt-bitstream.py --bbram -f build/gateware/betrusted_soc.bin -i dummy.nky -k my_key.nky -o my_encrypted -p keystore.patch
 ```
 
-The following command takes your encrypted image and appends the plaintext CSR locations, so that a USB updater knows where to poke to do updates (register locations can shift build-to-build).
+- The `--bbram` argument should be dropped if you are targeting eFuse
+- `betrusted_soc.bin` is the output of Vivado, encrypted with a null key
+- `dummy.nky` is the null key (input key)
+- `my_key.nky` is your new key
+- `my_encrypted` is the name of the output encrypted bitstream (a `.bin` suffix is automatically added)
+- `keystore.patch` is the patch file from the previous step that allows us to merge in the KEYROM data
+
+The following command takes your encrypted image and appends the plaintext CSR locations, so that a USB updater knows where to poke to do updates (as the exact register locations for peripherals can shift build-to-build):
+
 ```
 python .\append_csr.py -b .\my_encrypted.bin -c .\build\csr.csv -o .\soc_csr.bin
 ```
+
+##### Provision to Your Device
+
+The next steps would be run on a Raspberry Pi, which is used to drive the JTAG pins of the Precursor device directly. You need _something_ to drive the JTAG pins, because BBRAM fusing can only be done through JTAG; you can't do it through USB or via the internal JTAG loop-back alone (because BBRAM fusing forces the device into a reset state, while ironically, eFUse fusing does not). We've prepared the debug HAT for the Raspberry Pi and its matching debug cable to make it easy for you, but you could just as well do this with a Xilinx proprietary platform cable. Of course, the commands would be different, and we don't support that flow.
+
+To set up the Raspberry Pi, please refer to the [README in betrusted-scripts](https://github.com/betrusted-io/betrusted-scripts).
+
+The output file of the final `append_csr.py` script above, `soc_csr.bin`, has been given a name that is default-compatible with the `provision-xous.sh` script from the betrusted-scripts repo. Copy this file to the `precursors` directory on your Raspberry Pi, and then run `provision-xous.sh -l -k` (the `-l -k` arguments suppress burning of the loader and the kernel, correspondingly). This will burn the BBRAM-fuse encrypted image. Upon completion of the burn, the Precursor device should _not_ boot, as it does not yet have the BBRAM key.
+
+The final step is to provision the BBRAM key.
+
+- copy `my_key.nky` to your provisioning device (e.g. the Raspberry Pi), placing it in the `betrusted_scripts/jtag-tools` directory.
+- Inside the `jtag-tools` directory, run `./bbram_gen.py -k my_key.nky`. This will create a file `my_key.jtg` which is a JTAG GPIO command script that does the BBRAM programming.
+- Run `./jtag_gpio.py -f my_key.jtg`. This will execute the JTAG programming script and load the BBRAM key into the Precursor device. You can add the `-d` command to confirm things are working; note that the `bbkey_rbk` fields are shifted to the left by 5 bits due to padding on the JTAG readback chain.
+- Change back to the `betrusted_scripts` repo directory and run `reset-soc.sh`. This should trigger a reload of the encrypted bitstream, using the now-loaded BBRAM keys. The FPGA should boot at this point.
+
+If that's a lot to take in, it is. Eventually this process will be streamlined but right now, it's a set of disjoint tools that need to be integrated into a final user-friendly tool for burning.
