@@ -70,7 +70,7 @@ The StartCBC and HMAC are AES IV and SHA HMAC values. You can fill them in, but 
 
 ## How Do I Externally Provision My Device?
 
-External provisioning is a slightly complicated process, and it's only recommended for flows that target the BBRAM. Therefore, the commands presented here will be for a BBRAM-targeted build.
+External provisioning is a slightly complicated process, and it's only recommended for flows that target the BBRAM (eFuse flows should use self-provisioning, once that is finalized). Therefore, the commands presented here will be for a BBRAM-targeted build.
 
 ### Make Your Key
 
