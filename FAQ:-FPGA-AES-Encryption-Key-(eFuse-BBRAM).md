@@ -74,7 +74,7 @@ External provisioning is a slightly complicated process, and it's only recommend
 
 ### Make Your Key
 
-In these examples, we assume you have prepared your AES key in a file called "my_key.nky". We don't have a convenience script to generate these files automatically. Typically, what I do is open the key file in a text editor, and then in another window I open a Python REPL and use the following commands to generate the key:
+In these examples, we assume you have prepared your AES key in a file called `my_key.nky`. We don't have a convenience script to generate these files automatically. Typically, what I do is open the key file in a text editor, and then in another window I open a Python REPL and use the following commands to generate the key:
 
 ```
 Python 3.8.10 (default, Jun  2 2021, 10:49:15)
@@ -104,7 +104,11 @@ Once you have finished this step, you can skip to [Provision Your Device](https:
 ### Use the Key (without build environment)
 The "hard way" is more privacy-friendly, and requires only some local scripts to be run, but involves multiple, manual commands.
 
-Let's assume that you have cloned, recursively, the [betrusted-soc](https://github.com/betrusted-io/betrusted-soc) repo; that you have prepared my_key.nky; that you are running a relatively recent Python 3 (3.5 iirc is the minimum requirement); and that you are currently in the root directory of the betrusted-soc repo. 
+Assume that:
+- you have cloned, recursively, the [betrusted-soc](https://github.com/betrusted-io/betrusted-soc) repo
+- you have prepared `my_key.nky`, and placed it in the `betrusted-soc` root.
+- that you are running a recent enough Python 3 (3.5 iirc is the minimum requirement; some packages may be missing depending on your distro)
+- and that you are currently in the root directory of the betrusted-soc repo. 
 
 Let's also assume that you're grabbing a pre-built FPGA image, such as [those available from the CI server](https://ci.betrusted.io/latest-ci/).
 
