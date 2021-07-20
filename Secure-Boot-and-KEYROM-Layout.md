@@ -25,7 +25,7 @@ Reading [How Does Precursor Get to the Reset Vector?](https://github.com/betrust
 
 In typical mask-defined silicon, the "root of trust" is defined by code stored in an immutable ROM plus keys burned into an eFuse.
 
-Precursor has an FPGA-based SoC, which is mutable. However, one can burn a 256-bit "eFuse AES key" that is built into the silicon of the FPGA. This mechanism is intrinsic to the FPGA's fixed silicon, and cannot be changed or bypassed once configured correctly.
+Precursor has an FPGA-based SoC, which is mutable. However, one can burn a 256-bit ["eFuse AES key"](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)) that is built into the silicon of the FPGA. This mechanism is intrinsic to the FPGA's fixed silicon, and cannot be changed or bypassed once configured correctly.
 
 Thus, users can create an effectively immutable root of trust by burning the 256-bit AES key that secures the bitstream, and destroying any copy of the key. This bitstream defines Precursor's CPU, including its initial ROM image, which holds any public keys used to verify the downstream firmware.
 
