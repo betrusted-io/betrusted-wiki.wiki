@@ -37,9 +37,10 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 * [Loader](https://github.com/betrusted-io/xous-core/blob/main/loader/README.md) Stage 1 loader for the kernel
 * [Suspend/resume](https://github.com/betrusted-io/betrusted-wiki/wiki/Suspend-Resume)
 
-### Pre-Boot
+### Pre-Boot & Security
 * [What happens before boot?](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) fills in the details of everything that happens before the first instruction gets run.
 * "[Secure Boot](https://github.com/betrusted-io/betrusted-wiki/wiki/Secure-Boot-and-KEYROM-Layout)" and key ROM layout
+* [eFuse/BBRAM FPGA key](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)) FAQ
 
 ### Between the Software and Hardware: Hardware Abstractions
 * [UTRA](https://github.com/betrusted-io/xous-core/tree/main/svd2utra) Hardware register access abstraction for Xous
