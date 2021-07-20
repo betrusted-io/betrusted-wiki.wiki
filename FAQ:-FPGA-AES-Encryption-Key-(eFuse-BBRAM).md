@@ -136,7 +136,7 @@ python ./deps/rom-locate/key2bits.py -k keystore.bin -r rom.db > keystore.patch
 The following commands takes the patch file you prepared in the previous command, and combines it with `my_key.nky`, and re-encrypts the FPGA bitstream to your new key.
 
 ```
-python .\deps\encrypt-bitstream-python\encrypt-bitstream.py --bbram -f build/gateware/betrusted_soc.bin -i dummy.nky -k my_key.nky -o my_encrypted -p keystore.patch
+python ./deps/encrypt-bitstream-python/encrypt-bitstream.py --bbram -f build/gateware/betrusted_soc.bin -i dummy.nky -k my_key.nky -o my_encrypted -p keystore.patch
 ```
 
 - The `--bbram` argument should be dropped if you are targeting eFuse
@@ -149,7 +149,7 @@ python .\deps\encrypt-bitstream-python\encrypt-bitstream.py --bbram -f build/gat
 The following command takes your encrypted image and appends the plaintext CSR locations, so that a USB updater knows where to poke to do updates (as the exact register locations for peripherals can shift build-to-build):
 
 ```
-python .\append_csr.py -b .\my_encrypted.bin -c .\build\csr.csv -o .\soc_csr.bin
+python ./append_csr.py -b ./my_encrypted.bin -c ./build/csr.csv -o ./soc_csr.bin
 ```
 
 #### Provision to Your Device
