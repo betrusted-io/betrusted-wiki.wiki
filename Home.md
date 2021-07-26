@@ -69,7 +69,7 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 
 # External Talks and Papers
 
-* [RISC-V International](https://invidious.snopyta.org/watch?v=Ift4Pt7WJCI) Seattle RISC-V Group Betrusted Progress Call
+* [RISC-V International](https://www.youtube.com/watch?v=Ift4Pt7WJCI) Seattle RISC-V Group Betrusted Progress Call
 * [36c3](https://www.youtube.com/watch?v=Hzb37RyagCQ) Introducing the core principles that motivate the hardware architecture
 * [LCA20](https://www.youtube.com/watch?v=_pIr3Q7gqNI) Evolution and planning of the overall project, including software layers
 * [FOSSNORTH20](https://www.youtube.com/watch?v=w8BA6_9HCzk) Precursor overview talk
