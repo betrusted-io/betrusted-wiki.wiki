@@ -118,7 +118,7 @@ The `KEYROM` has 32 slots for 256-bit keys, or 64 slots for 128-bit keys. All ke
 | 0xFE       | reserved              | reserved            | reserved |
 | 0xFF       | config flags          | config data         | 32 bits for config flags. See table below for config flags.
 
-Config flags (32-bit field)
+Config flags (32-bit field, big endian)
 | offset     | function              | type                |     notes      |
 | ---------- | --------------------- | ------------------- | -------------- |
 | 0-15       | version               | u8.u8               | version number (major.minor) of fuse table |
