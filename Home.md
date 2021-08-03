@@ -6,7 +6,8 @@
 * Stable binaries are still a WIP.
 
 ## Hello World!
-* One should be able to run `cargo xtask run` after cloning `xous-core`, and it will pop up a "host-mode" emulated version of Precursor. This works with stable Rust for version 1.51 or later. You may need to install some libraries, such as `libxkbdcommon-dev`, depending upon your local config.
+* You will need Rust 1.54, and you will need to install Xous `libstd` by [following the instructions here](https://github.com/betrusted-io/rust#readme)
+* Now, one should be able to run `cargo xtask run` after cloning `xous-core`, and it will pop up a "host-mode" emulated version of Precursor. You may need to install some additional libraries, such as `libxkbdcommon-dev`, depending upon your local config.
 * [Adding a `shellchat` command](https://github.com/betrusted-io/xous-core/blob/main/services/shellchat/README.md) is a good starting point for newcomers to Xous.
 * [Jargon](https://github.com/betrusted-io/betrusted-wiki/wiki/Jargon): Confused by terms like SoC and EC? You're not alone.
 
