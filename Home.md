@@ -1,9 +1,12 @@
 # Get Started
 
-## Update Your device
+## Update Your Device
 * [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device.
 * [Bleeding-edge binaries](https://ci.betrusted.io/latest-ci/) can be found at the CI server. Use at your own risk.
 * Stable binaries are still a WIP.
+
+## Using Your Device
+* [Initialize Root Keys](https://github.com/betrusted-io/betrusted-wiki/wiki/Initializing-Root-Keys) on "factory new" devices, by selecting the item from the main menu. If you don't see this option but instead you see "Install Gateware Update", this means someone has already setup the root keys on the device.
 
 ## Hello World!
 * You will need Rust 1.54, and you will need to install Xous `libstd` by [following the instructions here](https://github.com/betrusted-io/rust#readme)
