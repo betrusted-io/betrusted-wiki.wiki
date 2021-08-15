@@ -13,7 +13,7 @@ Once you're ready to trust your device, select the "Initialize root keys" option
 [[images/initialize_root_keys.png]]
 
 You will be required to pick two passwords:
-* The "update" password is a critical password for system security that you will enter rarely. We recommend using a memorable phrase.
+* The "update" password is a critical password for system security that you will enter only after applying an update to the gateware or OS. We recommend using a memorable phrase.
 * The "device unlock" password is a relatively low-impact password that you will enter regularly. A simple PIN or password should suffice.
 
 The "device unlock" password is low-impact because you may be forced to disclose the password; for example, at a customs checkpoint, or under force of subpoena. Data which you which to keep in confidence can be protected with further sets of passwords, which are designed to be plausibly deniable: there is no forensic difference between simply forgetting plausibly deniable passwords, and erasing the data from the device. "Device unlock" thus serves primarily as a deterrent to nosy neighbors and petty theft.
