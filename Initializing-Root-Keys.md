@@ -1,5 +1,13 @@
 Precursor has several security keys. Before you can start doing anything, however, you need to initialize a set of "root keys". This should be done only after you're satisfied that you are ready to trust your Precursor device. The threshold for that is up to you -- you can rebuild your own softcore-CPU and OS, and inspect every component on the motherboard; or you can just assume that out of the box everything is cool. Everyone has a different use case, and there is no one answer to this.
 
+Your device will inform you that there is a security problem by putting a dashed line through the top status bar:
+
+[[images/dashed_line.png]]
+
+Anytime you see this, it means something did not check out in the full security path. You will expect to see this on the following occasions:
+- A brand new device, without root keys
+- After installing a firmware update, but before you have self-signed the update
+
 Once you're ready to trust your device, select the "Initialize root keys" option from the main menu on Precursor, which is accessed by pressing the middle of the D-pad button immediately beneath the center of the screen. 
 
 [[images/initialize_root_keys.png]]
