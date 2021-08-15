@@ -17,6 +17,7 @@ Every password request will inform you of which password is being requested, and
 Some things to keep in mind:
 - An authentic password request will only show up as inverted text (white text on a black background)
 - You can use the left/right D-pad keys to select the visibility of the password. By default, the last two characters are shown, and the rest are hidden. Toggling left shows all characters, toggling right hides all characters.
+- The pattern of lines in the background will change every time. They are drawn to "deface" any background content and prevent it from attempting to masquerade as a valid password request. If you see random lines drawn over your password request, do not trust the request!
 
 In many cases, you will also be asked to pick a password retention policy (keep until reboot/keep until suspend/use once).
 
