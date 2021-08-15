@@ -18,7 +18,11 @@ You will be required to pick two passwords:
 
 The "device unlock" password is low-impact because you may be forced to disclose the password; for example, at a customs checkpoint, or under force of subpoena. Data which you which to keep in confidence can be protected with further sets of passwords, which are designed to be plausibly deniable: there is no forensic difference between simply forgetting plausibly deniable passwords, and erasing the data from the device. "Device unlock" thus serves primarily as a deterrent to nosy neighbors and petty theft.
 
-Every password request will inform you of which password is being requested, and why, along with the security impact (critical/important/low).
+Every password request will inform you of which password is being requested, and why, along with the security impact, as defined as follows:
+
+- Critical: indicates compromise can lead to total loss of all secrets and integrity
+- Isolated: indicates compromise can lead to only the loss of secrecy for the associated data compartment
+- Low: indicates a compromise may lead to the incidental disclosure of metadata or "non-secrets"
 
 [[images/password_request.png]]
 
