@@ -164,6 +164,7 @@ Linux users can use `lsusb` to see a device with an entry similar to `Bus 003 De
 1. Plug your device into your computer via USB.
 1. Load your firmware by running `cargo xtask burn-kernel`, `cargo xtask burn-loader`, `cargo xtask burn-soc`.
 1. Apply your gateware update by selecting `Install Gateware Update` from the root menu of your Precursor device, and follow the on-screen instructions. If you only have the option to `Initialize Root Keys`, then you have not set any passwords, and you should use the "factory reset" path below.
+1. Sign your updated kernel and loader by selecting the `Sign Xous update` option from the main menu. This protects your update from further modification by signing with a key that is only known to your device.
 
 ### Factory Reset the SoC FPGA
 1. Clone the [xous-core](https://github.com/betrusted-io/xous-core/) repo. Change into the repository's root directory.
