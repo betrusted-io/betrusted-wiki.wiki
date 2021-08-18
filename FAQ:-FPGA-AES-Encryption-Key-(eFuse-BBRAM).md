@@ -70,6 +70,25 @@ The StartCBC and HMAC are AES IV and SHA HMAC values. You can fill them in, but 
 
 ## How Do I Externally Provision My Device?
 
+You will need the following equipment to provision your device:
+
+* A Raspberry Pi with the debug HAT installed
+* Your Precursor with the debug cable installed, and connected to the Raspberry Pi HAT
+* The [betrusted-scripts](https://github.com/betrusted-io/betrusted-scripts) repo cloned into your Raspberry Pi
+* `pexpect` installed on the Rpi (via `pip3 install pexpect`)
+
+Assuming you have this setup ready, you can burn BBRAM keys into the device, whether or not you have
+already initialized root keys. The procedure is as follows:
+
+1. (Optional) Unplug the Rpi from the network, to mitigate the possibility of key exfiltration
+1. Turn on both the Rpi and the Precursor
+1. Change directory into `betrusted-scripts` and run `./bbram_helper.py`
+1. Follow the on-screen instructions: you'll have to hit enter on both the RPi and the Precursor device, and enter your update password if you've already set it. After a couple of minutes the BBRAM keys will be burned.
+1. Power down the Raspberry Pi and leave it off for a few minutes to ensure the BBRAM key copy it received has been erased from DRAM. If you're particularly paranoid, destroy the SD card used to boot the Rpi as well. 
+
+***
+## Legacy Notes -- Doing it the Hard Way
+
 External provisioning is a slightly complicated process, and it's only recommended for flows that target the BBRAM (eFuse flows should use self-provisioning, once that is finalized). Therefore, the commands presented here will be for a BBRAM-targeted build.
 
 ### Make Your Key
