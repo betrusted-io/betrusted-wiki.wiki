@@ -7,7 +7,7 @@
 
 ## Setting up Security
 * [Initialize Root Keys](https://github.com/betrusted-io/betrusted-wiki/wiki/Initializing-Root-Keys) on "factory new" devices, by selecting the item from the main menu. If you don't see this option but instead you see "Install Gateware Update", this means someone has already setup the root keys on the device.
-* (Optional) [Burn Battery-Backed RAM keys](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#how-do-i-externally-provision-my-device) Note: do not use this if you plan to store long-term secrets on the device. As the name implies, these keys are lost if you forget to charge your device -- and all the secrets within.
+* (Optional) [Burn Battery-Backed RAM keys](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#how-do-i-externally-provision-my-device) Note: do not use this if you plan to store long-term secrets on the device. As the name implies, these keys are lost if you forget to charge your device -- and all the secrets within. This path is mainly for developers looking to test the self-provisioning code, or for users with secrets that require a self-destruct mechanism. The eFuse path -- an indelible key -- will be finalized after production is run, and we have more sacrificial units with which to test.
 
 ## Hello World!
 * You will need Rust 1.54, and you will need to install Xous `libstd` by [following the instructions here](https://github.com/betrusted-io/rust#readme)
