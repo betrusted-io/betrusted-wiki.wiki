@@ -12,6 +12,8 @@ Once you're ready to trust your device, select the "Initialize root keys" option
 
 [[images/initialize_root_keys.png]]
 
+If you don't see this option, but are instead presented with the option to "install gateware update" and "sign xous", this means someone has previously initialized the root keys on your device. Assuming the device has not had its eFuses burned, you should be able to wipe the device to a factory-new state and re-install keys; however, there is no way to recover the root keys without knowing the passwords used to secure them.
+
 You will be required to pick two passwords:
 * The "update" password is a critical password for system security that you will enter only after applying an update to the gateware or OS. We recommend using a memorable phrase.
 * The "device unlock" password is a relatively low-impact password that you will enter regularly. A simple PIN or password should suffice.
