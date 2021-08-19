@@ -10,8 +10,8 @@
 * (Optional) [Burn Battery-Backed RAM keys](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#how-do-i-externally-provision-my-device) Note: do not use this if you plan to store long-term secrets on the device. As the name implies, these keys are lost if you forget to charge your device -- and all the secrets within. This path is mainly for developers looking to test the self-provisioning code, or for users with secrets that require a self-destruct mechanism. The eFuse path -- an indelible key -- will be finalized after production is run, and we have more sacrificial units with which to test.
 
 ## Hello World!
-* You will need Rust 1.54, and you will need to install Xous `libstd` by [following the instructions here](https://github.com/betrusted-io/rust#readme)
-* Now, one should be able to run `cargo xtask run` after cloning `xous-core`, and it will pop up a "host-mode" emulated version of Precursor. You may need to install some additional libraries, such as `libxkbdcommon-dev`, depending upon your local config.
+* You will need Rust >=1.54
+* One should be able to run `cargo xtask run` after cloning `xous-core`, and it will pop up a "host-mode" emulated version of Precursor. You should be prompted to install the `xous` target; if this fails, you can follow [these instructions](https://github.com/betrusted-io/rust#readme). You may also need to install some additional libraries, such as `libxkbdcommon-dev`, depending upon your local config.
 * [Adding a `shellchat` command](https://github.com/betrusted-io/xous-core/blob/main/services/shellchat/README.md) is a good starting point for newcomers to Xous.
 * [Jargon](https://github.com/betrusted-io/betrusted-wiki/wiki/Jargon): Confused by terms like SoC and EC? You're not alone.
 
