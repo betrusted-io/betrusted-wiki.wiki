@@ -23,6 +23,16 @@ We do not yet have a stable release train, but are hoping to get one in place by
 # USB Method
 Precursor supports firmware updates over USB, assuming you have not spoiled the base FPGA and firmware images (if you have, see the "Failsafe Method"). This method is preferred for end users and is currently in Beta.
 
+## I Don't RTFM. Give me the Latest Xous!
+
+Run [`update_ci.sh`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_ci.sh).
+
+This will pull the latest CI binaries and stage them on your Precursor device over USB. Assumes you've already initialized your root keys; don't forget to run "Install gateware update" from the main menu on the Precursor device when you're done.
+
+Trouble running the script? Can't figure out a configuration issue? Need to update the EC? Read on.
+
+## TFM
+
 The SoC FPGA can be updated directly by USB, while the EC FPGA requires a two-stage update which is mediated by the SoC FPGA.
 
 There are two components to the SoC FPGA: the gateware, and the firmware. The gateware is the FPGA bitstream itself. Re-imaging this can radically reshape the capabilities of your device, and also brick it if you do it wrong.
