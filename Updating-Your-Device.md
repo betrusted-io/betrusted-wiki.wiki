@@ -223,6 +223,16 @@ In either case, you will have to plug in the debug cable and use the "Failsafe" 
 
 If you have a pre-release unit, you will want to use the Failsafe method to update your device. This is because neither the FPGA nor the firmware image have stabilized sufficiently for USB updates to be reliable. The "failsafe" method is exactly the method used in the factory to provision a blank device, and can recover a Precursor from almost any software misconfiguration.
 
+## I Don't RTFM. Point Me At a Script.
+
+You'll want to run [`update_xous.sh`](https://github.com/betrusted-io/betrusted-scripts/blob/main/update_xous.sh).
+
+- Assumes you've already initialized root keys
+- Assumes you've already got the debug cable hooked up, and your Raspberry Pi configured
+- Assumes you know how to stage the firmware objects for updating
+
+Confused? read on.
+
 ## Prerequisites
 
 * Precursor device
