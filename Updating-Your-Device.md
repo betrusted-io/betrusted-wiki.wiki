@@ -20,9 +20,12 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
 
 Run [`update_ci.sh`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_ci.sh).
 
-This will pull the latest CI binaries and stage them on your Precursor device over USB. Assumes you've already initialized your root keys; don't forget to run "Install gateware update" from the main menu on the Precursor device when you're done.
+- This will pull the latest CI binaries and stage them on your Precursor device over USB.
+- You may need to set up Python dependencies and udev rules
+- Assumes you've already initialized your root keys
+- Don't forget to run "Install gateware update" from the main menu on the Precursor device when you're done.
 
-Trouble running the script? Can't figure out a configuration issue? Need to update the EC? Read on.
+Trouble running the script? Can't figure out a dependency? Running Windows? Need to update the EC? Read on.
 
 ## TFM
 
