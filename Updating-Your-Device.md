@@ -7,12 +7,7 @@ There are two methods for doing an update:
 
 As of August 2021, Failsafe is still the most tested method for updates, but USB updates "should" work at this point, assuming you are running Xous 0.9 or later.
 
-There are two FPGAs inside Precursor, each with different update paths. Read [this guide](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) or click on the overview block diagram below to understand the technical details of the update paths.
-
-<p align="center">
-<a href="https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F">
-<img src="https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/config-overview.png"  width="350" /></a>
-</p>
+There are two FPGAs inside Precursor, each with different update paths. Read [this guide](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) to understand the technical details of the update paths.
 
 ## Where Can I Find The Update Files?
 Bleeding-edge binaries can be found at the [CI server](https://ci.betrusted.io/latest-ci/). Use at your own risk.
