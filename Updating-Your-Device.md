@@ -9,13 +9,11 @@ As of August 2021, Failsafe is still the most tested method for updates, but USB
 
 There are two FPGAs inside Precursor, each with different update paths. Read [this guide](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) to understand the technical details of the update paths.
 
-## Where Can I Find The Update Files?
-Bleeding-edge binaries can be found at the [CI server](https://ci.betrusted.io/latest-ci/). Use at your own risk.
-
-We do not yet have a stable release train, but are hoping to get one in place by early 2022.
+* Bleeding-edge binaries can be found at the [CI server](https://ci.betrusted.io/latest-ci/). Use at your own risk.
+* We do not yet have a stable release train, but are hoping to get one in place by early 2022.
 
 
-# USB Method
+# USB Updates
 Precursor supports firmware updates over USB, assuming you have not spoiled the base FPGA and firmware images (if you have, see the "Failsafe Method"). This method is preferred for end users and is currently in Beta.
 
 ## I Don't RTFM. Give me the Latest Xous!
