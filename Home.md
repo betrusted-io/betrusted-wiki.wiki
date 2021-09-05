@@ -18,7 +18,7 @@
 * [Jargon](https://github.com/betrusted-io/betrusted-wiki/wiki/Jargon): Confused by terms like SoC and EC? You're not alone.
 
 ### Getting past Hello World
-* [Xous v0.8](https://github.com/betrusted-io/xous-core/blob/main/RELEASE-v0.8.md#xous-08-messaging-api-in-practice) API documentation and examples
+* [Xous API](https://github.com/betrusted-io/xous-core/blob/main/API.md) API documentation and examples
 * [Build the SoC from Scratch](https://github.com/betrusted-io/betrusted-wiki/wiki/SoC:-Built-It-From-Scratch)
 
 ***
