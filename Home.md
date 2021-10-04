@@ -3,7 +3,7 @@
 ## Update Your Device
 * [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device.
 * [Bleeding-edge binaries](https://ci.betrusted.io/latest-ci/) can be found at the CI server. Use at your own risk.
-* Stable binaries are still a WIP.
+* [Releases](https://ci.betrusted.io/releases/): please check the corresponding README within each subdir for notes.
 
 ## Setting up Security
 * [Initialize Root Keys](https://github.com/betrusted-io/betrusted-wiki/wiki/Initializing-Root-Keys) on "factory new" devices, by selecting the item from the main menu.
