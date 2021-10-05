@@ -24,6 +24,7 @@ Run [`update_ci.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tool
 - You may need to set up Python dependencies and udev rules
 - Assumes you've already initialized your root keys
 - Don't forget to run "Install gateware update" from the main menu on the Precursor device when you're done.
+- Run `ecup auto` as well, if there is an EC update in the latest release. If you're not sure, it doesn't hurt to run it.
 
 Trouble running the script? Can't figure out a dependency? Running Windows? Need to update the EC? Read on.
 
