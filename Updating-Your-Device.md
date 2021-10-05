@@ -18,9 +18,9 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
 
 ## I Don't RTFM. Give me the Latest Xous!
 
-Run [`update_ci.sh`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_ci.sh).
+Run [`update_ci.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_ci.sh).
 
-- This will pull the latest CI binaries and stage them on your Precursor device over USB.
+- This will pull the latest "stable" CI binaries and stage them on your Precursor device over USB.
 - You may need to set up Python dependencies and udev rules
 - Assumes you've already initialized your root keys
 - Don't forget to run "Install gateware update" from the main menu on the Precursor device when you're done.
@@ -111,8 +111,9 @@ full-speed packet rates being throttled on AMD motherboards by the chipset, but 
 
 ### Usage
 
-`usb_update.py` works with Precursor devices that have Xous 0.8 or 0.9. Later releases may work,
-but check the release notes.
+`update_ci.sh` is a shell script that (a) checks the CI server for either the latest bleeding-edge or the latest stable release, and (b) stages the most typical artifacts you need to update the device. You must pass it the argument of `-s` or `-b`, for `stable` or `bleeding-edge`, to select which release train you want to try, and afterwards you need to run `install gateware update` from the menu to get the SOC data to take hold (assuming you've provisioned the root keys). If the EC has changed as well in the latest update, you should run `ecup auto` to update all the EC artifacts.
+
+For a more fine-grained, command-line oriented update, `usb_update.py` is what you want.
 
 The updater encodes the offsets of every binary location in the script. When these locations shift,
 then the updater script should no longer be used for a given Precursor revision.
