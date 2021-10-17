@@ -347,6 +347,9 @@ Provisioning is done by through scripts contained inside the https://github.com/
 2. Power on the Precursor device
 3. Run the corresponding update script, e.g. `update_xous.sh` if you're flashing Xous firmware.
 
+If you're running a 64-bit kernel on your Raspberry 4, the default build of `fomu-flash` will fail with `Unable to initialize GPIO`. As a quick remedy, you can use a [workaround](https://github.com/betrusted-io/fomu-flash/pull/1).
+
+
 ## Storing the Unused Cable
 
 If you need to carry around your Precursor device with the cable installed, you can do this by taping the cable to the back of the device.
