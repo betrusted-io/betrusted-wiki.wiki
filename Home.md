@@ -27,8 +27,8 @@
 Organized, roughly, from top of the stack and drilling into the hardware.
 
 ### Xous: OS Services
-* [Xous Book](https://betrusted.io/xous-book/)
 * [Xous API](https://github.com/betrusted-io/xous-core/blob/main/API.md) documentation and examples
+* [Xous Book](https://betrusted.io/xous-book/) (work in progress)
 * [Services](https://github.com/betrusted-io/xous-core/blob/main/services/README.md) describes the various servers that compose the services provided by the Xous microkernel.
 * [Push Events](https://github.com/betrusted-io/xous-core/wiki/Push-Events-and-Listeners)
 * [GAM](https://github.com/betrusted-io/xous-core/tree/main/services/gam) Graphical Abstraction Manager
