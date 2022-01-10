@@ -68,6 +68,9 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 * [On-line health monitoring](https://github.com/betrusted-io/betrusted-wiki/wiki/TRNG-Online-Health-Monitors)
 * [Post-Generation Conditioning](https://github.com/betrusted-io/betrusted-wiki/wiki/TRNG-Data-Conditioning) with ChaCha
 
+### Audit Trail
+* [crate-scraper](https://github.com/betrusted-io/crate-scraper) is the beginning of a tool that helps with audit trails. It saves all the source code derived from `crates.io` to build Xous, and collates all the `build.rs` files into a single mega-file for faster manual inspection.
+
 ### Meta-Issues
 * [imports](https://github.com/betrusted-io/xous-core/tree/main/imports) How imported repositories that are not yet stand-alone crates are managed
 * [Emulation](https://github.com/betrusted-io/xous-core/tree/main/emulation)
