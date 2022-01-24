@@ -14,7 +14,9 @@
 * One should be able to run `cargo xtask run` after cloning `xous-core`, and it will pop up a "host-mode" emulated version of Precursor.
   - You should be prompted to install the `xous` target; if this fails, you can follow [these instructions](https://github.com/betrusted-io/rust#readme). You may need to remove the target directory, as well, to reset the build state after installing.
   - You may also need to install some additional libraries, such as `libxkbdcommon-dev`.
-* [Adding a `shellchat` command](https://github.com/betrusted-io/xous-core/blob/main/services/shellchat/README.md) is a good starting point for newcomers to Xous.
+* [`repl` app demo](https://github.com/betrusted-io/xous-core/blob/main/apps/repl/README.md) is the starting point for users who want to interact with their device by typing commands. This demo leverages more of the Xous UX built-in frameworks.
+* [`ball` app demo](https://github.com/betrusted-io/xous-core/blob/main/apps/ball/README.md) is the starting point for users who prefer to run close to the bare iron, getting only key events and a framebuffer for crafting games and bespoke apps.
+
 * [Jargon](https://github.com/betrusted-io/betrusted-wiki/wiki/Jargon): Confused by terms like SoC and EC? You're not alone.
 
 ### Getting past Hello World
