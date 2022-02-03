@@ -18,7 +18,11 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
 
 ## I Don't RTFM. Give me the Latest Xous!
 
-Run [`update_ci.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_ci.sh).
+**I just got my device** and want the fastest path:
+- Run [`factory_reset.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.sh)
+
+**I have been using my device** and don't want to lose data:
+- Run [`update_ci.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_ci.sh).
 
 - This will pull the latest "stable" CI binaries and stage them on your Precursor device over USB.
 - You may need to set up Python dependencies and udev rules
