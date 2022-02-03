@@ -1,17 +1,14 @@
 **WARNING** applying an update incorrectly will wipe all your secret data. If you are applying a SoC update be sure to *stage* your update and then use Precursor itself to provision your existing secrets into the updated files. Do not do the "factory reset" path.
 
 There are two methods for doing an update:
-
 - Hardware & kernel developers should use [Failsafe](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#failsafe-method)
 - Application developers and users should use [USB](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#usb-method)
 
-As of August 2021, Failsafe is still the most tested method for updates, but USB updates "should" work at this point, assuming you are running Xous 0.9 or later.
+Releases can be found here:
+- [Bleeding-edge binaries](https://ci.betrusted.io/latest-ci/). Use at your own risk.
+- ["Stable" releases](https://ci.betrusted.io/releases/). Testing was involved, but probably not enough.
 
-There are two FPGAs inside Precursor, each with different update paths. Read [this guide](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) to understand the technical details of the update paths.
-
-* Bleeding-edge binaries can be found at the [CI server](https://ci.betrusted.io/latest-ci/). Use at your own risk.
-* We do not yet have a stable release train, but are hoping to get one in place by early 2022.
-
+See [technical details](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) for insight into how updates work: there are two FPGAs inside Precursor, each with different update paths.
 
 # USB Updates
 Precursor supports firmware updates over USB, assuming you have not spoiled the base FPGA and firmware images (if you have, see the "Failsafe Method"). This method is preferred for end users and is currently in Beta.
@@ -20,7 +17,7 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
 
 **I just got my device** and want the fastest path:
 - Run [`factory_reset.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.sh). This will wipe all keys and stored data.
-- On the Precursor device, run `ecup auto`. This will update the EC. Failure to do this will lead to problems with the connection manager.
+- Then, *on the Precursor device*, run `ecup auto`. This will update the EC. Failure to do this will lead to problems with the connection manager.
 
 **I have been using my device** and don't want to lose data:
 - Run [`update_ci.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_ci.sh).
