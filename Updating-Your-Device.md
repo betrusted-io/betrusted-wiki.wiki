@@ -11,7 +11,7 @@ Releases can be found here:
 See [technical details](https://github.com/betrusted-io/betrusted-wiki/wiki/How-Does-Precursor-Get-to-the-Reset-Vector%3F) for insight into how updates work: there are two FPGAs inside Precursor, each with different update paths.
 
 # USB Updates
-Precursor supports firmware updates over USB, assuming you have not spoiled the base FPGA and firmware images (if you have, see the "Failsafe Method"). This method is preferred for end users and is currently in Beta.
+Precursor supports firmware updates over USB, assuming you have not spoiled the base FPGA and firmware images (if you have, see the "Failsafe Method"). This method is preferred for end users.
 
 ## I Don't RTFM. Give me the Latest Xous!
 
