@@ -19,16 +19,16 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
 ## I Don't RTFM. Give me the Latest Xous!
 
 **I just got my device** and want the fastest path:
-- Run [`factory_reset.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.sh)
+- Run [`factory_reset.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.sh). This will wipe all keys and stored data.
+- On the Precursor device, run `ecup auto`. This will update the EC. Failure to do this will lead to problems with the connection manager.
 
 **I have been using my device** and don't want to lose data:
 - Run [`update_ci.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_ci.sh).
-
-- This will pull the latest "stable" CI binaries and stage them on your Precursor device over USB.
-- You may need to set up Python dependencies and udev rules
-- Assumes you've already initialized your root keys
-- Don't forget to run "Install gateware update" from the main menu on the Precursor device when you're done.
-- Run `ecup auto` as well, if there is an EC update in the latest release. If you're not sure, it doesn't hurt to run it.
+  - Assumes you've already initialized your root keys
+  - You will need to run "Install gateware update" from the main menu on the Precursor device to overlay your existing root keys into the update.
+  - You will need to run `ecup auto` as well, if there is an EC update in the latest release. If you're not sure, it doesn't hurt to run it.
+  - This will pull the latest "stable" CI binaries and stage them on your Precursor device over USB.
+  - You may need to set up Python dependencies and udev rules
 
 Trouble running the script? Can't figure out a dependency? Running Windows? Need to update the EC? Read on.
 
