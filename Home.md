@@ -65,6 +65,7 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 
 ### Hardware Documentation
 * [SoC register set](https://ci.betrusted.io/betrusted-soc/doc/index.html) / generated from [SoC Litex Design Source](https://github.com/betrusted-io/betrusted-soc/blob/main/betrusted_soc.py)
+* [SoC block diagram](https://github.com/betrusted-io/betrusted-soc#readme) is embedded in the README for the SoC
 * [EC register set](https://ci.betrusted.io/betrusted-ec/doc/) / generated from [EC Litex Design Source](https://github.com/betrusted-io/betrusted-ec/blob/main/betrusted_ec.py)
 * [Hardware design files](https://github.com/betrusted-io/betrusted-hardware) PDFs of schematics are in the "mainboard-*" directories
 
