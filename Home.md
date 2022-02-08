@@ -40,7 +40,7 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 * [GAM](https://github.com/betrusted-io/xous-core/tree/main/services/gam) Graphical Abstraction Manager
 * [xous-names](https://github.com/betrusted-io/xous-core/tree/main/services/xous-names) Name resolution for server IDs
 * [Localization](https://github.com/betrusted-io/xous-core/blob/bunnie-dev/locales/README.md)
-* [PDDB](https://github.com/betrusted-io/xous-core/blob/main/services/pddb/README.md) Plausibly Deniable DataBase for deniable data storage of secrets
+* [PDDB](https://github.com/betrusted-io/xous-core/blob/main/services/pddb/README.md) Plausibly Deniable DataBase for deniable data storage of secrets. Click [here](https://www.bunniestudios.com/blog/?p=6307) for an overview.
 
 ### Xous: Microkernel Core
 * [Quickstart](https://github.com/betrusted-io/xous-core/) is on the main page
