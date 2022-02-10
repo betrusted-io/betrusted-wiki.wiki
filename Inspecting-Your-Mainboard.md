@@ -24,7 +24,7 @@ That's a lot of detail, so we've created a point-by-point guide of the "trusted 
 12. SoC core voltage supply and mains switches. Glitches on the core voltage supply can disrupt SoC function.
 13. Main FPGA that implements the SoC function. The part number should be XC7S50.
 
-There should be no additional fly-wires or components present beyond the ones enumerated here.
+There should be no additional fly-wires or components present beyond the ones visible in this photo.
 
 An unmarked version of the reference image can be downloaded [here](https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/pvt2b_base.png).
 
