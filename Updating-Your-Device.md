@@ -20,7 +20,7 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
 - Then, *on the Precursor device*, run `ecup auto`. This will update the EC. Failure to do this will lead to problems with the connection manager.
 
 **I have been using my device** and don't want to lose data:
-- Run [`update_ci.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_ci.sh).
+- Run [`update_ci.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_ci.sh) (on Linux) or [`update_release.ps1`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_release.ps1) (on Windows).
   - Assumes you've already initialized your root keys
   - You will need to run "Install gateware update" from the main menu on the Precursor device to overlay your existing root keys into the update.
   - You will need to run `ecup auto` as well, if there is an EC update in the latest release. If you're not sure, it doesn't hurt to run it.
