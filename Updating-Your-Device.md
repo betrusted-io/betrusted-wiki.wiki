@@ -16,7 +16,7 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
 ## I Don't RTFM. Give me the Latest Xous!
 
 **I just got my device** and want the fastest path:
-- Run [`factory_reset.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.sh). This will wipe all keys and stored data.
+- Run [`factory_reset.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.sh) (on Linux) or [`factory_reset.ps1`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.ps1) (on Windows). This will wipe all keys and stored data.
 - Then, *on the Precursor device*, run `ecup auto`. This will update the EC. Failure to do this will lead to problems with the connection manager.
 
 **I have been using my device** and don't want to lose data:
