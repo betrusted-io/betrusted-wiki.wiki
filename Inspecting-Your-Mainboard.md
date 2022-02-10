@@ -1,6 +1,6 @@
 Before using your device, you may want to have a look at the mainboard to ensure its correct construction.
 
-Here is a guided tour of the components on the mainboard.
+Here is an overview of the components on the mainboard.
 
 ![Guided tour of the mainboard](https://github.com/betrusted-io/betrusted-hardware/blob/main/precursor_guided_tour_feb2022.png)
 
