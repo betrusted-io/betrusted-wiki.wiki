@@ -4,7 +4,9 @@ Here is an overview of the components on the mainboard.
 
 ![Guided tour of the mainboard](https://github.com/betrusted-io/betrusted-hardware/blob/main/precursor_guided_tour_feb2022.png)
 
-That's a lot of detail, so we've created a step-by-step guide of the "trusted domain" and the regions to look at, and why they are interesting.
+# Trusted Domain Point-by-Point
+
+That's a lot of detail, so we've created a point-by-point guide of the "trusted domain" and the regions to look at, and why they are interesting.
 
 ![Points of interest](images/points_of_interest.jpg)
 
@@ -23,3 +25,14 @@ That's a lot of detail, so we've created a step-by-step guide of the "trusted do
 13. Main FPGA that implements the SoC function. The part number should be XC7S50.
 
 There should be no additional fly-wires or components present beyond the ones enumerated here.
+
+An unmarked version of the reference image can be downloaded [here](https://raw.githubusercontent.com/wiki/betrusted-io/betrusted-wiki/images/pvt2b_base.png).
+
+# X-Ray
+
+For those fortunate to have access to an X-ray machine, here are some reference images of a near-final production board.
+
+![xray 1](images/6-1.jpg)
+![xray 2](images/6-2.jpg)
+![xray 3](images/6-3.jpg)
+![xray 4](images/6-4.jpg)
