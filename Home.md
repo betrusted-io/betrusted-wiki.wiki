@@ -8,6 +8,7 @@ Crowd Supply backers: **It is strongly recommended that you update your device t
 * [Releases](https://ci.betrusted.io/releases/): please check the corresponding README within each subdir for notes.
 
 ## Setting up Security
+* [Inspecting your mainboard](https://github.com/betrusted-io/betrusted-wiki/wiki/Inspecting-Your-Mainboard#trusted-domain-point-by-point)
 * [Initialize Root Keys](https://github.com/betrusted-io/betrusted-wiki/wiki/Initializing-Root-Keys) on "factory new" devices, by selecting the item from the main menu.
 * (Optional) [Burn Battery-Backed RAM keys](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#how-do-i-externally-provision-my-device) Note: do not use this if you plan to store long-term secrets on the device.
 
