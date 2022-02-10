@@ -32,6 +32,8 @@ An unmarked version of the reference image can be downloaded [here](https://raw.
 
 For those fortunate to have access to an X-ray machine, here are some reference images of a near-final production board.
 
+You will note that silicon basically transparent to X-rays, so you will need to pay attention to the location of bond wires to infer the dimensions of the chip inside the packages. Note that vendors are allowed to and frequently do shrink or swap out chips to optimize their supply chains.
+
 ![xray 1](images/6-1.jpg)
 ![xray 2](images/6-2.jpg)
 ![xray 3](images/6-3.jpg)
