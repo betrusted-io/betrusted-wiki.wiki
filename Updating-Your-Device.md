@@ -344,9 +344,13 @@ Above shows the finally assembled cable into the HAT.
 Provisioning is done by through scripts contained inside the https://github.com/betrusted-io/betrusted-scripts repository. The [README](https://github.com/betrusted-io/betrusted-scripts#readme) for the page documents how to use these commands, but as a quick preview, you will need to:
 
 0. Recursively clone `betrusted-scripts` (check the [README](https://github.com/betrusted-io/betrusted-scripts#readme) for details). You will also need to clone and build [`fomu-flash`](https://github.com/betrusted-io/fomu-flash) if you plan to update the EC.
-1. Make sure your desired firmware update artifacts are in `../precursors` relative to the `betrusted-scripts` repository
+1. Make sure your desired firmware update artifacts are in `../precursors` relative to the `betrusted-scripts` repository. You can fetch the bleeding-edge image with `fetch_ci_images.sh`, or the latest stable release with `fetch_stable_images.sh`
 2. Power on the Precursor device
-3. Run the corresponding update script, e.g. `update_xous.sh` if you're flashing Xous firmware.
+3. Run the corresponding update scripts, based on your desired task:
+ - `update_xous.sh` if you're flashing Xous firmware, but want to keep your root keys. This will require a manual step to "install gateware update" after boot, to pull in your root keys.
+ - `provision_xous.sh` if you want to start from a factory-clean state with no root keys
+ - `config_up5k.sh` if you want to update the EC
+ - `wfx_image.sh` if you want to update the WF200 firmware
 
 If you're running a 64-bit kernel on your Raspberry 4, the default build of `fomu-flash` will fail with `Unable to initialize GPIO`. As a quick remedy, you can use a [workaround](https://github.com/betrusted-io/fomu-flash/pull/1).
 
