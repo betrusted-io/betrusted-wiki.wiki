@@ -115,7 +115,9 @@ full-speed packet rates being throttled on AMD motherboards by the chipset, but 
 
 ### Usage
 
-`update_ci.sh` is a shell script that (a) checks the CI server for either the latest bleeding-edge or the latest stable release, and (b) stages the most typical artifacts you need to update the device. You must pass it the argument of `-s` or `-b`, for `stable` or `bleeding-edge`, to select which release train you want to try, and afterwards you need to run `install gateware update` from the menu to get the SOC data to take hold (assuming you've provisioned the root keys). If the EC has changed as well in the latest update, you should run `ecup auto` to update all the EC artifacts.
+`update_ci.sh` (or `update_ci.ps1`/`update_release.ps1` on Windows) is a shell script that (a) checks the CI server for either the latest bleeding-edge or the latest stable release, and (b) stages the most typical artifacts you need to update the device. You must pass it the argument of `-s` or `-b`, for `stable` or `bleeding-edge`, to select which release train you want to try, and afterwards you need to run `install gateware update` from the menu to get the SOC data to take hold (assuming you've provisioned the root keys). If the EC has changed as well in the latest update, you should run `ecup auto` to update all the EC artifacts.
+
+You may also pass an optional argument of `-l LOCALE` (on Linux) or just `LOCALE` (on Windows) to specify which language you prefer for the OS UX. Note that LOCALE support is extremely Beta right now, so there will be some rough edges.
 
 For a more fine-grained, command-line oriented update, `usb_update.py` is what you want.
 
