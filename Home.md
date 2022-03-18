@@ -17,7 +17,11 @@ Crowd Supply backers: **It is strongly recommended that you update your device t
 * One should be able to run `cargo xtask run` after cloning `xous-core`, and it will pop up a "host-mode" emulated version of Precursor.
   - You should be prompted to install the `xous` target; if this fails, you can follow [these instructions](https://github.com/betrusted-io/rust#readme). You may need to remove the target directory, as well, to reset the build state after installing.
   - You may also need to install some additional libraries, such as `libxkbdcommon-dev`.
-  - :warning: hosted mode is literally Xous running on your local host, which means it supports more features than Xous on native hardware. In particular, we do not have `tokio` support planned anytime soon. Thus crates that depend on `tokio` will compile for hosted mode, but will not run on actual hardware. 
+  - :warning: hosted mode is literally Xous running on your local host, which means it supports more features than Xous on native hardware:
+     - We do not have `tokio` support planned anytime soon.
+     - We do not have `File` support in Xous; instead, we have the `pddb`.
+     - `Net` support in actively in development and we hope to have fairly robust support for `libstd` `Net` but, note that `socket2` does *not* recognize Xous as a supported host.
+  - It is recommended to try compiling your configuration for a real hardware target or Renode early on to confirm compatibility, before doing extensive development in hosted mode.
 * Make your own app:
   - Please refer to the [manifest.json](https://github.com/betrusted-io/xous-core/blob/main/apps/README.md) documentation for integration notes
   - [`repl` app demo](https://github.com/betrusted-io/xous-core/blob/main/apps/repl/README.md) is the starting point for users who want to interact with their device by typing commands. This demo leverages more of the Xous UX built-in frameworks.
