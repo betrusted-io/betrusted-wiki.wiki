@@ -20,7 +20,7 @@ Crowd Supply backers: **It is strongly recommended that you update your device t
   - :warning: hosted mode is literally Xous running on your local host, which means it supports more features than Xous on native hardware:
      - We do not have `tokio` support planned anytime soon.
      - We do not have `File` support in Xous; instead, we have the `pddb`.
-     - `Net` support in actively in development and we hope to have fairly robust support for `libstd` `Net` but, note that `socket2` does *not* recognize Xous as a supported host.
+     - `Net` support in actively in development and we hope to have fairly robust support for `libstd` `Net` but, note that `socket2` crate (which is not part of Rust `libstd`) does *not* recognize Xous as a supported host.
   - It is recommended to try compiling your configuration for a real hardware target or Renode early on to confirm compatibility, before doing extensive development in hosted mode.
 * Make your own app:
   - Please refer to the [manifest.json](https://github.com/betrusted-io/xous-core/blob/main/apps/README.md) documentation for integration notes
