@@ -1,6 +1,6 @@
 Before using your device, you may want to have a look at the mainboard to ensure its correct construction.
 
-Here is an overview of the components on the mainboard.
+Here is an overview of the components on the mainboard, along with [schematics](https://github.com/betrusted-io/betrusted-hardware/blob/main/mainboard-pvt2/precursor_pvt2.PDF).
 
 ![Guided tour of the mainboard](https://github.com/betrusted-io/betrusted-hardware/blob/main/precursor_guided_tour_feb2022.png)
 
