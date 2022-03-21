@@ -2,6 +2,8 @@
 
 Crowd Supply backers: **It is strongly recommended that you update your device to Xous 0.9.7** upon receipt using the [factory reset](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.sh) script. See [updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) for more details.
 
+For help, you can open a github issue in the appropriate repo, or [join the Matrix chat](https://matrix.to/#/#betrusted:matrix.org).
+
 ## Update Your Device
 * [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device.
 * [Bleeding-edge binaries](https://ci.betrusted.io/latest-ci/) can be found at the CI server. Use at your own risk.
