@@ -6,6 +6,7 @@ For help, you can open a github issue in the appropriate repo, or [join the Matr
 
 ## Update Your Device
 * [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device.
+* Videos: [Install a debug cable](https://vimeo.com/676414220/a590a017c3); [Assemble a Limited Edition](https://vimeo.com/676415520/51f9df8439)
 * [Bleeding-edge binaries](https://ci.betrusted.io/latest-ci/) can be found at the CI server. Use at your own risk.
 * [Releases](https://ci.betrusted.io/releases/): please check the corresponding README within each subdir for notes.
 
