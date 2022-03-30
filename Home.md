@@ -43,7 +43,7 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 
 ### Xous: OS Services
 * [Xous API](https://github.com/betrusted-io/xous-core/blob/main/API.md) documentation and examples
-  -[Modals](https://betrusted.io/xous-book/ch08-01-modals.html) API is the starting point for interactive UX elements.
+  - [Modals](https://betrusted.io/xous-book/ch08-01-modals.html) API is the starting point for interactive UX elements.
 * [Xous Book](https://betrusted.io/xous-book/) (work in progress)
 * [Services](https://github.com/betrusted-io/xous-core/blob/main/services/README.md) describes the various servers that compose the services provided by the Xous microkernel.
 * [Push Events](https://github.com/betrusted-io/xous-core/wiki/Push-Events-and-Listeners)
