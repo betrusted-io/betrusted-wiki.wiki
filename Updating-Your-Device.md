@@ -18,7 +18,7 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
 **I just got my device** and want the fastest path:
 - :warning: Be sure to use a good, firmly engaged USB cable. USB failures during factory reset may leave the device in a state where the "failsafe" update method is mandatory.
 - Run `sudo pip3 install pyusb progressbar2` to get the [python dependencies](https://github.com/betrusted-io/xous-core/blob/main/tools/README_UPDATE.md).
-- Run [`factory_reset.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.sh) (on Linux) or [`factory_reset.ps1`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.ps1) (on Windows). This will wipe all keys and stored data.
+- Run [`factory_reset.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.sh) (on Linux/macOS) or [`factory_reset.ps1`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.ps1) (on Windows). This will wipe all keys and stored data.
    - You may specify a locale with an additional argument of `-l LOCALE` (on Linux) or simply `LOCALE` (on Windows). `LOCALE` may be one of `en`, `ja`, `zh`, and `en-tts`.
 - Then, *on the Precursor device*, run `ecup auto`. This will update the EC. Failure to do this will lead to problems with the connection manager.
 
@@ -100,12 +100,9 @@ Users have reported trouble navigating the Zadig UI. Here is a guide:
 1. Select the driver to be "libusb-win32", using the red highlighted arrows, as shown in the *right* text box. You can ignore the text in the left box.
 1. Click the "Install Driver" (or "Reinstall driver") button (highlighted in green) once these settings are made. This step can take several minutes.
 
-### Installation: MacOS/iOS
+### Installation: macOS
 
-We have no experience with MacOS, nor do we own any modern Apple machines. In short, we have no idea
-how to MacOS.
-
-I hear it's popular with the cool kids in Silicon Valley. If someone can contribute a guide that'd be great.
+Follow the Linux instructions. Tested `factory_reset.sh` on macOS Monterey 12.3 with Python from Homebrew without issue. 
 
 ### Performance Note
 
