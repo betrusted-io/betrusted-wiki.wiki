@@ -105,7 +105,8 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 * [Precursor SoC Tour](https://www.bunniestudios.com/blog/?p=5971)
 * [Precursor Mainboard tour](https://www.bunniestudios.com/blog/?p=5942)
 * [Other Precursor posts](https://www.bunniestudios.com/blog/?cat=71) hardware security evaluation, braille keyboard, hackability, mechanical and PCB design aspects.
-* [Precursor + Renode](https://xobs.io/precursor-and-renode/)
+* [Precursor + Renode](https://xobs.io/precursor-and-renode/), [Multi-device emulation](https://antmicro.com/blog/2022/03/precursor-developing-advanced-products-with-renode/)
+* [Boot to root in one hour](https://player.vimeo.com/video/677854277?h=8ad58eece9)
 
 ## Other Documents of Interest
 
