@@ -43,12 +43,13 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 
 ### Xous: OS Services
 * [Xous API](https://github.com/betrusted-io/xous-core/blob/main/API.md) documentation and examples
+  - [Messaging Idoms(https://betrusted.io/xous-book/ch07-02-caller-idioms.html) is the starting point for common idioms on talking to Xous services.
   - [Modals](https://betrusted.io/xous-book/ch08-01-modals.html) API is the starting point for interactive UX elements.
-* [Xous Book](https://betrusted.io/xous-book/) (work in progress)
+* [Xous Book](https://betrusted.io/xous-book/) is gradually coming together
 * [Services](https://github.com/betrusted-io/xous-core/blob/main/services/README.md) describes the various servers that compose the services provided by the Xous microkernel.
-* [Push Events](https://github.com/betrusted-io/xous-core/wiki/Push-Events-and-Listeners)
-* [GAM](https://github.com/betrusted-io/xous-core/tree/main/services/gam) Graphical Abstraction Manager
-* [xous-names](https://github.com/betrusted-io/xous-core/tree/main/services/xous-names) Name resolution for server IDs
+* [Push Events](https://betrusted.io/xous-book/ch07-05-asynchronous.html)
+* Graphical Abstraction Manager (GAM) [architecture](https://github.com/betrusted-io/xous-core/tree/main/services/gam); [applications guide](https://betrusted.io/xous-book/ch08-01-modals.html)
+* [xous-names](https://betrusted.io/xous-book/ch07-01-xous-names.html) Name resolution for server IDs
 * [Localization](https://github.com/betrusted-io/xous-core/blob/bunnie-dev/locales/README.md)
 * [PDDB](https://github.com/betrusted-io/xous-core/blob/main/services/pddb/README.md) Plausibly Deniable DataBase for deniable data storage of secrets. Click [here](https://www.bunniestudios.com/blog/?p=6307) for an overview.
 
