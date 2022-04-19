@@ -9,7 +9,9 @@ This is the release checklist (when creating a new tagged minor revision):
 
 ## Testing the release
 - Simple proof-of-run in hosted mode
+- Simple proof-of-run with Japanese locale in hosted mode
 - Simple proof-of-run in renode
+- Simple proof-of-run with text-to-speech enabled on hardware
 - Updating tests:
   - Provision unit with previous "stable" image, and update successfully to the new tag.
   - Burn image set to the factory tester, and confirm it works with a `newify` unit
