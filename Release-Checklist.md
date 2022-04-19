@@ -1,13 +1,13 @@
 This is the release checklist (when creating a new tagged minor revision):
 
-Prepping the release:
+## Prepping the release
 - No warnings in hosted, renode, or hardware builds
 - All CI tests passing
 - Update tag on EC, rebuild, tag & push
 - Update tag on SoC, rebuild, tag & push
 - Absorb SoC artifact into xous-core; rebuild, tag & push
 
-Testing the release
+## Testing the release
 - Simple proof-of-run in hosted mode
 - Simple proof-of-run in renode
 - Updating tests:
