@@ -1,7 +1,7 @@
 This is the release checklist (when creating a new tagged minor revision):
 
 ## Prepping the release
-- Roughly 1 hr
+- Roughly 0.5 hrs
 - No warnings in hosted, renode, or hardware builds
 - All CI tests passing
 - Update tag on EC, rebuild, tag & push
