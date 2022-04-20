@@ -66,6 +66,12 @@ This is the release checklist (when creating a new tagged minor revision):
   - Provision wifi
   - Test `net server`, `net tcpget`, time, and ping
   - Run suspend/resume loop for 50 cycles minimum without failure
+- Legacy test:
+  - This is going to be deprecated, but for now it is best practice to run it until the current batch is sold out.
+  - `newify` unit then load 0.9.6 (backer-shipped code); and update to the new tag directly.
+  - This sanity checks that old units in inventory can update to the latest release safely.
+
+## Pushing the Release
 - Make the release official:
   - Copy the release artifacts on the server:
     - `mkdir /var/releases/v0.9.x`
@@ -86,7 +92,3 @@ This is the release checklist (when creating a new tagged minor revision):
     - Update the README.md with the `xous-core` tag used in the scrape and other notes
     - Commit & push
     - There is a potential TOCTOU because the crates are scraped sometime after the release build is actually built (within hours of the build, but still, a window for a timing attack).
-- Legacy test:
-  - This is going to be deprecated, but for now it is best practice to run it until the current batch is sold out.
-  - `newify` unit then load 0.9.6 (backer-shipped code); and update to the new tag directly.
-  - This sanity checks that old units in inventory can update to the latest release safely.
