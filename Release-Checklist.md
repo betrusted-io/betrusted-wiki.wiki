@@ -86,6 +86,7 @@ This is the release checklist (when creating a new tagged minor revision):
     - Commit the artifacts, tag & push.
     - (best practice) newify, reboot & test one last time using the `START` button
     - Call the factory and ask them to absorb the changes.
+    - Snapshot a `factory-v0.9.x` repository -- so we can quickly reproduce an RMA that may be specific to a quirk of the repository state.
   - Capture the crate audit
     - These commands are run inside the `crate_scraper` repo
     - `cp ../xous-core/Cargo.lock .` - update the .lock file to the latest version
