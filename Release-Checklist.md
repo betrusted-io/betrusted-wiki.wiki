@@ -28,7 +28,7 @@ This is the release checklist (when creating a new tagged minor revision):
    - `git push --tags` to send new tag to the cloud and kick off the final CI
 
 ## Testing the release
-- Roughly 4-5 hours
+- Roughly 4-5 hours if all goes well
 - Simple proof-of-run in hosted mode
    - `cargo xtask run`
 - Simple proof-of-run with Japanese and Chinese locale in hosted mode
@@ -50,6 +50,7 @@ This is the release checklist (when creating a new tagged minor revision):
   - Burn image set to the factory tester, and confirm it works with a `newify` unit
     - This all gets run in the factory test environment
     - Make sure the ribbon cable to the mainboard is clean and free of dirt after long-term storage.
+    - Most errors are caught at this phase, as the factory test checks a lot of corner cases.
     - In bootstrap-mainboard/precursors, run `update_bleeding.sh` to fetch the candidate images
     - `ps -aux | grep pi` and kill the scripmtminder and factory-firmware.py processes
     - In bootstrap-mainboard/, run `newify.sh`. This will blank both of the ROMs on the DUT.
@@ -72,6 +73,7 @@ This is the release checklist (when creating a new tagged minor revision):
   - This sanity checks that old units in inventory can update to the latest release safely.
 
 ## Pushing the Release
+- About 0.5hrs
 - Make the release official:
   - Copy the release artifacts on the server:
     - `mkdir /var/releases/v0.9.x`
