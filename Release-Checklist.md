@@ -84,6 +84,7 @@ This is the release checklist (when creating a new tagged minor revision):
     - In the factory test environment, change to `bootstrap-mainboard/precursors/` and run `update_ci.sh`
     - This is done so that any potential regressions/changes since the test of the factory test are captured (ideally nothing has changed, though)
     - Commit the artifacts, tag & push.
+    - (best practice) newify, reboot & test one last time using the `START` button
     - Call the factory and ask them to absorb the changes.
   - Capture the crate audit
     - These commands are run inside the `crate_scraper` repo
