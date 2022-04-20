@@ -44,7 +44,14 @@ This is the release checklist (when creating a new tagged minor revision):
     - Now run `update_ci.ps1` or `update_ci.sh -b` - this will perform the update to the proposed tagged release
     - Run `ecup auto` on the device to sync up the EC
   - Burn image set to the factory tester, and confirm it works with a `newify` unit
+    - This all gets run in the factory test environment
+    - In bootstrap-mainboard/precursors, run `update_bleeding.sh` to fetch the candidate images
+    - `ps -aux | grep pi` and kill the scripmtminder and factory-firmware.py processes
+    - In bootstrap-mainboard/, run `newify.sh`. This will completely blank the ROM on the DUT.
+    - Reboot the tester, and run the test using the `START` button.
   - Run the OQC factory test
+    - Make sure the test peer AP is booted and active
+    - Run `test oqc` on device that is provisioned with the candidate release firmware.
   - `newify` unit then load 0.9.6 (backer-shipped code); and update to the new tag directly.
 - Functionality tests:
   - Check version reports
