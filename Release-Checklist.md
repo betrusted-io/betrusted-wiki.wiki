@@ -12,10 +12,14 @@ This is the release checklist (when creating a new tagged minor revision):
    - `git tag -d "v0.9.x" && git tag -a "v0.9.x" -m "commit message"` Re-tag so the firmware tag matches the FPGA tag
    - `cargo xtask hw-image` to test the final composition
    - `git push --tags` to send tags to the cloud
+   - `git push origin` to update the actual repo
+   - Check that CI triggered. It may not trigger if it's just a tag update and no code changes.
 - Update tag on SoC, rebuild, tag & push
    - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
    - `.\betrusted_soc.py -e .\dummy.nky` Generate a fresh SoC image that contains the tag
    - `git push --tags` to send the new tag to the cloud
+   - `git push origin` to push the actual repo
+   - Check that CI triggered. It may not trigger if it's just a tag update and no code changes.
 - Absorb SoC artifact into xous-core; rebuild, tag & push
    - `./copy_precursors.[bat,sh]` - absorb the SoC image (and more importantly the soc.svd register descriptions) into the Xous tree
    - `cargo xtask app-image` - confirm everything builds
