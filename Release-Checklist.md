@@ -4,12 +4,30 @@ This is the release checklist (when creating a new tagged minor revision):
 - No warnings in hosted, renode, or hardware builds
 - All CI tests passing
 - Update tag on EC, rebuild, tag & push
+   - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
+   - `betrusted_ec.py --revision=pvt` to generate an FPGA image with the tag in it
+   - `cargo xtask copy-precursors` to absorb the FPGA image
+   - `git commit -a` to commit the updated FPGA image to the tree
+   - `git tag -d "v0.9.x" && git tag -a "v0.9.x" -m "commit message"` Re-tag so the firmware tag matches the FPGA tag
+   - `cargo xtask hw-image` to test the final composition
+   - `git push --tags` to send tags to the cloud
 - Update tag on SoC, rebuild, tag & push
+   - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
+   - `.\betrusted_soc.py -e .\dummy.nky` Generate a fresh SoC image that contains the tag
+   - `git push --tags` to send the new tag to the cloud
 - Absorb SoC artifact into xous-core; rebuild, tag & push
-
+   - `./copy_precursors.[bat,sh]` - absorb the SoC image (and more importantly the soc.svd register descriptions) into the Xous tree
+   - `cargo xtask app-image` - confirm everything builds
+   - `git commit -a` to commit the updated SoC precursors to the tree
+   - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
+   - `git push --tags` to send new tag to the cloud and kick off the final CI
 ## Testing the release
 - Simple proof-of-run in hosted mode
-- Simple proof-of-run with Japanese locale in hosted mode
+   - `cargo xtask run`
+- Simple proof-of-run with Japanese and Chinese locale in hosted mode
+   - `cat "pub const LANG: \&str = \"ja\";" > xous-rs/src/locale.rs` change the locale to japanese (ja) or chinese (zh)
+   - `cargo xtask run`
+   - `git checkout xous-rs/src/locale.rs`
 - Simple proof-of-run in renode
 - Simple proof-of-run with text-to-speech enabled on hardware
 - Updating tests:
