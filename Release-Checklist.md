@@ -51,3 +51,18 @@ This is the release checklist (when creating a new tagged minor revision):
   - Provision wifi
   - Test `net server`, `net tcpget`, time, and ping
   - Run suspend/resume loop for 50 cycles minimum without failure
+- Make the release official:
+  - Copy the release artifacts on the server:
+    - `mkdir /var/releases/v0.9.x`
+    - `cp /var/latest-ci/* var/releases/v0.9.x`
+    - `rm /var/releases/latest` - remove old symlink
+    - `cd /var/releases && ln -s v0.9.x latest` - create new symlink
+  - Capture the crate audit
+    - These commands are run inside the `crate_scraper` repo
+    - `cp ../xous-core/Cargo.lock .` - update the .lock file to the latest version
+    - `rm ./crates/*` - clear out the old crates fetched
+    - `./crate_scraper --download` - fetch the crates
+    - `./crate_scraper --analyze` - create the build.rs audit
+    - Update the README.md with the `xous-core` tag used in the scrape and other notes
+    - Commit & push
+    - There is a potential TOCTOU because the crates are scraped sometime after the release build is actually built (within hours of the build, but still, a window for a timing attack).
