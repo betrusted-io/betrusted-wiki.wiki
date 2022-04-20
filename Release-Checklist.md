@@ -49,6 +49,7 @@ This is the release checklist (when creating a new tagged minor revision):
     - Run `ecup auto` on the device to sync up the EC
   - Burn image set to the factory tester, and confirm it works with a `newify` unit
     - This all gets run in the factory test environment
+    - Make sure the ribbon cable to the mainboard is clean and free of dirt after long-term storage.
     - In bootstrap-mainboard/precursors, run `update_bleeding.sh` to fetch the candidate images
     - `ps -aux | grep pi` and kill the scripmtminder and factory-firmware.py processes
     - In bootstrap-mainboard/, run `newify.sh`. This will blank both of the ROMs on the DUT.
