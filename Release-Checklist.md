@@ -1,6 +1,7 @@
 This is the release checklist (when creating a new tagged minor revision):
 
 ## Prepping the release
+- Roughly 1 hr
 - No warnings in hosted, renode, or hardware builds
 - All CI tests passing
 - Update tag on EC, rebuild, tag & push
@@ -21,7 +22,9 @@ This is the release checklist (when creating a new tagged minor revision):
    - `git commit -a` to commit the updated SoC precursors to the tree
    - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
    - `git push --tags` to send new tag to the cloud and kick off the final CI
+
 ## Testing the release
+- Roughly 4-5 hours
 - Simple proof-of-run in hosted mode
    - `cargo xtask run`
 - Simple proof-of-run with Japanese and Chinese locale in hosted mode
