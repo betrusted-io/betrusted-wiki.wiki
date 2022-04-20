@@ -68,9 +68,8 @@ This is the release checklist (when creating a new tagged minor revision):
   - Test `net server`, `net tcpget`, time, and ping
   - Run suspend/resume loop for 50 cycles minimum without failure
 - Legacy test:
-  - This is going to be deprecated, but for now it is best practice to run it until the current batch is sold out.
-  - `newify` unit then load 0.9.6 (backer-shipped code); and update to the new tag directly.
-  - This sanity checks that old units in inventory can update to the latest release safely.
+  - `factory-newify` unit then load 0.9.5 (backer-shipped code); and update to the new tag directly.
+  - This sanity checks that old units in inventory can update to the latest release safely. This can be phased out sometime in Q3 2022.
 
 ## Pushing the Release
 - About 0.5hrs
@@ -86,7 +85,10 @@ This is the release checklist (when creating a new tagged minor revision):
     - Commit the artifacts, tag & push.
     - (best practice) newify, reboot & test one last time using the `START` button
     - Call the factory and ask them to absorb the changes.
-    - Snapshot a `factory-v0.9.x` repository -- so we can quickly reproduce an RMA that may be specific to a quirk of the repository state.
+    - Snapshot a `factory-newify` repository -- so we can quickly reproduce an RMA that may be specific to a quirk of the repository state.
+       - create a new branch for the relevant version in `factory-newify`
+       - inside the `precursors` directory run `fetch_binaries.sh v0.9.x`. This will snag the latest binaries from the named release directory and also update the VERSION file.
+       - commit and push the branch. Do not merge to `main`. `main` is the first version shipped, version 0.9.5
   - Capture the crate audit
     - These commands are run inside the `crate_scraper` repo
     - `cp ../xous-core/Cargo.lock .` - update the .lock file to the latest version
