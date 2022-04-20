@@ -25,11 +25,15 @@ This is the release checklist (when creating a new tagged minor revision):
 - Simple proof-of-run in hosted mode
    - `cargo xtask run`
 - Simple proof-of-run with Japanese and Chinese locale in hosted mode
-   - `cat "pub const LANG: \&str = \"ja\";" > xous-rs/src/locale.rs` change the locale to japanese (ja) or chinese (zh)
+   - `echo "pub const LANG: &str = \"ja\";" > xous-rs/src/locale.rs` change the locale to japanese (ja) or chinese (zh)
    - `cargo xtask run`
    - `git checkout xous-rs/src/locale.rs`
 - Simple proof-of-run in renode
+   - `cargo xtask renode-image`
+   - `renode emulation/xous-release.resc`
 - Simple proof-of-run with text-to-speech enabled on hardware
+   - Rely on the TTS image built on the CI server
+   - `cd tools && .\update_ci.[ps1,sh] en-tts` - load the TTS image onto the hardware
 - Updating tests:
   - Provision unit with previous "stable" image, and update successfully to the new tag.
   - Burn image set to the factory tester, and confirm it works with a `newify` unit
