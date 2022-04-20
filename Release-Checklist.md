@@ -52,7 +52,6 @@ This is the release checklist (when creating a new tagged minor revision):
   - Run the OQC factory test
     - Make sure the test peer AP is booted and active
     - Run `test oqc` on device that is provisioned with the candidate release firmware.
-  - `newify` unit then load 0.9.6 (backer-shipped code); and update to the new tag directly.
 - Functionality tests:
   - Check version reports
   - Check audio
@@ -81,3 +80,7 @@ This is the release checklist (when creating a new tagged minor revision):
     - Update the README.md with the `xous-core` tag used in the scrape and other notes
     - Commit & push
     - There is a potential TOCTOU because the crates are scraped sometime after the release build is actually built (within hours of the build, but still, a window for a timing attack).
+- Legacy test:
+  - This is going to be deprecated, but for now it is best practice to run it until the current batch is sold out.
+  - `newify` unit then load 0.9.6 (backer-shipped code); and update to the new tag directly.
+  - This sanity checks that old units in inventory can update to the latest release safely.
