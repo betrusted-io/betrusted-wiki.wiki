@@ -47,7 +47,7 @@ This is the release checklist (when creating a new tagged minor revision):
     - This all gets run in the factory test environment
     - In bootstrap-mainboard/precursors, run `update_bleeding.sh` to fetch the candidate images
     - `ps -aux | grep pi` and kill the scripmtminder and factory-firmware.py processes
-    - In bootstrap-mainboard/, run `newify.sh`. This will completely blank the ROM on the DUT.
+    - In bootstrap-mainboard/, run `newify.sh`. This will blank both of the ROMs on the DUT.
     - Reboot the tester, and run the test using the `START` button.
   - Run the OQC factory test
     - Make sure the test peer AP is booted and active
@@ -67,6 +67,11 @@ This is the release checklist (when creating a new tagged minor revision):
     - `cp /var/latest-ci/* var/releases/v0.9.x`
     - `rm /var/releases/latest` - remove old symlink
     - `cd /var/releases && ln -s v0.9.x latest` - create new symlink
+  - Update and tag the release on the factory tester:
+    - In the factory test environment, change to `bootstrap-mainboard/precursors/` and run `update_ci.sh`
+    - This is done so that any potential regressions/changes since the test of the factory test are captured (ideally nothing has changed, though)
+    - Commit the artifacts, tag & push.
+    - Call the factory and ask them to absorb the changes.
   - Capture the crate audit
     - These commands are run inside the `crate_scraper` repo
     - `cp ../xous-core/Cargo.lock .` - update the .lock file to the latest version
