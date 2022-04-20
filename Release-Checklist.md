@@ -48,6 +48,7 @@ This is the release checklist (when creating a new tagged minor revision):
     - In bootstrap-mainboard/precursors, run `update_bleeding.sh` to fetch the candidate images
     - `ps -aux | grep pi` and kill the scripmtminder and factory-firmware.py processes
     - In bootstrap-mainboard/, run `newify.sh`. This will blank both of the ROMs on the DUT.
+    - (optional) run the factory test script from the command line to debug problems
     - Reboot the tester, and run the test using the `START` button.
   - Run the OQC factory test
     - Make sure the test peer AP is booted and active
