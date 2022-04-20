@@ -9,7 +9,7 @@ This is the release checklist (when creating a new tagged minor revision):
    - `betrusted_ec.py --revision=pvt` to generate an FPGA image with the tag in it
    - `cargo xtask copy-precursors` to absorb the FPGA image
    - `git commit -a` to commit the updated FPGA image to the tree
-   - `git tag -d "v0.9.x" && git tag -a "v0.9.x" -m "commit message"` Re-tag so the firmware tag matches the FPGA tag
+   - do *not* delete the current tag and re-tag -- the parser expects a +n (in this case +1) at the end, a clean tag omits that and version reporting breaks.
    - `cargo xtask hw-image` to test the final composition
    - `git push --tags` to send tags to the cloud
    - `git push origin` to update the actual repo
