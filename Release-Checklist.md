@@ -33,9 +33,13 @@ This is the release checklist (when creating a new tagged minor revision):
    - `renode emulation/xous-release.resc`
 - Simple proof-of-run with text-to-speech enabled on hardware
    - Rely on the TTS image built on the CI server
-   - `cd tools && .\update_ci.ps1 en-tts` or `cd tools && .\update_ci.sh -b en-tts` - load the TTS image onto the hardware
+   - In `tools/`, run `update_ci.ps1 en-tts` or `update_ci.sh -b en-tts` - load the TTS image onto the hardware
 - Updating tests:
   - Provision unit with previous "stable" image, and update successfully to the new tag.
+    - In `tools/`, run `update_release.ps1` or `update_ci.sh -s` - because we haven't pushed the release, this will pull in the latest stable
+    - Run `ecup auto` on the device to sync up the EC
+    - Now run `update_ci.ps1` or `update_ci.sh -b` - this will perform the update to the proposed tagged release
+    - Run `ecup auto` on the device to sync up the EC
   - Burn image set to the factory tester, and confirm it works with a `newify` unit
   - Run the OQC factory test
   - `newify` unit then load 0.9.6 (backer-shipped code); and update to the new tag directly.
