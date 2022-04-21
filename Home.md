@@ -16,8 +16,9 @@ For help, you can open a github issue in the appropriate repo, or [join the Matr
 * (Optional) [Burn Battery-Backed RAM keys](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#how-do-i-externally-provision-my-device) Note: do not use this if you plan to store long-term secrets on the device.
 
 ## Hello World!
-* You will need Rust >=1.59.0. For now, Xous is tightly coupled to the latest stable Rust toolchain.
-* One should be able to run `cargo xtask run` after cloning `xous-core`, and it will pop up a "host-mode" emulated version of Precursor.
+* You will need Rust 1.60. For now, Xous is tightly coupled to the latest stable Rust toolchain.
+* To set the toolchain for just xous, clone `xous-core` and then run `rustup override set 1.60`.
+* One should then be able to run `cargo xtask run`, and it will pop up a "host-mode" emulated version of Precursor.
   - You should be prompted to install the `xous` target; if this fails, you can follow [these instructions](https://github.com/betrusted-io/rust#readme). You may need to remove the target directory, as well, to reset the build state after installing.
   - You may also need to install some additional libraries, such as `libxkbdcommon-dev`.
   - :warning: hosted mode is literally Xous running on your local host, which means it supports more features than Xous on native hardware:
