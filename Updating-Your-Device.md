@@ -307,6 +307,8 @@ Above is an image of a properly inserted and latched FPC debug cable.
 
 ### Re-Assemble Device
 
+Before reassembling the device you might wish to [inspect your motherboard](Inspecting-Your-Mainboard) while you have the case open (if you have not done so already).
+
 Follow the disassembly instructions in reverse order:
 
 * Attach the keyboard PCB
