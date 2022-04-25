@@ -1,4 +1,4 @@
-Before using your device, you may want to have a look at the mainboard to ensure its correct construction.
+Before using your device, you may want to have a look at the mainboard to ensure its correct construction.   The [disassembly guide for installing the failsafe programming cable](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#installing-the-cable) might be helpful to determine how to gain access to inspect the motherboard.
 
 Here is an overview of the components on the mainboard, along with [schematics](https://github.com/betrusted-io/betrusted-hardware/blob/main/mainboard-pvt2/precursor_pvt2.PDF).
 
