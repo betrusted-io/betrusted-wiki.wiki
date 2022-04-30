@@ -18,7 +18,7 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
 **I just got my device** and want the fastest path:
 - :warning: Be sure to use a good, firmly engaged USB cable. USB failures during factory reset may leave the device in a state where the "failsafe" update method is mandatory.
 - Run `sudo pip3 install pyusb progressbar2` to get the [python dependencies](https://github.com/betrusted-io/xous-core/blob/main/tools/README_UPDATE.md).
-- Run [`factory_reset.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.sh) (on Linux/macOS) or [`factory_reset.ps1`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.ps1) (on Windows). This will wipe all keys and stored data.
+- From the `tools` directory in the [xous-core repository](https://github.com/betrusted-io/xous-core), run [`factory_reset.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.sh) (on Linux/macOS) or [`factory_reset.ps1`](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.ps1) (on Windows). This will wipe all keys and stored data.
    - You may specify a locale with an additional argument of `-l LOCALE` (on Linux) or simply `LOCALE` (on Windows). `LOCALE` may be one of `en`, `ja`, `zh`, and `en-tts`.
 - Then, *on the Precursor device*, run `ecup auto`. This will update the EC. Failure to do this will lead to problems with the connection manager.
 
