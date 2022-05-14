@@ -31,9 +31,9 @@ The Spartan-7 FPGA chip has a vendor-specific, dedicated hardware encryption sch
 - Cannot be booted from in exclusion of all other keys
 
 On Precursor, as long as the battery is charged and connected, the FPGA will retain the key (even when the system is put into suspend). Thus the key can be cleared by:
-1. "Ship mode" which electrically disconnects the battery from the system for long-term storage and shipment
-2. "self destruct" which actively powers down the key backup voltage and zero-izes the key. 
-3. external JTAG commands which instruct such a clearing
+1. "self destruct" which actively powers down the key backup voltage and zero-izes the key. 
+2. external JTAG commands which instruct such a clearing
+3. Allowing the battery to entirely self-discharge, beyond even the reserve power to keep the BBRAM key sustained, such that the secondary protection kicks in. This should take on the order of months to years even after a device runs itself into the primary protection mode.
 
 ## Is FPGA Encryption Useless Due to the Starbleed Exploit?
 
