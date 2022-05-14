@@ -2,7 +2,7 @@
 
 There are two methods for doing an update:
 - Hardware & kernel developers should use [Failsafe](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#failsafe-method)
-- Application developers and users should use [USB](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#usb-method)
+- Application developers and users should use [USB](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#usb-updates)
 
 Releases can be found here:
 - [Bleeding-edge binaries](https://ci.betrusted.io/latest-ci/). Use at your own risk.
