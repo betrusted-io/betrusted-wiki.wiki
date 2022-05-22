@@ -4,6 +4,8 @@ Crowd Supply backers: **It is strongly recommended that you update your device t
 
 For help, you can open a github issue in the appropriate repo, or [join the Matrix chat](https://matrix.to/#/#betrusted:matrix.org).
 
+Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device.
+
 ## Update Your Device
 * [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device.
 * Videos: [Install a debug cable](https://vimeo.com/676414220/a590a017c3); [Assemble a Limited Edition](https://vimeo.com/676415520/51f9df8439)
