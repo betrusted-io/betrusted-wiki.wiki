@@ -4,7 +4,7 @@ Crowd Supply backers: **It is strongly recommended that you update your device t
 
 For help, you can open a github issue in the appropriate repo, or [join the Matrix chat](https://matrix.to/#/#betrusted:matrix.org).
 
-Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target here!
+Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target here, right here this wiki!
 
 ## Update Your Device
 * [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device.
