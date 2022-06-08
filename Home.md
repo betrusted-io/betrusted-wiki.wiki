@@ -44,6 +44,8 @@ Currently, the only hardware implementation of the project referenced in this re
 # In Depth
 Organized, roughly, from top of the stack and drilling into the hardware.
 
+### Xous: Applications
+* Vault app - an application for managing authentication credentials.
 ### Xous: OS Services
 * [Xous API](https://github.com/betrusted-io/xous-core/blob/main/API.md) documentation and examples
   - [Messaging Idoms](https://betrusted.io/xous-book/ch07-02-caller-idioms.html) is the starting point for common idioms on talking to Xous services.
