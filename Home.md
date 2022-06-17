@@ -20,6 +20,7 @@ Currently, the only hardware implementation of the project referenced in this re
 ## Hello World!
 * You will need Rust 1.60. For now, Xous is tightly coupled to the latest stable Rust toolchain.
 * To set the toolchain for just xous, clone `xous-core` and then run `rustup override set 1.60`.
+  - Arch Linux users: [Hoverbear has written a guide](https://hoverbear.org/blog/exploring-xous/) for setting up Xous on Arch Linux!
 * One should then be able to run `cargo xtask run`, and it will pop up a "host-mode" emulated version of Precursor.
   - You should be prompted to install the `xous` target; if this fails, you can follow [these instructions](https://github.com/betrusted-io/rust#readme). You may need to remove the target directory, as well, to reset the build state after installing.
   - You may also need to install some additional libraries, such as `libxkbdcommon-dev`.
@@ -32,7 +33,6 @@ Currently, the only hardware implementation of the project referenced in this re
   - Please refer to the [manifest.json](https://github.com/betrusted-io/xous-core/blob/main/apps/README.md) documentation for integration notes
   - [`repl` app demo](https://github.com/betrusted-io/xous-core/blob/main/apps/repl/README.md) is the starting point for users who want to interact with their device by typing commands. This demo leverages more of the Xous UX built-in frameworks.
   - [`ball` app demo](https://github.com/betrusted-io/xous-core/blob/main/apps/ball/README.md) is the starting point for users who prefer to run close to the bare iron, getting only key events and a framebuffer for crafting games and bespoke apps.
-  - Arch Linux users: [Hoverbear has written a guide](https://hoverbear.org/blog/exploring-xous/) for setting up Xous on Arch Linux!
 
 * [Jargon](https://github.com/betrusted-io/betrusted-wiki/wiki/Jargon): Confused by terms like SoC and EC? You're not alone.
 
