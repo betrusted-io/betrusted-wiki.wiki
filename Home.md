@@ -32,6 +32,7 @@ Currently, the only hardware implementation of the project referenced in this re
   - Please refer to the [manifest.json](https://github.com/betrusted-io/xous-core/blob/main/apps/README.md) documentation for integration notes
   - [`repl` app demo](https://github.com/betrusted-io/xous-core/blob/main/apps/repl/README.md) is the starting point for users who want to interact with their device by typing commands. This demo leverages more of the Xous UX built-in frameworks.
   - [`ball` app demo](https://github.com/betrusted-io/xous-core/blob/main/apps/ball/README.md) is the starting point for users who prefer to run close to the bare iron, getting only key events and a framebuffer for crafting games and bespoke apps.
+  - Arch Linux users: [Hoverbear has written a guide](https://hoverbear.org/blog/exploring-xous/) for setting up Xous on Arch Linux!
 
 * [Jargon](https://github.com/betrusted-io/betrusted-wiki/wiki/Jargon): Confused by terms like SoC and EC? You're not alone.
 
