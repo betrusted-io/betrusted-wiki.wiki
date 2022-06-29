@@ -23,6 +23,7 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
 - Then, *on the Precursor device*, run `ecup auto`. This will update the EC. Failure to do this will lead to problems with the connection manager.
 
 **I have been using my device** and don't want to lose data:
+(this updates your device to the latest *stable* release)
 - Run [`update_ci.sh -s`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_ci.sh) (on Linux) or [`update_release.ps1`](https://github.com/betrusted-io/xous-core/blob/main/tools/update_release.ps1) (on Windows).
    - You may specify a locale with an additional argument of `-l LOCALE` (on Linux) or simply `LOCALE` (on Windows). `LOCALE` may be one of `en`, `ja`, `zh`, and `en-tts`.
   - Assumes you've already initialized your root keys
@@ -30,6 +31,14 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
   - You will need to run `ecup auto` as well, if there is an EC update in the latest release. If you're not sure, it doesn't hurt to run it.
   - This will pull the latest "stable" CI binaries and stage them on your Precursor device over USB.
   - You may need to set up Python dependencies and udev rules
+
+**I would like to try the latest CI build, I don't mind losing data:
+  - Run `update_ci.sh -b -l en` (or see above for other locale options)
+  - After the script finishes it will instruct you to 
+    - insert a paper clip into the lower right hand corner
+    - run `install gateware update` from the root menu
+    - finally, run `ecup auto`
+ 
 
 Trouble running the script? Can't figure out a dependency? Running Windows? Need to update the EC? Read on.
 
