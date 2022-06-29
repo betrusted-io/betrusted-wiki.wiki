@@ -32,7 +32,7 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
   - This will pull the latest "stable" CI binaries and stage them on your Precursor device over USB.
   - You may need to set up Python dependencies and udev rules
 
-**I would like to try the latest CI build, I don't mind losing data:
+**I would like to try the latest CI build,** I don't mind losing data:
   - Run `update_ci.sh -b -l en` (or see above for other locale options)
   - After the script finishes it will instruct you to 
     - insert a paper clip into the lower right hand corner
