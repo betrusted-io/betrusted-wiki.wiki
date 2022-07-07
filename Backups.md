@@ -98,3 +98,5 @@ This option is inherently less secure and more cumbersome, because you can't bur
 5. Reboot the device. You will have to use the paperclip hole on the lower right corner to force a SoC reload.
 6. In an abundance of caution, securely dispose of the microSD card. There are no intentional copies of your secret keys stored on it, but, we can't guarantee that.
 7. At this point you may also elect to burn the AES-256 BBRAM key to eFuses on your device, so you don't have to worry about losing your data if you let the battery run down.
+
+Note that in this flow, your BIP-39 key remains the same as before. We'll eventually introduce support for re-keying, so if a new key was desired this is a thing that could be accommodated.
