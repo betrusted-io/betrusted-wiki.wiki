@@ -35,7 +35,7 @@ The encrypted image consists of:
 - A copy of the PDDB. All data structures are encrypted by the root key block.
 - A copy of the root key block within the SoC, encrypted with the secret key.
 
-####The caveat
+#### "The caveat"
 The free space cache within the PDDB has an observable structure; an adversary with historical copies of this may be able to make some loose assertions about the amount of data contained within the PDDB. If you are storing bulk data (>20-ish MiB) within the PDDB and need it to be deniable, do not keep a backup history. Only keep the most recent backup copy.
 
 ### Key Block Specification
