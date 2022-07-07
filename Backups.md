@@ -47,10 +47,31 @@ This section specifies the desired user experience. I wrote this before writing 
 1. Main menu selection -> PDDB submenu
 2. PDDB submenu -> "Prepare backups"
 3. Dialog box, originating from `rootkeys` prompts for system update password
-4. `rootkeys` extracts its key block, and wraps it in AES-GCM-SIV with key commitment
-5. The encrypted block is placed at offset 0x96_0000 in the FLASH ROM
+4. `rootkeys` extracts its key block, and wraps it in AES-GCM-SIV with key commitment.
+5. The encrypted block is placed at offset 0x96_0000 in the FLASH ROM, with the "backup" flag set
 7. A BIP-39 representation of the AES-256 key is displayed in a notification modal
 8. Once modal is dismissed, a new modal is popped up instructing the user to plug the device into a computer. This also sets the USB mode to permissive (debug mode active, readout enabled)
+
+**Key block technical details**
+A plaintext header consisting of:
+- Version number of the key block
+- Version number of xous.img
+- Version number of soc_csr.bin
+- Version number of the EC
+- Version number of the WF200
+- Timestamp in seconds since epoch UTC of the creation date
+- A flag to indicate whether the operation is a backup or a restore operation
+
+The encrypted key block contains the following information:
+- Version number of the key block
+- Version number of xous.img
+- Version number of soc_csr.bin
+- Version number of the EC
+- Version number of the WF200
+- Timestamp in seconds since epoch UTC of the creation date
+- The root key block itself
+- A key commitment structure
+
 
 #### Backing up
 1. User plugs the device into a host computer with USB
@@ -58,9 +79,20 @@ This section specifies the desired user experience. I wrote this before writing 
 3. The backup script will reboot the device once finished.
 
 #### Automatic Clean-up
-1. On boot, `rootkeys` will check to see if 0x96_0000 is blank. If it is not, it will erase the staged backup keys.
+1. On boot, `rootkeys` will check to see if 0x96_0000 is blank. If it is not, and the "backup" flag is set, it will automatically erase the staged backup keys.
 
 ### Restoring a Backup
+#### Preparation
+1. User will marshall their `backup.pddb` file, along with an appropriate `xous.img`, `soc_csr.bin`, `loader.img` so that the OS matches the version of the PDDB that was backed up.
+
+
+
+
+
+
+***
+Below is a draft that would have used a Raspberry Pi for restoration
+
 #### Preparation
 1. Download and copy the off-line Raspberry Pi image to a microSD card that you will destroy upon completion of the procedure.
 2. The image contains Python3 plus the collection of scripts in the `betrusted-scripts` repository, plus it is configured to have its network drivers permanently disabled.
