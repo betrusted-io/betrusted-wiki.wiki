@@ -38,6 +38,28 @@ The encrypted image consists of:
 **The caveat**
 The free space cache within the PDDB has an observable structure; an adversary with historical copies of this may be able to make some loose assertions about the amount of data contained within the PDDB. If you are storing bulk data (>20-ish MiB) within the PDDB and need it to be deniable, do not keep a backup history. Only keep the most recent backup copy.
 
+### Key Block Specification
+The key block consists of:
+
+A plaintext header with:
+- Version number of the key block
+- Version number of xous.img
+- Version number of soc_csr.bin
+- Version number of the EC
+- Version number of the WF200
+- Timestamp in seconds since epoch UTC of the creation date
+- A flag to indicate whether the operation is a backup or a restore operation
+
+The encrypted key block with:
+- Version number of the key block
+- Version number of xous.img
+- Version number of soc_csr.bin
+- Version number of the EC
+- Version number of the WF200
+- Timestamp in seconds since epoch UTC of the creation date
+- The root key block itself
+- A key commitment structure
+
 ## User Experience Specification
 This section specifies the desired user experience. I wrote this before writing any code, so until this line is deleted it may not actually reflect what was actually implemented.
 
@@ -52,25 +74,6 @@ This section specifies the desired user experience. I wrote this before writing 
 7. A BIP-39 representation of the AES-256 key is displayed in a notification modal
 8. Once modal is dismissed, a new modal is popped up instructing the user to plug the device into a computer. This also sets the USB mode to permissive (debug mode active, readout enabled)
 
-**Key block technical details**
-A plaintext header consisting of:
-- Version number of the key block
-- Version number of xous.img
-- Version number of soc_csr.bin
-- Version number of the EC
-- Version number of the WF200
-- Timestamp in seconds since epoch UTC of the creation date
-- A flag to indicate whether the operation is a backup or a restore operation
-
-The encrypted key block contains the following information:
-- Version number of the key block
-- Version number of xous.img
-- Version number of soc_csr.bin
-- Version number of the EC
-- Version number of the WF200
-- Timestamp in seconds since epoch UTC of the creation date
-- The root key block itself
-- A key commitment structure
 
 
 #### Backing up
