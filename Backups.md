@@ -86,12 +86,24 @@ This section specifies the desired user experience. I wrote this before writing 
 
 ### Restoring a Backup
 #### Preparation
-1. User will marshall their `backup.pddb` file, along with an appropriate `xous.img`, `soc_csr.bin`, `loader.img` so that the OS matches the version of the PDDB that was backed up.
-
-
-
-
-
+1. User will marshall their `backup.pddb` file.
+2. The user may also optionally line up an appropriate `xous.img`, `soc_csr.bin`, `loader.img`, `ec_fw.bin` so that the OS matches the version of the PDDB that was backed up.
+3. The user plugs a naive Precursor device into their host
+4. The user runs a script `python3 ./tools/restore.py`. This will:
+  - (If no images are specified) Check the `backup.pddb` file for the versions required of `xous.img`, `soc_csr.bin`, `loader.img` and attempt to download those images from the CI server.
+  - Write all of the firmware artifacts to the Precursor device
+  - Write the key block to the Precursor device, with the "restore" flag set
+  - Instruct the user to reboot the device by inserting a paperclip in the lower right hand hole to re-load the gateware
+5. On boot, the `rootkeys` server will check the block at 0x96_0000 and find it is not blank, and has the "restore" flag set. It will:
+  - Check the EC revision. If it is not correct, it will automatically update the EC, and force a reboot of the device.
+  - Prompt the user to enter their BIP-39 decryption key on the device.
+  - (future fetaure) Ask the user if they want to burn the eFuse now.
+  - Provision the key block into the gateware either:
+    - Encrypting to the "0" key if no eFuse burning is requested
+    - Encrypting to the existing BIP39 key and burn the eFuse if requested
+6. Delete the block at 0x96_0000 so the process does not repeat itself
+7. Ask the user to reboot the device using the paperclip to reload the SoC with new keys
+8. **IMPORTANT** If no eFuse burning was requested, the SoC will be encrypted with the "all zeroes" key. This is an insecure state, but probably the go-to for developers for now. This can be remedied by either running the BBRAM key burn or the eFuse burn (once ungated).
 
 ***
 Below is a draft that would have used a Raspberry Pi for restoration
