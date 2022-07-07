@@ -72,7 +72,8 @@ This section specifies the desired user experience. I wrote this before writing 
 4. `rootkeys` extracts its key block, and wraps it in AES-GCM-SIV with key commitment.
 5. The encrypted block is placed at offset 0x96_0000 in the FLASH ROM, with the "backup" flag set
 7. A BIP-39 representation of the AES-256 key is displayed in a notification modal
-8. Once modal is dismissed, a new modal is popped up instructing the user to plug the device into a computer. This also sets the USB mode to permissive (debug mode active, readout enabled)
+8. The user is given an opportunity to re-enter their key to check if it is written down correctly. If they pick yes, a modal will pop up to have them enter the key; if not, this step is skipped.
+9. Once modal is dismissed, a new modal is popped up instructing the user to plug the device into a computer. This also sets the USB mode to permissive (debug mode active, readout enabled)
 
 
 
