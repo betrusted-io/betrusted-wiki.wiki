@@ -96,6 +96,7 @@ This section specifies the desired user experience. I wrote this before writing 
   - Instruct the user to reboot the device by inserting a paperclip in the lower right hand hole to re-load the gateware
 5. On boot, the `rootkeys` server will check the block at 0x96_0000 and find it is not blank, and has the "restore" flag set. It will:
   - Check the EC revision. If it is not correct, it will automatically update the EC, and force a reboot of the device.
+  - Test to see if the "all 0's" key works to decrypt the image (as a dev convenience). If not, it will
   - Prompt the user to enter their BIP-39 decryption key on the device.
   - (future fetaure) Ask the user if they want to burn the eFuse now.
   - Provision the key block into the gateware either:
