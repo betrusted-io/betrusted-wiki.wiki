@@ -75,7 +75,7 @@ This option is inherently less secure and more cumbersome, because you can't bur
 
 1. Connect a naive Precursor to the Pi via USB.
 2. Run the `restore-usb.py` script.
-3. Enter your BIP-39 key list.
+3. Enter your BIP-39 key list *directly* on the Pi console (there is no network connection!)
 4. The script will: 
   - Decrypt your root keys
   - Inject them into the `soc_csr.bin` file
@@ -88,7 +88,7 @@ This option is inherently less secure and more cumbersome, because you can't bur
 
 1. Connect a naive Precursor to the Pi via the Pi HAT.
 2. Run the `restore-hat.py` script.
-3. Enter your BIP-39 key list.
+3. Enter your BIP-39 key list *directly* on the Pi console (there is no network connection!)
 4. The script will: 
   - Decrypt your root keys
   - Inject them into the `soc_csr.bin` file
