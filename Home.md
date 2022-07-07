@@ -41,7 +41,7 @@ Currently, the only hardware implementation of the project referenced in this re
 * [Build the SoC from Scratch](https://github.com/betrusted-io/betrusted-wiki/wiki/SoC:-Built-It-From-Scratch)
 
 ### Backups
-* (Backups)[https://github.com/betrusted-io/betrusted-wiki/wiki/Backups] - the thing you think you'll never need. Until you do.
+* [Backups](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) - the thing you think you'll never need. Until you do.
 ***
 
 # In Depth
