@@ -1,0 +1,100 @@
+## Backups? We don't need no steenkin' backups!
+
+As a hardware security device, there is an inherent risk in doing any backups of Precursor: the whole idea of a hardware security module (HSM) is that the secret keys are generated within the module and never leave the boundaries of the module, giving one a strong cryptographic guarantee on the confidentiality of data secured by the HSM.
+
+The problem with this approach is that if you lose or damage the HSM, your data is also lost forever. Because hardware has a finite lifetime and disasters can and do happen, one must carefully weigh the risk of the loss of secrets kept in a single device, versus the risk of having backups of the secrets - backups that, by their very nature, could be compromised. Bear in mind that one of the <a href="https://www.investopedia.com/news/20-all-btc-lost-unrecoverable-study-shows/">most common reasons people lose cryptocurrency</a> is the loss of private keys or the passwords used to secure the keys.
+
+The backup methodology described here aims to restore a device has been lost, damaged, stolen, or seized. It will *not* recover a lost password -- if you lose your password, your data is lost with it.
+
+Significantly, backups are not compulsory or automatic -- thus users who find it more appropriate to keep all their secrets in one basket can rest assured that unless they run this procedure, their secret keys remain within the four corners of their device.
+
+## What Gets Backed Up?
+
+From the user's perspective, there are two artifacts produced by the backup process:
+
+- A BIP-39 word list that is the secret key.
+- An encrypted image that can be stored almost anywhere, so long as the secret key is safe.
+
+This word list must be kept secret. Write it directly to a piece of paper and hide it or place it in a safe. Do not copy this into any electronic form. The cryptocurrency community has numerous durable and fireproof methods for keeping BIP-39 wordlists safe.
+
+The encrypted image can be copied and kept anywhere. Read the technical details below for some small caveats.
+
+## What does Not get Backed Up?
+
+Your unlock PIN and update passwords are not backed up. Neither are the names of any secret Basis or their passwords.
+
+This means even with the secret key and the backup image, an adversary still cannot freely access all the data within the PDDB: they must *also* have your passwords.
+
+As always, it's up to you to keep your passwords safe.
+
+## Technical details
+
+The BIP-39 word list is the AES-256 key that is used to encrypt the SoC image. If you never set the AES-256 key (most developers have not), you will find that the BIP-39 word list is trivial, as you are using the "all zeroes" key.
+
+The encrypted image consists of:
+- A copy of the PDDB. All data structures are encrypted by the root key block.
+- A copy of the root key block within the SoC, encrypted with the secret key.
+
+**The caveat**
+The free space cache within the PDDB has an observable structure; an adversary with historical copies of this may be able to make some loose assertions about the amount of data contained within the PDDB. If you are storing bulk data (>20-ish MiB) within the PDDB and need it to be deniable, do not keep a backup history. Only keep the most recent backup copy.
+
+## User Experience Specification
+This section specifies the desired user experience. I wrote this before writing any code, so until this line is deleted it may not actually reflect what was actually implemented.
+
+### Running a Backup
+
+#### Preparation
+1. Main menu selection -> PDDB submenu
+2. PDDB submenu -> "Prepare backups"
+3. Dialog box, originating from `rootkeys` prompts for system update password
+4. `rootkeys` extracts its key block, and wraps it in AES-GCM-SIV with key commitment
+5. The encrypted block is placed at offset 0x96_0000 in the FLASH ROM
+7. A BIP-39 representation of the AES-256 key is displayed in a notification modal
+8. Once modal is dismissed, a new modal is popped up instructing the user to plug the device into a computer. This also sets the USB mode to permissive (debug mode active, readout enabled)
+
+#### Backing up
+1. User plugs the device into a host computer with USB
+2. User runs a script `python3 ./tools/backup.py` which will automatically copy the PDDB and the root key block, and concatenate them into a file named `backup.pddb`. The script will halt the device while the backup is running to prevent consistency errors in the PDDB readout.
+3. The backup script will reboot the device once finished.
+
+#### Automatic Clean-up
+1. On boot, `rootkeys` will check to see if 0x96_0000 is blank. If it is not, it will erase the staged backup keys.
+
+### Restoring a Backup
+#### Preparation
+1. Download and copy the off-line Raspberry Pi image to a microSD card that you will destroy upon completion of the procedure.
+2. The image contains Python3 plus the collection of scripts in the `betrusted-scripts` repository, plus it is configured to have its network drivers permanently disabled.
+3. Copy the `backup.pddb` file, along with the latest device firmware (`xous.img`, `soc_csr.bin`, `loader.bin`) to a USB drive.
+4. Copy these four files to the Pi, in a `precursors` directory parallel to the `betrusted-scripts` directory.
+
+From here, you have a choose-your-own adventure: restore by USB, or by Pi HAT.
+
+**Option 1: Restore by USB**
+
+This option is inherently less secure and more cumbersome, because you can't burn device fuses by USB. 
+
+1. Connect a naive Precursor to the Pi via USB.
+2. Run the `restore-usb.py` script.
+3. Enter your BIP-39 key list.
+4. The script will: 
+  - Decrypt your root keys
+  - Inject them into the `soc_csr.bin` file
+  - Burn the `xous.img`, `soc_csr.bin`, `loader.bin`, and `backup.pddb` to your device
+5. Reboot the device. You will have to use the paperclip hole on the lower right corner to force a SoC reload.
+6. In an abundance of caution, securely dispose of the microSD card. There are no intentional copies of your secret keys stored on it, but, we can't guarantee that.
+7. **VERY IMPORTANT** -- re-key your device. This will re-create a fresh BIP-39 key list, and re-encrypt your SoC to that key. If you fail to do this, your device will be encrypted to the "all zeroes" key, which is not secure.
+
+**Option 2: Restore by Pi HAT**
+
+1. Connect a naive Precursor to the Pi via the Pi HAT.
+2. Run the `restore-hat.py` script.
+3. Enter your BIP-39 key list.
+4. The script will: 
+  - Decrypt your root keys
+  - Inject them into the `soc_csr.bin` file
+  - Burn the `xous.img`, `soc_csr.bin`, `loader.bin`, and `backup.pddb` to your device
+  - Re-encrypt `soc_csr.bin` to your BIP-39 master key
+  - Set the AES-256 key via BBRAM on your SoC.
+5. Reboot the device. You will have to use the paperclip hole on the lower right corner to force a SoC reload.
+6. In an abundance of caution, securely dispose of the microSD card. There are no intentional copies of your secret keys stored on it, but, we can't guarantee that.
+7. At this point you may also elect to burn the AES-256 BBRAM key to eFuses on your device, so you don't have to worry about losing your data if you let the battery run down.
