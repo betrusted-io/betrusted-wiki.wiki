@@ -70,7 +70,7 @@ This section specifies the desired user experience. I wrote this before writing 
 2. PDDB submenu -> "Prepare backups"
 3. Dialog box, originating from `rootkeys` prompts for system update password
 4. `rootkeys` extracts its key block, and wraps it in AES-GCM-SIV with key commitment.
-5. The encrypted block is placed at offset 0x96_0000 in the FLASH ROM, with the "backup" flag set
+5. The encrypted block is placed at offset 0x01D7_F000 in the FLASH ROM, with the "backup" flag set (one page before the PDDB start)
 7. A BIP-39 representation of the AES-256 key is displayed in a notification modal
 8. The user is given an opportunity to re-enter their key to check if it is written down correctly. If they pick yes, a modal will pop up to have them enter the key; if not, this step is skipped.
 9. Once modal is dismissed, a new modal is popped up instructing the user to plug the device into a computer. This also sets the USB mode to permissive (debug mode active, readout enabled)
@@ -83,7 +83,7 @@ This section specifies the desired user experience. I wrote this before writing 
 3. The backup script will reboot the device once finished.
 
 #### Automatic Clean-up
-1. On boot, `rootkeys` will check to see if 0x96_0000 is blank. If it is not, and the "backup" flag is set, it will automatically erase the staged backup keys.
+1. On boot, `rootkeys` will check to see if 0x01D7_F000 is blank. If it is not, and the "backup" flag is set, it will automatically erase the staged backup keys.
 
 ### Restoring a Backup
 #### Preparation
@@ -95,7 +95,7 @@ This section specifies the desired user experience. I wrote this before writing 
   - Write all of the firmware artifacts to the Precursor device
   - Write the key block to the Precursor device, with the "restore" flag set
   - Instruct the user to reboot the device by inserting a paperclip in the lower right hand hole to re-load the gateware
-5. On boot, the `rootkeys` server will check the block at 0x96_0000 and find it is not blank, and has the "restore" flag set. It will:
+5. On boot, the `rootkeys` server will check the block at 0x01D7_F000 and find it is not blank, and has the "restore" flag set. It will:
   - Check the EC revision. If it is not correct, it will automatically update the EC, and force a reboot of the device.
   - Test to see if the "all 0's" key works to decrypt the image (as a dev convenience). If not, it will
   - Prompt the user to enter their BIP-39 decryption key on the device.
@@ -103,7 +103,7 @@ This section specifies the desired user experience. I wrote this before writing 
   - Provision the key block into the gateware either:
     - Encrypting to the "0" key if no eFuse burning is requested
     - Encrypting to the existing BIP39 key and burn the eFuse if requested
-6. Delete the block at 0x96_0000 so the process does not repeat itself
+6. Delete the block at 0x01D7_F000 so the process does not repeat itself
 7. Ask the user to reboot the device using the paperclip to reload the SoC with new keys
 8. **IMPORTANT** If no eFuse burning was requested, the SoC will be encrypted with the "all zeroes" key. This is an insecure state, but probably the go-to for developers for now. This can be remedied by either running the BBRAM key burn or the eFuse burn (once ungated).
 
