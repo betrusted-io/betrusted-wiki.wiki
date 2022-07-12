@@ -89,7 +89,7 @@ This section specifies the desired user experience. I wrote this before writing 
 #### Preparation
 1. User will marshall their `backup.pddb` file.
 2. The user may also optionally line up an appropriate `xous.img`, `soc_csr.bin`, `loader.img`, `ec_fw.bin` so that the OS matches the version of the PDDB that was backed up.
-3. The user plugs a naive Precursor device into their host
+3. The user plugs a naive Precursor device into their host, or a bootable, previously fused device. NOTE: if your device was previously fused but it is *unbootable*, you will need the aid of a third party device to recover it. See the next flow.
 4. The user runs a script `python3 ./tools/restore.py`. This will:
   - (If no images are specified) Check the `backup.pddb` file for the versions required of `xous.img`, `soc_csr.bin`, `loader.img` and attempt to download those images from the CI server.
   - Write all of the firmware artifacts to the Precursor device
@@ -107,8 +107,33 @@ This section specifies the desired user experience. I wrote this before writing 
 7. Ask the user to reboot the device using the paperclip to reload the SoC with new keys
 8. **IMPORTANT** If no eFuse burning was requested, the SoC will be encrypted with the "all zeroes" key. This is an insecure state, but probably the go-to for developers for now. This can be remedied by either running the BBRAM key burn or the eFuse burn (once ungated).
 
+### Fused Devices that are also Bricked
+This flow is for devices that were permanently fused, but bricked *and* you have the backup key.
+
+If you have a fused device that is bricked and you never did a backup, there is NO RECOVERY (and there is NO WARRANTY service for this state -- permanently sealed devices with no fusing is done at your own risk!).
+
+Note: as of July 2022, this is just an outline of the recovery flow. The scripts mentioned below still need to be created.
+
+#### Preparation
+1. Download and copy the off-line Raspberry Pi image to a microSD card that you will destroy upon completion of the procedure.
+2. The image contains Python3 plus the collection of scripts in the `betrusted-scripts` repository, plus it is configured to have its network drivers permanently disabled.
+3. Copy the `backup.pddb` file, along with the latest device firmware (`xous.img`, `soc_csr.bin`, `loader.bin`) to a USB drive.
+4. Copy these four files to the Pi, in a `precursors` directory parallel to the `betrusted-scripts` directory.
+
+#### Restoration
+1. Connect a naive Precursor to the Pi via USB.
+2. Run the `restore-usb.py` script.
+3. Enter your BIP-39 key list *directly* on the Pi console (there is no network connection!)
+4. The script will: 
+  - Encrypt `soc_csr.bin` to your backup key (which is also your FPGA key on the bricked device)
+  - Burn the `xous.img`, `soc_csr.bin`, `loader.bin`, and `backup.pddb` to your device
+  - Set the "restore" block
+5. Reboot the device. You will have to use the paperclip hole on the lower right corner to force a SoC reload.
+6. In an abundance of caution, securely dispose of the microSD card. There are no intentional copies of your secret keys stored on it, but, we can't guarantee that.
+7. The device should now pick up that a restoration is in progress, and proceed from step 5 in the "normal" restoration flow.
+
 ***
-Below is a draft that would have used a Raspberry Pi for restoration
+Old notes on how to do backup/restore before self-restore was possible.
 
 #### Preparation
 1. Download and copy the off-line Raspberry Pi image to a microSD card that you will destroy upon completion of the procedure.
