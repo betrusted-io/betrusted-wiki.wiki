@@ -125,9 +125,9 @@ Note: as of July 2022, this is just an outline of the recovery flow. The scripts
 2. Run the `restore-usb.py` script.
 3. Enter your BIP-39 key list *directly* on the Pi console (there is no network connection!)
 4. The script will: 
-  - Encrypt `soc_csr.bin` to your backup key (which is also your FPGA key on the bricked device)
-  - Burn the `xous.img`, `soc_csr.bin`, `loader.bin`, and `backup.pddb` to your device
-  - Set the "restore" block
+    - Encrypt `soc_csr.bin` to your backup key (which is also your FPGA key on the bricked device)
+    - Burn the `xous.img`, `soc_csr.bin`, `loader.bin`, and `backup.pddb` to your device
+    - Set the "restore" block
 5. Reboot the device. You will have to use the paperclip hole on the lower right corner to force a SoC reload.
 6. In an abundance of caution, securely dispose of the microSD card. There are no intentional copies of your secret keys stored on it, but, we can't guarantee that.
 7. The device should now pick up that a restoration is in progress, and proceed from step 5 in the "normal" restoration flow.
