@@ -82,8 +82,6 @@ This section specifies the desired user experience. I wrote this before writing 
 2. User runs a script `python3 ./tools/backup.py` which will automatically copy the PDDB and the root key block, and concatenate them into a file named `backup.pddb`. The script will halt the device while the backup is running to prevent consistency errors in the PDDB readout.
 3. The backup script will reboot the device once finished.
 
-Note: `backup.py` will need the `bip_utils` package in addition to the packages you already have installed for the `usb_update.py` script.
-
 #### Automatic Clean-up
 1. On boot, `rootkeys` will check to see if 0x01D7_F000 is blank. If it is not, and the "backup" flag is set, it will automatically erase the staged backup keys.
 
