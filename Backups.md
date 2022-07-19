@@ -1,5 +1,3 @@
-# Backups? We don't need no steenkin' backups!
-
 ## Backup Procedure
 
 #### Preparation
