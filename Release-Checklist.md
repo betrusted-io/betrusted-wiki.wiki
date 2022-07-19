@@ -60,6 +60,15 @@ This is the release checklist (when creating a new tagged minor revision):
 - Legacy test:
   - `factory-newify` unit then load 0.9.5 (backer-shipped code); and update to the new tag directly.
   - This sanity checks that old units in inventory can update to the latest release safely. This can be phased out sometime in Q3 2022.
+- Backup/restore test:
+  - Take a device that is running the current tag + initialized keys + PDDB.
+  - If you feel ambitious, provision BBRAM keys with `bbram_helper.py`.
+  - Create a secret basis and store something in it.
+  - Prepare and run a backup: `prepare backup` from menu and then run `tools/backup.py`
+  - Newify the device.
+  - Restore the backup by running `tools/restore.py`
+  - Confirm the secret basis data is present
+  - Note: this test flow does not test the following: If BBRAM key step is skipped, then BIP-39 key entry of BBRAM/eFuse key is not tested; rekeying to a different device is not tested.
 
 ## Pushing the Release
 - About 0.5hrs
