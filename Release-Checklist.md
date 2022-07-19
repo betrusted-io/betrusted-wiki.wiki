@@ -41,19 +41,6 @@ This is the release checklist (when creating a new tagged minor revision):
 - Simple proof-of-run with text-to-speech enabled on hardware
    - Rely on the TTS image built on the CI server
    - In `tools/`, run `update_ci.ps1 en-tts` or `update_ci.sh -b en-tts` - load the TTS image onto the hardware
-- Updating tests:
-  - Provision unit with previous "stable" image, and update successfully to the new tag.
-    - Use `factory-newify` repo and run the `newify.sh` script to roll a device back to 0.9.8 release.
-    - Run `update_ci -s` and confirm that the auto-update flow succeeds.
-  - Confirm that the `factory-test` jenkins CI flow has no errors
-  - Run the OQC factory test
-    - Make sure the test peer AP is booted and active
-    - Run `test oqc` on device that is provisioned with the candidate release firmware.
-- Functionality tests not covered by CI:
-  - Check audio
-  - Check vibe
-  - Test `net server`, `net tcpget`, time, and ping
-  - Run suspend/resume loop for 50 cycles minimum without failure
 - Legacy test:
   - `factory-newify` unit then load 0.9.5 (backer-shipped code); and update to the new tag directly.
   - This sanity checks that old units in inventory can update to the latest release safely. This can be phased out sometime in Q3 2022.
@@ -66,6 +53,20 @@ This is the release checklist (when creating a new tagged minor revision):
   - Restore the backup by running `tools/restore.py`
   - Confirm the secret basis data is present
   - Note: this test flow does not test the following: If BBRAM key step is skipped, then BIP-39 key entry of BBRAM/eFuse key is not tested; rekeying to a different device is not tested.
+- Functionality tests not covered by CI:
+  - Check audio
+  - Check vibe
+  - Test `net server`, `net tcpget`, time, and ping
+  - Run suspend/resume loop for 50 cycles minimum without failure
+- Updating tests:
+  - Provision unit with previous "stable" image, and update successfully to the new tag.
+    - Use `factory-newify` repo and run the `newify.sh` script to roll a device back to 0.9.8 release.
+    - Run `update_ci -s` and confirm that the auto-update flow succeeds (note: this has to be done after the "Latest" release has been updated on the server)
+  - Confirm that the `factory-test` jenkins CI flow has no errors
+  - Run the OQC factory test
+    - Make sure the test peer AP is booted and active
+    - Run `test oqc` on device that is provisioned with the candidate release firmware.
+
 
 ## Pushing the Release
 - About 0.5hrs
