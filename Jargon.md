@@ -1,3 +1,9 @@
+## Passwords
+- `root` password: a strong password that secures the system from tampering. Also referred to as the "update" or "system" password.
+- `backup` key: a BIP-39 passphrase that maps to the AES-256 key used to encrypt backups. The technical application of this key is to encrypt the FPGA gateware.
+- `unlock` PIN: a weak password that is routinely polled to confirm user presence. Its disclosure will reveal anything in the `.System` Basis, such as wifi setup, time zone, and any credentials that were stored in the default basis.
+- `Basis` passwords: a "name + password" combo used to unlock a secret basis. Secret data, such as other passwords, TOTP tokens, U2F tokens, should be stored in a secret Basis. See docs on the PDDB for more information.
+
 ## Glossary of Precursor Project Jargon
 
 To understand the code and documentation in the [Precursor repositories][repos]
