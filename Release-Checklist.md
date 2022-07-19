@@ -49,12 +49,9 @@ This is the release checklist (when creating a new tagged minor revision):
   - Run the OQC factory test
     - Make sure the test peer AP is booted and active
     - Run `test oqc` on device that is provisioned with the candidate release firmware.
-- Functionality tests:
-  - Check version reports
+- Functionality tests not covered by CI:
   - Check audio
   - Check vibe
-  - Format PDDB
-  - Provision wifi
   - Test `net server`, `net tcpget`, time, and ping
   - Run suspend/resume loop for 50 cycles minimum without failure
 - Legacy test:
