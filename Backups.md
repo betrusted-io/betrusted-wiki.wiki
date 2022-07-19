@@ -24,7 +24,7 @@
 2. Answer `y` to proceed. Optionally check the restore suite for sanity.
 3. Wait about 30 minutes to 2 hours, depending upon the speed of your host's USB.
 4. Enter your BIP-39 backup key on the screen of the target device
-5. Enter your root password
+5. Enter your `root` password
 6. Wait about 5 minutes for the system to commit your backup key block to the new device
 7. Reboot your device by inserting a paperclip in the lower right hand corner. You may get a black screen noting something about a mismatch of keys until you do this.
 8. If you are restoring to the same device you created the backup from, you're done.
