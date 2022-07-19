@@ -38,7 +38,7 @@
 3. Once all the secret Bases have been unlocked, the rekeying process will proceed. It will take between 5-30 minutes, depending on the amount of data you have in the device.
 4. You're done.
 
-Significant caveats:
+#### Significant caveats:
 * Backups restored to a new device lose some amount of deniability, as the preferred algorithm is a `fast rekey` which only salts about 10% of the unused space to create some "fuzz" if someone were to do a ciphertext diff of the backup and the rekeyed restore. If you require full deniability, run `pddb churn` and be prepared to wait a while as 100% of the disk is turned over.
 * Backups restored to a new device have the backup key reset to 0. You will need to create a new backup key for the new device.
 
