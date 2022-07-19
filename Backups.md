@@ -1,5 +1,9 @@
-## Backups? We don't need no steenkin' backups!
+# Backups? We don't need no steenkin' backups!
 
+## Backup Procedure
+
+
+## Design Rationale
 As a hardware security device, there is an inherent risk in doing any backups of Precursor: the whole idea of a hardware security module (HSM) is that the secret keys are generated within the module and never leave the boundaries of the module, giving one a strong cryptographic guarantee on the confidentiality of data secured by the HSM.
 
 The problem with this approach is that if you lose or damage the HSM, your data is also lost forever. Because hardware has a finite lifetime and disasters can and do happen, one must carefully weigh the risk of the loss of secrets kept in a single device, versus the risk of having backups of the secrets - backups that, by their very nature, could be compromised. Bear in mind that one of the <a href="https://www.investopedia.com/news/20-all-btc-lost-unrecoverable-study-shows/">most common reasons people lose cryptocurrency</a> is the loss of private keys or the passwords used to secure the keys.
