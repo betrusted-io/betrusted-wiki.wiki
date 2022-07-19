@@ -25,7 +25,7 @@ This is the release checklist (when creating a new tagged minor revision):
    - `cargo xtask app-image` - confirm everything builds
    - `git commit -a` to commit the updated SoC precursors to the tree
    - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
-   - `git push --tags` to send new tag to the cloud and kick off the final CI
+   - `git push --tags` then `git push origin` to send new tag to the cloud and kick off the final CI
 
 ## Testing the release
 - Roughly 4-5 hours if all goes well
