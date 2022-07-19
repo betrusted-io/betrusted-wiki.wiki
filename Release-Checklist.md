@@ -54,8 +54,8 @@ This is the release checklist (when creating a new tagged minor revision):
   - Confirm the secret basis data is present
   - Note: this test flow does not test the following: If BBRAM key step is skipped, then BIP-39 key entry of BBRAM/eFuse key is not tested; rekeying to a different device is not tested.
 - Functionality tests not covered by CI:
-  - Check audio
-  - Check vibe
+  - Check audio (now done with OQC test)
+  - Check vibe (now done with OQC test)
   - Test `net server`, `net tcpget`, time, and ping
   - Run suspend/resume loop for 50 cycles minimum without failure
 - Updating tests:
