@@ -62,10 +62,10 @@ This is the release checklist (when creating a new tagged minor revision):
   - Provision unit with previous "stable" image, and update successfully to the new tag.
     - Use `factory-newify` repo and run the `newify.sh` script to roll a device back to 0.9.8 release.
     - Run `update_ci -s` and confirm that the auto-update flow succeeds (note: this has to be done after the "Latest" release has been updated on the server)
-  - Confirm that the `factory-test` jenkins CI flow has no errors
   - Run the OQC factory test
     - Make sure the test peer AP is booted and active
     - Run `test oqc` on device that is provisioned with the candidate release firmware.
+- Confirm that the `factory-test` jenkins CI flow has no errors
 
 
 ## Pushing the Release
