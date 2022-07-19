@@ -43,19 +43,9 @@ This is the release checklist (when creating a new tagged minor revision):
    - In `tools/`, run `update_ci.ps1 en-tts` or `update_ci.sh -b en-tts` - load the TTS image onto the hardware
 - Updating tests:
   - Provision unit with previous "stable" image, and update successfully to the new tag.
-    - In `tools/`, run `update_release.ps1` or `update_ci.sh -s` - because we haven't pushed the release, this will pull in the latest stable
-    - Run `ecup auto` on the device to sync up the EC
-    - Now run `update_ci.ps1` or `update_ci.sh -b` - this will perform the update to the proposed tagged release
-    - Run `ecup auto` on the device to sync up the EC
-  - Burn image set to the factory tester, and confirm it works with a `newify` unit
-    - This all gets run in the factory test environment
-    - Make sure the ribbon cable to the mainboard is clean and free of dirt after long-term storage.
-    - Most errors are caught at this phase, as the factory test checks a lot of corner cases.
-    - In bootstrap-mainboard/precursors, run `update_bleeding.sh` to fetch the candidate images
-    - `ps -aux | grep pi` and kill the scripmtminder and factory-firmware.py processes
-    - In bootstrap-mainboard/, run `newify.sh`. This will blank both of the ROMs on the DUT.
-    - (optional) run the factory test script from the command line to debug problems
-    - Reboot the tester, and run the test using the `START` button.
+    - Use `factory-newify` repo and run the `newify.sh` script to roll a device back to 0.9.8 release.
+    - Run `update_ci -s` and confirm that the auto-update flow succeeds.
+  - Confirm that the `factory-test` jenkins CI flow has no errors
   - Run the OQC factory test
     - Make sure the test peer AP is booted and active
     - Run `test oqc` on device that is provisioned with the candidate release firmware.
