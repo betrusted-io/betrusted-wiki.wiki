@@ -2,6 +2,71 @@
 
 ## Backup Procedure
 
+#### Preparation
+1. Main menu selection -> PDDB submenu
+2. PDDB submenu -> "Prepare backups"
+3. Enter your `root` password 
+4. Write down the BIP-39 wordlist. This is your backup key.
+5. Optionally verify your transcription by typing it back in.
+6. Wait until a modal pops up with a QR code directing to this page.
+
+#### Backing up
+1. Plug the device into a computer via USB.
+2. Run `python3 xous-core/tools/backup.py`: (this script)[https://github.com/betrusted-io/xous-core/blob/main/tools/backup.py].
+  - If you have not previously connected to Precursor via USB, you may need to  set up your host by following the (installation instructions here)[https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device].
+3. The backup will be named `backup.pddb`. Store it separately from your backup key.
+
+### Restoring a Backup
+#### Preparation
+1. Plug the target device into your computer.
+2. Locate your [`restore.py`](https://github.com/betrusted-io/xous-core/blob/main/tools/restore.py) script and your `backup.pddb` file into the same directory.
+
+#### Running the Restore
+1. Run `restore.py`
+2. Answer `y` to proceed. Optionally check the restore suite for sanity.
+3. Wait about 30 minutes to 2 hours, depending upon the speed of your host's USB.
+4. Enter your BIP-39 backup key on the screen of the target device
+5. Enter your root password
+6. Wait about 5 minutes for the system to commit your backup key block to the new device
+7. Reboot your device by inserting a paperclip in the lower right hand corner. You may get a black screen noting something about a mismatch of keys until you do this.
+8. If you are restoring to the same device you created the backup from, you're done.
+9. If you are restoring to a different device, on the next boot, you will be prompted to rekey your PDDB to the new device. Follow the next flow.
+
+#### Rekeying your Restore
+1. On boot, you will be asked for your `unlock PIN` (not your root password -- this is the screen unlock PIN).
+2. You will then be asked to unlock any secret Bases that may exist in your PDDB. Failure to unlock a secret Basis at this point is likely equivalent to deleting the Basis.
+3. Once all the secret Bases have been unlocked, the rekeying process will proceed. It will take between 5-30 minutes, depending on the amount of data you have in the device.
+4. You're done.
+
+Significant caveats:
+* Backups restored to a new device lose some amount of deniability, as the preferred algorithm is a `fast rekey` which only salts about 10% of the unused space to create some "fuzz" if someone were to do a ciphertext diff of the backup and the rekeyed restore. If you require full deniability, run `pddb churn` and be prepared to wait a while as 100% of the disk is turned over.
+* Backups restored to a new device have the backup key reset to 0. You will need to create a new backup key for the new device.
+
+#### Fused Devices that are also Bricked
+This flow is for devices that were permanently fused, but bricked *and* you have the backup key.
+
+If you have a fused device that is bricked and you never did a backup, there is NO RECOVERY (and there is NO WARRANTY service for this state -- permanently sealed devices with no fusing is done at your own risk!).
+
+Note: as of July 2022, this is just an outline of the recovery flow. The scripts mentioned below still need to be created.
+
+#### Preparation
+1. Download and copy the off-line Raspberry Pi image to a microSD card that you will destroy upon completion of the procedure.
+2. The image contains Python3 plus the collection of scripts in the `betrusted-scripts` repository, plus it is configured to have its network drivers permanently disabled.
+3. Copy the `backup.pddb` file, along with the latest device firmware (`xous.img`, `soc_csr.bin`, `loader.bin`) to a USB drive.
+4. Copy these four files to the Pi, in a `precursors` directory parallel to the `betrusted-scripts` directory.
+
+#### Restoration
+1. Connect a naive Precursor to the Pi via USB.
+2. Run the `restore-usb.py` script.
+3. Enter your BIP-39 key list *directly* on the Pi console (there is no network connection!)
+4. The script will: 
+    - Encrypt `soc_csr.bin` to your backup key (which is also your FPGA key on the bricked device)
+    - Burn the `xous.img`, `soc_csr.bin`, `loader.bin`, and `backup.pddb` to your device
+    - Set the "restore" block
+5. Reboot the device. You will have to use the paperclip hole on the lower right corner to force a SoC reload.
+6. In an abundance of caution, securely dispose of the microSD card. There are no intentional copies of your secret keys stored on it, but, we can't guarantee that.
+7. The device should now pick up that a restoration is in progress, and proceed from step 5 in the "normal" restoration flow.
+
 
 ## Design Rationale
 As a hardware security device, there is an inherent risk in doing any backups of Precursor: the whole idea of a hardware security module (HSM) is that the secret keys are generated within the module and never leave the boundaries of the module, giving one a strong cryptographic guarantee on the confidentiality of data secured by the HSM.
@@ -67,7 +132,7 @@ The encrypted key block with:
 ## User Experience Specification
 This section specifies the desired user experience. I wrote this before writing any code, so until this line is deleted it may not actually reflect what was actually implemented.
 
-### Running a Backup
+### Running a Backup (Technical Description)
 
 #### Preparation
 1. Main menu selection -> PDDB submenu
@@ -78,8 +143,6 @@ This section specifies the desired user experience. I wrote this before writing 
 7. A BIP-39 representation of the AES-256 key is displayed in a notification modal
 8. The user is given an opportunity to re-enter their key to check if it is written down correctly. If they pick yes, a modal will pop up to have them enter the key; if not, this step is skipped.
 9. Once modal is dismissed, a new modal is popped up instructing the user to plug the device into a computer. This also sets the USB mode to permissive (debug mode active, readout enabled)
-
-
 
 #### Backing up
 1. User plugs the device into a host computer with USB
