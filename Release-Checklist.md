@@ -59,7 +59,7 @@ This is the release checklist (when creating a new tagged minor revision):
   - This sanity checks that old units in inventory can update to the latest release safely. This can be phased out sometime in Q3 2022.
 - Backup/restore test:
   - Take a device that is running the current tag + initialized keys + PDDB.
-  - If you feel ambitious, provision BBRAM keys with `bbram_helper.py`.
+  - If the BIP-39 flow was modified in this release, provision BBRAM keys with `bbram_helper.py`.
   - Create a secret basis and store something in it.
   - Prepare and run a backup: `prepare backup` from menu and then run `tools/backup.py`
   - Newify the device.
