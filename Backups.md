@@ -12,8 +12,8 @@
 
 #### Backing up
 1. Plug the device into a computer via USB.
-2. Run `python3 xous-core/tools/backup.py`: (this script)[https://github.com/betrusted-io/xous-core/blob/main/tools/backup.py].
-   - If you have not previously connected to Precursor via USB, you may need to  set up your host by following the (installation instructions here)[https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device].
+2. Run `python3 xous-core/tools/backup.py`: [this script](https://github.com/betrusted-io/xous-core/blob/main/tools/backup.py).
+   - If you have not previously connected to Precursor via USB, you may need to  set up your host by following the [installation instructions here](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device).
 3. The backup will be named `backup.pddb`. Store it separately from your backup key.
 
 ### Restoring a Backup
