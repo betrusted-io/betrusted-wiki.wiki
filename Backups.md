@@ -30,7 +30,7 @@
 6. Wait about 5 minutes for the system to commit your backup key block to the new device
 7. Reboot your device by inserting a paperclip in the lower right hand corner. You may get a black screen noting something about a mismatch of keys until you do this.
 8. If you are restoring to the same device you created the backup from, you're done.
-9. If you are restoring to a different device, on the next boot, you will be prompted to rekey your PDDB to the new device. Follow the next flow.
+9. If you are restoring to a different device, follow the next set of instructions.
 
 #### Rekeying your Restore
 1. On boot, you will be asked for your `unlock PIN` (not your root password -- this is the screen unlock PIN).
