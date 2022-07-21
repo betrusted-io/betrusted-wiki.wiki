@@ -1,21 +1,18 @@
 # Get Started
 
-Crowd Supply backers: **It is strongly recommended that you update your device to Xous 0.9.7** upon receipt using the [factory reset](https://github.com/betrusted-io/xous-core/blob/main/tools/factory_reset.sh) script. See [updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) for more details.
-
 For help, you can open a github issue in the appropriate repo, or [join the Matrix chat](https://matrix.to/#/#betrusted:matrix.org).
 
-Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target here, right here this wiki!
-
 ## Update Your Device
-* [Updating](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device.
+* [Update](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device. You will definitely want to do this if you just bought your device, it ships with an ancient version of Xous.
 * Videos: [Install a debug cable](https://vimeo.com/676414220/a590a017c3); [Assemble a Limited Edition](https://vimeo.com/676415520/51f9df8439)
-* [Bleeding-edge binaries](https://ci.betrusted.io/latest-ci/) can be found at the CI server. Use at your own risk.
-* [Releases](https://ci.betrusted.io/releases/): please check the corresponding README within each subdir for notes.
 
 ## Setting up Security
 * [Inspecting your mainboard](https://github.com/betrusted-io/betrusted-wiki/wiki/Inspecting-Your-Mainboard#trusted-domain-point-by-point)
-* [Initialize Root Keys](https://github.com/betrusted-io/betrusted-wiki/wiki/Initializing-Root-Keys) on "factory new" devices, by selecting the item from the main menu.
+* [Set up passwords](https://github.com/betrusted-io/betrusted-wiki/wiki/Initializing-Root-Keys) on "factory new" devices, by selecting the item from the main menu, or following the prompts at boot
 * (Optional) [Burn Battery-Backed RAM keys](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#how-do-i-externally-provision-my-device) Note: do not use this if you plan to store long-term secrets on the device.
+* (Optional) Back up your data
+
+Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target here, right here this wiki!
 
 ## Hello World!
 * You will need Rust 1.60. For now, Xous is tightly coupled to the latest stable Rust toolchain.
