@@ -1,6 +1,6 @@
 # Get Started
 
-For help, you can open a github issue in the appropriate repo, or [join the Matrix chat](https://matrix.to/#/#betrusted:matrix.org).
+For help, you can open a [github issue](https://github.com/betrusted-io/betrusted-wiki/issues) in the appropriate repo, or [join the Matrix chat](https://matrix.to/#/#precursor.dev:matrix.org).
 
 ## Update Your Device
 * [Update](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device. You will definitely want to do this if you just bought your device, it ships with an ancient version of Xous.
