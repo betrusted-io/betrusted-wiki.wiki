@@ -18,5 +18,21 @@ Only perform the reset if the update was successful. If an update fails, you can
 
 ## Troubleshooting
 
+### Windows 10
+
+* You will need to install python3 from the Windows App store if you don't already have it
+* use [zadig](https://zadig.akeo.ie/) to remap `Precursor pvt2`'s Windows driver to `libusb-win32`
+* Run the command from a Powershell; elevated privs are not necessary after using `zadig`.
+
+Users have reported trouble navigating the Zadig UI. Here is a guide:
+
+![zadig screenshot](https://raw.githubusercontent.com/betrusted-io/betrusted-ec/main/tools/zadig.png)
+
+1. Select "Precursor pvt2" from the large pull-down box. Click the "Edit" checkbox if the menu is blank or unselectable.
+1. Select the driver to be "libusb-win32", using the red highlighted arrows, as shown in the *right* text box. You can ignore the text in the left box.
+1. Click the "Install Driver" (or "Reinstall driver") button (highlighted in green) once these settings are made. This step can take several minutes.
+
+### For Developers and Bricked Devices
+
 There's a very comprehensive guide on how to do updates, including manual and failsafe methods, at [Updating (Troubleshooting)](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-(Troubleshooting)). For OG devs, this is also the original landing page for Updating.
 
