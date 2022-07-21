@@ -12,11 +12,10 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 * (Optional) [Burn Battery-Backed RAM keys](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#how-do-i-externally-provision-my-device) Note: do not use this if you plan to store long-term secrets on the device.
 * (Optional) [Backup](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) your data
 
-Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target here, right here this wiki!
-
 ## Hello World!
-* You will need Rust 1.60. For now, Xous is tightly coupled to the latest stable Rust toolchain.
-* To set the toolchain for just xous, clone `xous-core` and then run `rustup override set 1.60`.
+* Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target right here in this wiki!
+* You will need Rust 1.61. For now, Xous is tightly coupled to the latest stable Rust toolchain.
+* To set the toolchain for just xous, clone `xous-core` and then run `rustup override set 1.61`.
   - Arch Linux users: [Hoverbear has written a guide](https://hoverbear.org/blog/exploring-xous/) for setting up Xous on Arch Linux!
 * One should then be able to run `cargo xtask run`, and it will pop up a "host-mode" emulated version of Precursor.
   - You should be prompted to install the `xous` target; if this fails, you can follow [these instructions](https://github.com/betrusted-io/rust#readme). You may need to remove the target directory, as well, to reset the build state after installing.
