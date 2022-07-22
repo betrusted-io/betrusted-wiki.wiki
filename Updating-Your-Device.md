@@ -5,7 +5,6 @@ You can update your device by running the [Precursor Updater](https://github.com
   - Linux
   - Windows
   - Mac
-- Update performance is slow on machines with buggy USB stacks, such as M1 Macs and AMD-based PCs. If you have one of these, try running the update on a Raspberry Pi.
 
 A typical invocation of the Precursor Updater is as follows:
 
@@ -22,6 +21,8 @@ Once you have finished the update, you will need to reset the Precursor using a 
 Only perform the reset if the update was successful. If an update fails, you can try re-running it before you punch the reset button.
 
 ## Troubleshooting
+
+Update performance is slow on machines with buggy USB stacks, such as M1 Macs and AMD-based PCs. If you have one of these, try running the update on a Raspberry Pi.
 
 ### Windows 10
 
