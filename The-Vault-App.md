@@ -52,4 +52,4 @@ Here is the test setup:
 - The test host start the test by executing `run.sh` in the CTAP2-test-tools directory
 - At this point, the test should almost fully automatically progress, except for one point where a physical unplug of the cable is required in order to pass a test that confirms ephemeral cryptographic state is reset upon an unplug of the device.
 
-Here is [the latest test report](https://github.com/betrusted-io/CTAP2-test-tool/blob/main/results/summaries/Precursor_4cb5ce5458c85c.md).
+Here is [the latest test report](https://ci.betrusted.io/view/Enabled/job/ctap2-tests/lastSuccessfulBuild/artifact/Precursor_c7589783a285c.md).
