@@ -1,15 +1,21 @@
-You can update your device by running the [Precursor Updater](https://github.com/betrusted-io/xous-core/tree/main/tools/updater/precursor_updater). The updater is available as [a package on the PyPi test site](https://test.pypi.org/project/precursor-updater/0.0.1/). Please report any issues encountered installing and running the updater (this is literally the first time we've tried publishing a Python package). 
+You can update your device by running the [Precursor Updater](https://github.com/betrusted-io/xous-core/tree/main/tools/updater/precursor_updater). 
+
+You can run `pip3 install precursor-updater` to grab all the dependencies, or you can manually install them yourself. 
 
 **Platform support**:
-- Requires Python3.8+ and [PyUSB](https://github.com/pyusb/pyusb)
-  - Linux
-  - Windows
-  - Mac
+- Linux
+- Windows
+- Mac
+- Requires:
+  - Python3.8+
+  - `requests` >=2
+  - `pyusb` >=1 (see [PyUSB](https://github.com/pyusb/pyusb))
+  - `progressbar2` >= 3
 
-A typical invocation of the Precursor Updater is as follows:
+A typical invocation of the Precursor Updater is as follows (assuming you are running from the root of a cloned xous-core repo):
 
 ```
-python3 .\precursor_updater.py --bleeding-edge
+python3 tools/updater/precursor_updater/precursor_updater.py --bleeding-edge
 ```
 
 This would update your device to use the latest version of Xous in the CI builds. Without `--bleeding-edge`, it will load the latest stable release.
