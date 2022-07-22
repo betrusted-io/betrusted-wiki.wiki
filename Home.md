@@ -12,6 +12,9 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 * (Optional) [Burn Battery-Backed RAM keys](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#how-do-i-externally-provision-my-device) Note: do not use this if you plan to store long-term secrets on the device.
 * (Optional) [Backup](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) your data
 
+## Apps
+* [Vault app](https://github.com/betrusted-io/betrusted-wiki/wiki/The-Vault-App) - an application for managing authentication credentials. 
+
 ## Hello World!
 * Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target right here in this wiki!
 * You will need Rust 1.61. For now, Xous is tightly coupled to the latest stable Rust toolchain.
