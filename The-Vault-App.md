@@ -43,13 +43,9 @@ Compliance testing is done using the Google CTAP2 test suite. [We have forked](h
 
 Here is the test setup:
 
-- Device image built with the "autotest" feature enabled in the "vault" app.
-- Precursor device plugged into a Raspberry Pi, with the serial console enabled
-- Precursor device is booted and the PDDB unlocked, and the autotest warning dialog box dismissed.
-- The Raspberry Pi runs this command: `netcat -k -u -l 6502 > /dev/ttyS0` This causes any packets arriving on port 6502 to be redirected to the serial console, which effectively "hits the keyboard".
-- A test host running [our branch](https://github.com/betrusted-io/CTAP2-test-tool) of the CTAP2 test tool. (Note to bunnie: this is currently on the i3 NUC)
-- The Precursor device is plugged into the test host via USB
-- The test host start the test by executing `run.sh` in the CTAP2-test-tools directory
-- At this point, the test should almost fully automatically progress, except for one point where a physical unplug of the cable is required in order to pass a test that confirms ephemeral cryptographic state is reset upon an unplug of the device.
+- Hardware DUT is loaded into the factory test jig
+- Standard Xous release image is installed on the DUT, with the PDDB provisioned by the "extended tests" run by Jenkins.
+- CTAP2 tool is installed and running on the Raspberry Pi. This does require a [forked test](https://github.com/betrusted-io/CTAP2-test-tool) and a patched Basel to make it run on this platform.
+- An [expect script](https://github.com/betrusted-io/bootstrap-mainboard/blob/main/ci/ctap2.expect) runs on the Pi, which kicks off the CTAP2 test automation and also drives responses on the serial console to unlock the device and respond to push button events.
 
-Here is [the latest test report](https://ci.betrusted.io/view/Enabled/job/ctap2-tests/lastSuccessfulBuild/artifact/Precursor_c7589783a285c.md/*view*/).
+Here is [the latest test report](https://ci.betrusted.io/view/Enabled/job/ctap2-tests/lastSuccessfulBuild/artifact/Precursor_c7589783a285c.md/*view*/). As of xous v0.9.9, we are passing 74/74 compliance tests.
