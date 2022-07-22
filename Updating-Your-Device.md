@@ -1,14 +1,19 @@
-You can update your device by running the [Precursor Updater](https://github.com/betrusted-io/xous-core/tree/main/tools/updater/precursor_updater). 
+You can update your device by running the [Precursor Updater](https://github.com/betrusted-io/xous-core/tree/main/tools/updater/precursor_updater). The updater is available as [a package on the PyPi test site](https://test.pypi.org/project/precursor-updater/0.0.1/). Please report any issues encountered installing and running the updater (this is literally the first time we've tried publishing a Python package). 
 
-The updater is also available as [a package on the PyPi test site](https://test.pypi.org/project/precursor-updater/0.0.1/). Please report any issues encountered installing and running the updater (this is literally the first time we've tried publishing a Python package). The package should run on Linux, Windows, and Mac. However, update performance is slow on machines with buggy USB stacks, such as M1 Macs and AMD-based PCs. If you have one of these, you can try running the update on a Raspberry Pi.
+**Platform support**:
+- Requires Python3.8+ and [PyUSB](https://github.com/pyusb/pyusb)
+  - Linux
+  - Windows
+  - Mac
+- Update performance is slow on machines with buggy USB stacks, such as M1 Macs and AMD-based PCs. If you have one of these, try running the update on a Raspberry Pi.
 
-The typical invocation of the Precursor Updater is as follows:
+A typical invocation of the Precursor Updater is as follows:
 
 ```
 python3 .\precursor_updater.py --bleeding-edge
 ```
 
-This would update your device to use the latest version of Xous in the CI builds. Without `--bleeding-edge`, it will select the latest tagger release.
+This would update your device to use the latest version of Xous in the CI builds. Without `--bleeding-edge`, it will load the latest stable release.
 
 Once you have finished the update, you will need to reset the Precursor using a paperclip, as shown in the image below:
 
