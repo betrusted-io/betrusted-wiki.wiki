@@ -33,25 +33,9 @@ You can also see from this menu that “secret bases” (bases being the plural 
 
 ***
 
-
-The Vault app is an end user application that plans to deliver the following functions:
-
-- [x] U2F/FIDO2 authentication via USB
-- [ ] U2F/FIDO2 credential management
-- [ ] TOTP authenticator
-- [ ] Password database & entry via emulated keyboard over USB HID
-
-## U2F/FIDO2 Functionality
-
-U2F/FIDO2 functionality is both a passive feature and a (planned) interactive feature of the app.
-
-Just installing the app image in Xous will cause the device to respond as an authentication token via USB when plugged into a host computer. UX pop-ups will alert the user of authentication events that require user permission.
-
 The U2F/FIDO2 functionality is implemented with a port of the Google OpenSK reference code. Because Xous diverges quite heavily from their reference Tock base, the code is vendored into Xous. The base commit is f2496a8e6d71a4e838884996a1c9b62121f87df2 off of https://github.com/google/OpenSK.
 
-As of June 2022 this feature is released. There are some minor issues with compatibility, please see [this issue](https://github.com/betrusted-io/xous-core/issues/177) for tracking.
-
-The interactive feature of the app will be U2F/FIDO2 credential management. This will allow users to browse what credentials are on their device, and to delete unwanted credentials. As of June 2022 this feature is still being planned.
+As of July 2022 the app is release as part of a default Xous v0.9.9 install.
 
 ### Testing U2F/FIDO2 Functionality
 
