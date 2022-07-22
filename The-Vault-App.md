@@ -2,29 +2,29 @@ The Vault app can manage U2F/FIDO2, TOTP, and conventional passwords, all from a
 
 When the Vault app is launched, you can plug your Precursor into a host PC, and use it as a U2F or FIDO2 authentication token. Unlike a typical security key, you can see a description of what you’re authenticating:
 
-images/fido-credential.jpg
+[[images/fido-credential.jpg]]
 
 You can also see the list of U2F credentials that are stored inside your device:
 
-images/fido-list.jpg
+[[images/fido-list.jpg]]
 
 You can use the `F1`-`F3` hot keys below the screen to switch between Vault modes. `F2` brings you to the TOTP mode:
 
-images/totp-list.jpg
+[[images/totp-list.jpg]]
 
 And `F3` brings you to the classic password manager:
 
-images/password-list.jpg
+[[images/password-list.jpg]]
 
 In each of these modes, you can select and edit the credentials on the device, like so:
 
-images/password-example2.jpg
+[[images/password-example2.jpg]]
 
 Here, you can see how each password record has a descriptive name (“demo password”), the username (“bunnie”), the password itself, and a note field where I can keep track of any special characteristics for the password (“this line is for notes”).
 
 The password manager can also help you create a strong password with the help of Precursor’s built-in TRNG. It has basic configuration options for things like the length of the password, and if the password should include symbols, numbers, and/or upper case characters.
 
-images/menu-example.jpg
+[[images/menu-example.jpg]]
 
 The Vault also features “Autotype”: if your device is connected to your host via USB, it will appear as a keyboard when the Vault app is active. Precursor can then send virtual key-strokes to automatically fill in a password or OTP with the push of a button. This way, you never actually have to see or type any passwords yourself; so long as you have your Precursor plugged into the host machine, your passwords are just a couple button presses away.
 
