@@ -12,12 +12,17 @@ First, run `pip3 install precursorupdater`. Then, run `python3 -m precursorupdat
   - `pyusb` >=1 (see [PyUSB](https://github.com/pyusb/pyusb))
   - `progressbar2` >= 3
 
-A typical invocation of the Precursor Updater is as follows (assuming you are running from the root of a cloned xous-core repo):
+You can run the updater from source, assuming you've cloned `xous-core` already:
 
 ```
 python3 tools/updater/precursorupdater/precursorupdater.py --bleeding-edge
 ```
 
+Or if you've only installed the `pip` package, you can run it just like this:
+
+```
+python3 -m precursorupdater --bleeding-edge
+```
 This would update your device to use the latest version of Xous in the CI builds. Without `--bleeding-edge`, it will load the latest stable release.
 
 Once you have finished the update, you will need to reset the Precursor using a paperclip, as shown in the image below:
