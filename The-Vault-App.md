@@ -39,7 +39,7 @@ As of July 2022 the app is release as part of a default Xous v0.9.9 install.
 
 ### Testing U2F/FIDO2 Functionality
 
-Compliance testing is done using the Google CTAP2 test suite. [We have forked](https://github.com/betrusted-io/CTAP2-test-tool) the test suite for debugging and better automation purposes.
+Compliance testing is done on every build using the Google CTAP2 test suite and a "hardware in the loop" configuration. [We have forked](https://github.com/betrusted-io/CTAP2-test-tool) the test suite for debugging and better automation purposes.
 
 Here is the test setup:
 
