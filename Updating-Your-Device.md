@@ -1,4 +1,4 @@
-You can update your device by running the [Precursor Updater](https://github.com/betrusted-io/xous-core/tree/main/tools/updater/precursorupdater). 
+You can update your device by running the Precursor Updater [source](https://github.com/betrusted-io/xous-core/tree/main/tools/updater/precursorupdater). 
 
 First, run `pip3 install precursorupdater`. Then, run `python3 -m precursorupdater` to update an attached device; use `--help` to see the options available.
 
