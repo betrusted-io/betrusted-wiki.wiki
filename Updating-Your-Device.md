@@ -1,6 +1,6 @@
-You can update your device by running the [Precursor Updater](https://github.com/betrusted-io/xous-core/tree/main/tools/updater/precursor_updater). 
+You can update your device by running the [Precursor Updater](https://github.com/betrusted-io/xous-core/tree/main/tools/updater/precursorupdater). 
 
-You can run `pip3 install precursor-updater` to grab all the dependencies, or you can manually install them yourself. 
+You can run `pip3 install precursorupdater` to grab all the dependencies, or you can manually install them yourself. 
 
 **Platform support**:
 - Linux
@@ -15,7 +15,7 @@ You can run `pip3 install precursor-updater` to grab all the dependencies, or yo
 A typical invocation of the Precursor Updater is as follows (assuming you are running from the root of a cloned xous-core repo):
 
 ```
-python3 tools/updater/precursor_updater/precursor_updater.py --bleeding-edge
+python3 tools/updater/precursorupdater/precursorupdater.py --bleeding-edge
 ```
 
 This would update your device to use the latest version of Xous in the CI builds. Without `--bleeding-edge`, it will load the latest stable release.
