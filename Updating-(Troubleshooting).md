@@ -15,6 +15,8 @@ Precursor supports firmware updates over USB, assuming you have not spoiled the 
 
 ## I Don't RTFM. Give me the Latest Xous!
 
+**NOTE**: most of the tools mentioned here have been moved to the `tools/legacy`, to avoid confusion with the latest recommendations now in the primary Updating page.
+
 **I just got my device** and want the fastest path:
 - :warning: Be sure to use a good, firmly engaged USB cable. USB failures during factory reset may leave the device in a state where the "failsafe" update method is mandatory.
 - Run `sudo pip3 install pyusb progressbar2` to get the [python dependencies](https://github.com/betrusted-io/xous-core/blob/main/tools/README_UPDATE.md).
