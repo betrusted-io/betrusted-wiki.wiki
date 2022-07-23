@@ -1,5 +1,5 @@
 
-## TL;DR: How Do I Provision My BBRAM keys?
+# TL;DR: How Do I Provision My BBRAM keys?
 
 You will need the following equipment to provision your BBRAM keys:
 
@@ -19,6 +19,7 @@ already initialized root keys. The procedure is as follows:
 
 Note that the eFuse self-provisioning routine has not yet been written. This routine would eliminate the need for the helper to burn your secret keys. It's not too far from being done, but, because the eFuse key is a "one way door", we're waiting for production to run so we have more sacrificial units available for testing and debugging this path.
 
+# FAQ
 ## Can the FPGA encryption key foil an attacker who has unlimited physical access to my device?
 
 No. The Starbleed exploit means any attacker that can access the JTAG pins (available via the debug cable) can effectively decrypt and re-encrypt arbitrary bitstreams. Therefore, the security of a Precursor device is precisely equal to the difficulty of accessing the JTAG pins. This is why the device ships with a potting epoxy to seal the JTAG pins.
