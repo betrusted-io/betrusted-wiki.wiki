@@ -108,7 +108,7 @@ Lexicon:
 | | `ship` | Disconnects internal battery for shipping and storage. Requires external power to reboot. |
 | | `coldboot` | Attempts to perform a cold boot, e.g. reload the SoC without the paperclip |
 | :skull: | `kill` | Self-destruct the device. Once this is run, you cannot use the device until the battery fully runs down and it turns off. The paperclip method won't recover the device. You have to unplug the battery to recover it. Destroys any BBRAM key if set. |
-| | `killbounce` | Similar to `kill` but before doing it, calls `ship`. This causes the battery to disconnect after the kill, so you can "bounce" the device by just plugging power in after about 10 seconds |
+| :skull: | `killbounce` | Similar to `kill` but before doing it, calls `ship`. This causes the battery to disconnect after the kill, so you can "bounce" the device by just plugging power in after about 10 seconds |
 | | `wfioff` | Disables clock gating and forces the CPU clock to run 100% of the time. May slightly improve performance/latency at the expense of much greater power draw. |
 | | `wfion` | Re-enables clock gating |
 | | `debugwfi` | Re-routes some WFI signals to the debug header inside the device so you can see the WFI patterns with an osciloscope |
