@@ -51,7 +51,7 @@ Users have reported trouble navigating the Zadig UI. Here is a guide:
 
 ### For Developers and Bricked Devices
 
-If you have bricked your device, you will need to use the [failsafe method](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-(Troubleshooting)#failsafe-method) to fix your device.
+If you have bricked your device, you will need to use the [failsafe method](https://github.com/betrusted-io/betrusted-wiki/wiki/Updates-for-Advanced-Users#failsafe-method) to fix your device.
 
-There's a very comprehensive guide on how to do updates, including manual and failsafe methods, at [Updating (Troubleshooting)](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-(Troubleshooting)). For OG devs, this is also the original landing page for Updating.
+There's a very comprehensive guide on how to do updates, including manual and failsafe methods, at [Updating for Advanced Users](https://github.com/betrusted-io/betrusted-wiki/wiki/Updates-for-Advanced-Users#failsafe-method). For OG devs, this is also the original landing page for Updating.
 
