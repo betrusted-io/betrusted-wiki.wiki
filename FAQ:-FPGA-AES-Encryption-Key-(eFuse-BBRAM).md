@@ -1,3 +1,24 @@
+
+## TL;DR: How Do I Provision My BBRAM keys?
+
+You will need the following equipment to provision your BBRAM keys:
+
+* A Raspberry Pi with the debug HAT installed
+* Your Precursor with the [debug cable installed](https://vimeo.com/676414220/a590a017c3), and connected to the Raspberry Pi HAT
+* The [betrusted-scripts](https://github.com/betrusted-io/betrusted-scripts) repo cloned into your Raspberry Pi
+* `pexpect` installed on the Rpi (via `pip3 install pexpect`)
+
+Assuming you have this setup ready, you can burn BBRAM keys into the device, whether or not you have
+already initialized root keys. The procedure is as follows:
+
+1. (Optional) Unplug the Rpi from the network, to mitigate the possibility of key exfiltration
+1. Turn on both the Rpi and the Precursor
+1. Change directory into `betrusted-scripts` and run `./bbram_helper.py`
+1. Follow the on-screen instructions: you'll have to hit enter on both the RPi and the Precursor device, and enter your update password if you've already set it. After a couple of minutes the BBRAM keys will be burned.
+1. Power down the Raspberry Pi and leave it off for a few minutes to ensure the BBRAM key copy it received has been erased from DRAM. If you're particularly paranoid, destroy the SD card used to boot the Rpi as well. 
+
+Note that the eFuse self-provisioning routine has not yet been written. This routine would eliminate the need for the helper to burn your secret keys. It's not too far from being done, but, because the eFuse key is a "one way door", we're waiting for production to run so we have more sacrificial units available for testing and debugging this path.
+
 ## Can the FPGA encryption key foil an attacker who has unlimited physical access to my device?
 
 No. The Starbleed exploit means any attacker that can access the JTAG pins (available via the debug cable) can effectively decrypt and re-encrypt arbitrary bitstreams. Therefore, the security of a Precursor device is precisely equal to the difficulty of accessing the JTAG pins. This is why the device ships with a potting epoxy to seal the JTAG pins.
@@ -68,25 +89,6 @@ Place your secret key as a hex string after the "Key 0" token on the second line
 
 The StartCBC and HMAC are AES IV and SHA HMAC values. You can fill them in, but in the Precursor flow, they are always replaced with fresh, random values by intermediating commands. They are not fused into the device, and are instead embedded in the bitstream.
 
-## How Do I Externally Provision My Device?
-
-You will need the following equipment to provision your device BBRAM keys:
-
-* A Raspberry Pi with the debug HAT installed
-* Your Precursor with the debug cable installed, and connected to the Raspberry Pi HAT
-* The [betrusted-scripts](https://github.com/betrusted-io/betrusted-scripts) repo cloned into your Raspberry Pi
-* `pexpect` installed on the Rpi (via `pip3 install pexpect`)
-
-Assuming you have this setup ready, you can burn BBRAM keys into the device, whether or not you have
-already initialized root keys. The procedure is as follows:
-
-1. (Optional) Unplug the Rpi from the network, to mitigate the possibility of key exfiltration
-1. Turn on both the Rpi and the Precursor
-1. Change directory into `betrusted-scripts` and run `./bbram_helper.py`
-1. Follow the on-screen instructions: you'll have to hit enter on both the RPi and the Precursor device, and enter your update password if you've already set it. After a couple of minutes the BBRAM keys will be burned.
-1. Power down the Raspberry Pi and leave it off for a few minutes to ensure the BBRAM key copy it received has been erased from DRAM. If you're particularly paranoid, destroy the SD card used to boot the Rpi as well. 
-
-Note that the eFuse self-provisioning routine has not yet been written. It's not too far from being done, but, because the eFuse key is a "one way door", we're waiting for production to run so we have more sacrificial units available for testing and debugging this path.
 
 ***
 ## Legacy Notes -- Doing it the Hard Way
