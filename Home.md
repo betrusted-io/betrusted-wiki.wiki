@@ -9,7 +9,7 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 ## Setting up Security
 * [Inspecting your mainboard](https://github.com/betrusted-io/betrusted-wiki/wiki/Inspecting-Your-Mainboard#trusted-domain-point-by-point)
 * [Set up passwords](https://github.com/betrusted-io/betrusted-wiki/wiki/Initializing-Root-Keys) on "factory new" devices, by selecting the item from the main menu, or following the prompts at boot
-* (Optional) [Burn Battery-Backed RAM keys](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#how-do-i-externally-provision-my-device)
+* (Optional) [Burn Battery-Backed RAM keys](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#how-do-i-externally-provision-my-device), aka your "backup key".
 * (Optional) [Backup](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) your data. Recommended if you use BBRAM keys, since they are volatile.
 
 ## Apps
