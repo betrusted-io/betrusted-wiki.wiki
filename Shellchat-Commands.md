@@ -81,6 +81,9 @@ This command will be deprecated soon, as EC updates are automatic now.
 |:warning: | `churn` | Churns the PDDB. This operation takes about 20-30 minutes. Will erase any un-enumerated secret Bases. Used to restore full deniability after a forensic imaging event. |
 
 ### `rtc`
+
+Slated to be deprecated
+
 | :warning:       | Subcommand + args          | Notes  |  
 | ------------- |:-------------:| -----:|
 |  | `utc`      | Prints the UTC time. Time must be set for this to work. |
@@ -96,6 +99,8 @@ This command will be deprecated soon, as EC updates are automatic now.
 Lexicon:
   - **suspend**: SoC is off, EC is on, wifi is on, screen on. ~1-2 days battery life. Could "wake from LAN" in this state, if that code existed.
   - **ship**: Battery is disconnected. Can store for "years". Requires external power to turn on again.
+
+Several of these commands are slated for deprecation.
 
 | :warning:       | Subcommand + args          | Notes  |  
 | ------------- |:-------------:| -----:|
@@ -113,3 +118,73 @@ Lexicon:
 | | `wfion` | Re-enables clock gating |
 | | `debugwfi` | Re-routes some WFI signals to the debug header inside the device so you can see the WFI patterns with an osciloscope |
 
+### `ssid`
+| :warning:       | Subcommand + args          | Notes  |  
+| ------------- |:-------------:| -----:|
+|  | `force`      | Forces the WF200 to do another SSID scan cycle |
+|  | `scan`      | Reports the currently visible list of SSIDs |
+
+### `test`
+
+Don't. None of these command are meant for you. They are run in the factory to make sure your device works and they can get the device into some hairy states.
+
+### `trng`
+
+| :warning:       | Subcommand + args          | Notes  |  
+| ------------- |:-------------:| -----:|
+|  | `avnist`      | Reports the NIST test status for the avalanche generator |
+|  | `ronist`      | Reports the NIST test status for the ring oscillator generator |
+|  | `runs`      | Reports latest consecutive bit runs stats on the ring oscillator |
+|  | `excur`      | Reports the noise excursion of the avalanche generator. This is an indirect measure of its health. |
+|  | `pump`      | Pulls 16 x 1024 `u32` values out of the generator and throws them away. Reports sample values at 0, 512, and 1023. |
+|  | `errs`      | Reports TRNG error stats. It is normal to see some errors in the RO sub-generators (that's why we use four of them) |
+
+### `usb`
+
+| :warning:       | Subcommand + args          | Notes  |  
+| ------------- |:-------------:| -----:|
+|  | `hid`      | Switches to the HID core (for keyboard emulation, and FIDO) |
+|  | `debug`      | Switches to the debug core (for updates) |
+|  | `send` `text`     | "Types" `text` to a host as if Precursor were a USB device. Must be in HID mode first. |
+|  | `kbdtest`      | Used to check the keyboard mapping. This is useful for users with e.g. dvorak or custom keymaps on their machine. Use with `tools/kbdtest.py` to generate map files |
+| | `status` | Reports the USB core status |
+| | `leds` | Reports the current status of the keyboard "LEDs" |
+| | `lock` | Fully restricts debug access on the debug USB core |
+| | `unlock` | Restores access to the debug core. Regardless what the command reports, there is also a hardware ACL that now restricts access to sensitive secrets, so the debug core is much more "safe" to leave on now |
+
+### `ver`
+
+| :warning:       | Subcommand + args          | Notes  |  
+| ------------- |:-------------:| -----:|
+|  | `ec`      | Embedded controller gateware and firmware version |
+|  | `wf200`      | WF200 reported firmware version. |
+|  | `soc`      | SoC gateware version |
+|  | `dna`      | FPGA silicon DNA |
+|  | `xous`      | Xous version |
+|  | `ecreset`      | Force the EC into a reset, which reloads its gateware and firmware |
+
+### `vibe`
+
+| :warning:       | Subcommand + args          | Notes  |  
+| ------------- |:-------------:| -----:|
+|  | `on`      | Short motor buzz with every key stroke |
+|  | `off`      | Tactile feedback turned off |
+|  | `long`      | A single long pulse of the motor |
+|  | `double`      | A double-pulse of the motor |
+
+### `wlan`
+
+Most of these commands are slated to be incorporated into a more user-friedly UX flow soon, after which they will be deprecated.
+
+| :warning:       | Subcommand + args          | Notes  |  
+| ------------- |:-------------:| -----:|
+|  | `on`      | Sets the WF200 to on, connection manager to RUN |
+|  | `off`      | Stops the connection manager, forces the WF200 hardware reset pin to active |
+|  | `setssid` `ssid`     | Sets your SSID. Press-hold keys to make symbols show up. |
+|  | `setpass` `pass`     | Set a WPA2 password. Press-hold keys to make symbols show up. |
+|  | `save`      | Write the SSID/pass combo to the PDDB, so the connection manager can automatically search for it |
+|  | `known`      | List of `save`d SSIDs |
+|  | `join`      | Try to `join` the currently set ssid/pass combo |
+|  | `leave`     | Leave the current network, stops the connection manager so it doesn't try to re-join |
+|  | `status`    | Current network status |
+|  | `debug`   | Triggers debugging routines on the COM port |
