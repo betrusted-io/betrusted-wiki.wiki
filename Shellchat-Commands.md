@@ -92,9 +92,11 @@ This command will be deprecated soon, as EC updates are automatic now.
 |  | (no args)      | Prints the output of various system sensors. |
 
 ### `sleep`
+
 Lexicon:
   - "suspend": SoC is off, EC is on, wifi is on, screen on. ~1-2 days battery life.
   - "ship": Battery is disconnected. Can store for "years". Requires external power to turn on again.
+
 | :warning:       | Subcommand + args          | Notes  |  
 | ------------- |:-------------:| -----:|
 | :x: | `crypton`      | Disables power management on the crypto functions. Don't run it. |
