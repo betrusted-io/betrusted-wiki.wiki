@@ -94,8 +94,8 @@ This command will be deprecated soon, as EC updates are automatic now.
 ### `sleep`
 
 Lexicon:
-  - "suspend": SoC is off, EC is on, wifi is on, screen on. ~1-2 days battery life.
-  - "ship": Battery is disconnected. Can store for "years". Requires external power to turn on again.
+  - **suspend**: SoC is off, EC is on, wifi is on, screen on. ~1-2 days battery life. Could "wake from LAN" in this state, if that code existed.
+  - **ship**: Battery is disconnected. Can store for "years". Requires external power to turn on again.
 
 | :warning:       | Subcommand + args          | Notes  |  
 | ------------- |:-------------:| -----:|
