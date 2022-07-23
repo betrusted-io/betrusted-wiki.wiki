@@ -13,7 +13,9 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 * (Optional) [Backup](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) your data. Recommended if you use BBRAM keys, since they are volatile.
 
 ## Apps
+You can "exit" an app by simply switching to a new one using the main menu.
 * [Vault app](https://github.com/betrusted-io/betrusted-wiki/wiki/The-Vault-App) - an application for managing authentication credentials. 
+* [Shellchat commands](https://github.com/betrusted-io/betrusted-wiki/wiki/Shellchat-Commands)
 
 ## Hello World!
 * Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target right here in this wiki!
