@@ -1,8 +1,8 @@
 **WARNING** applying an update incorrectly will wipe all your secret data. If you are applying a SoC update be sure to *stage* your update and then use Precursor itself to provision your existing secrets into the updated files. Do not do the "factory reset" path.
 
 There are two methods for doing an update:
-- Hardware & kernel developers should use [Failsafe](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#failsafe-method)
-- Application developers and users should use [USB](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#usb-updates)
+- Hardware & kernel developers should use [Failsafe](https://github.com/betrusted-io/betrusted-wiki/wiki/Updates-for-Advanced-Users#failsafe-method)
+- Application developers and users should use [USB](https://github.com/betrusted-io/betrusted-wiki/wiki/Updates-for-Advanced-Users#usb-updates)
 
 Releases can be found here:
 - [Bleeding-edge binaries](https://ci.betrusted.io/latest-ci/). Use at your own risk.
