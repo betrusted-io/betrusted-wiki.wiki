@@ -1,5 +1,10 @@
 This is a list of `shellchat` commands that are available in the stable `v0.9.9` Xous release.
 
+Legend:
+  - :warning: use command with caution (like `rm -r`)
+  - :x: don't use the command (for internal testing only)
+  - :skull: does irreversible and bad things (like self destruct)
+
 ### `accel`
 | :warning:       | Subcommand + args          | Notes  |  
 | ------------- |:-------------:| -----:|
@@ -126,7 +131,7 @@ Several of these commands are slated for deprecation.
 
 ### `test`
 
-Don't. None of these command are meant for you. They are run in the factory to make sure your device works and they can get the device into some hairy states.
+:x: Don't. None of these command are meant for you. They are run in the factory to make sure your device works and they can get the device into some hairy states.
 
 ### `trng`
 
