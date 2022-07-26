@@ -60,7 +60,7 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 * Graphical Abstraction Manager (GAM) [architecture](https://github.com/betrusted-io/xous-core/tree/main/services/gam); [applications guide](https://betrusted.io/xous-book/ch08-01-modals.html)
 * [xous-names](https://betrusted.io/xous-book/ch07-01-xous-names.html) Name resolution for server IDs
 * [Localization](https://github.com/betrusted-io/xous-core/blob/bunnie-dev/locales/README.md)
-* [PDDB](https://github.com/betrusted-io/xous-core/blob/main/services/pddb/README.md) Plausibly Deniable DataBase for deniable data storage of secrets. Click [here](https://www.bunniestudios.com/blog/?p=6307) for an overview. 
+* [PDDB](https://betrusted.io/xous-book/ch09-00-pddb-overview.html) Plausibly Deniable DataBase for deniable data storage of secrets. Also see  [this blog post](https://www.bunniestudios.com/blog/?p=6307) for an overview. 
 * [PDDB path conventions](https://github.com/betrusted-io/xous-core/wiki/PDDB-Path-Conventions) for `libstd` integration.
 * [Boot flow](https://github.com/betrusted-io/betrusted-wiki/wiki/Boot-Flow) specification
 
