@@ -35,6 +35,18 @@ Only perform the reset if the update was successful. If an update fails, you can
 
 Update performance is slow on machines with buggy USB stacks, such as M1 Macs and AMD-based PCs. If you have one of these, try running the update on a Raspberry Pi.
 
+### Linux
+
+You'll need these packages:
+* `pip3 install pyusb progressbar2`
+
+Add a `udev` rule so you can access the device without `sudo`:
+
+1. Add a file called `99-precursor-usb.rules` to /etc/udev/rules.d/ with the following content as a single line terminated by a carriage return:
+`SUBSYSTEM=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="5bf0", GROUP="plugdev", TAG+="uaccess"`
+2. Run `sudo udevadm control --reload-rules`
+3. If the device was plugged in, you'll have to unplug it and plug it back in again for the new rules to take effect.
+
 ### Windows 10
 
 * You will need to install python3 from the Windows App store if you don't already have it
