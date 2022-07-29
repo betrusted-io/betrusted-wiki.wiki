@@ -42,8 +42,11 @@ You'll need these packages:
 
 Add a `udev` rule so you can access the device without `sudo`:
 
-1. Add a file called `99-precursor-usb.rules` to /etc/udev/rules.d/ with the following content as a single line terminated by a carriage return:
-`SUBSYSTEM=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="5bf0", GROUP="plugdev", TAG+="uaccess"`
+1. Add a file called `99-precursor-usb.rules` to /etc/udev/rules.d/ with the following content:
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="5bf0", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="3613", GROUP="plugdev", TAG+="uaccess"
+```
 2. Run `sudo udevadm control --reload-rules`
 3. If the device was plugged in, you'll have to unplug it and plug it back in again for the new rules to take effect.
 
