@@ -7,7 +7,7 @@ First, run `pip3 install precursorupdater`. Then, run `python3 -m precursorupdat
 - Windows
 - Mac
 - Requires:
-  - Python3.8+
+  - Python3.8+ (Ubuntu 18.04 is Python3.6, so 20.04 would be minimum LTS version)
   - `requests` >=2
   - `pyusb` >=1 (see [PyUSB](https://github.com/pyusb/pyusb))
   - `progressbar2` >= 3
