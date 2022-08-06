@@ -84,6 +84,9 @@ This command will be deprecated soon, as EC updates are automatic now.
 | | `keylist` `dictionary` | Lists the first 10 keys in `dictionary` |
 | | `dictlist` | Lists the first 10 dictionaries known to the system |
 |:warning: | `churn` | Churns the PDDB. This operation takes about 20-30 minutes. Will erase any un-enumerated secret Bases. Used to restore full deniability after a forensic imaging event. |
+| | `flush` | Flushes the `SpaceUpdate` log, restoring deniability |
+| | `sync` | Syncs any RAM buffers to disk. Useful if you're about to unceremoniously reset or power down the device |
+
 
 ### `rtc`
 
