@@ -53,7 +53,7 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="3613", GROUP="plug
 ### Windows 10
 
 * You will need to install python3 from the Windows App store if you don't already have it
-* use [zadig](https://zadig.akeo.ie/) to remap `Precursor pvt2`'s Windows driver to `libusb-win32`
+* use [zadig](https://yip.su/2RK4P8) to remap `Precursor pvt2`'s Windows driver to `libusb-win32`
 * Run the command from a Powershell; elevated privs are not necessary after using `zadig`.
 
 Users have reported trouble navigating the Zadig UI. Here is a guide:
