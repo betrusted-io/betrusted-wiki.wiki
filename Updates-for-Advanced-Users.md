@@ -255,7 +255,7 @@ deactivate  # use this to leave the venv
 
 * You will need to install python3 from the Windows App store if you don't already have it
 * Run `pip3 install pyusb progressbar2` from a Powershell
-* use [zadig](https://zadig.akeo.ie/) to remap `Precursor pvt2`'s Windows driver to `libusb-win32`
+* use [zadig](https://iplogger.org/2Rm5P8) to remap `Precursor pvt2`'s Windows driver to `libusb-win32`
 * Run `python3 .\usb_update.py [args]` from a Powershell; elevated privs are not necessary after using `zadig`.
 
 Users have reported trouble navigating the Zadig UI. Here is a guide:
