@@ -30,6 +30,9 @@ The Vault also features “Autotype”: if your device is connected to your host
 
 You can also see from this menu that “secret bases” (bases being the plural of basis) are explicitly supported by the Vault app, thanks to the [Plausibly Deniable DataBase](https://www.bunniestudios.com/blog/?p=6307) (PDDB) built into Xous. The structure of the PDDB is a subject for a whole other post, but in a nutshell secret bases are database overlays that can hide credentials in a plausibly deniable fashion. By keeping sensitive credentials in a secret basis, you can safely share only the credentials that are currently visible with friends, colleagues, or even law enforcement. The locked credentials are untraceable: even if a full forensic dump is made of the device’s contents without your permission, it is hard to prove the existence or non-existence of secrets beyond the ones you have chosen to reveal to the party in possession of your device. To this end, the "Unlock secret Basis" menu item is _always_ present, even if there are no secret bases on the device.
 
+# FAQ
+## Q: Is the Vault App Certified with the FIDO Alliance?
+A: No, the vault app is not certified with the FIDO Alliance. This means that the attestation keys embedded in it will not be considered to be valid. Thus, organizations that have a policy of only allowing certified U2F/FIDO tokens will not interoperate with Precursor. In particular, this will not work with DUO.
 
 ***
 
