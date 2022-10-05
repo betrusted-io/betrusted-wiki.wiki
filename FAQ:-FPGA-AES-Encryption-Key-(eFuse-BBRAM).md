@@ -55,7 +55,7 @@ The Spartan-7 FPGA chip has a vendor-specific, dedicated hardware encryption sch
 On Precursor, as long as the battery is charged and connected, the FPGA will retain the key (even when the system is put into suspend). Thus the key can be cleared by:
 1. "self destruct" which actively powers down the key backup voltage and zero-izes the key. 
 2. external JTAG commands which instruct such a clearing
-3. Allowing the battery to entirely self-discharge, beyond even the reserve power to keep the BBRAM key sustained, such that the secondary protection kicks in. This should take on the order of months to years even after a device runs itself into the primary protection mode.
+3. Allowing the battery to entirely self-discharge. This would be a discharge beyond the point where the OS shuts the system down due to a low battery warning. A small amount of capacity is reserved in the main battery to keep the BBRAM key alive beyond that point. But, eventually, even the BBRAM current will discharge the battery, such that the secondary protection kicks in, and you will lose the key. This should take on the order of months to years even after a device runs itself into the primary protection mode (that is, the OS active shutdown on low battery).
 
 ## Is FPGA Encryption Useless Due to the Starbleed Exploit?
 
