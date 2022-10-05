@@ -1,6 +1,6 @@
 ## Backup Procedure
 
-#### Preparation
+#### Preparation (this must be run for *every* backup!)
 1. Main menu selection -> PDDB submenu
 2. PDDB submenu -> "Prepare backups"
 3. Enter your `root` password 
