@@ -106,6 +106,7 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 * [Tools](https://github.com/betrusted-io/xous-core/tree/main/tools) Helper tools to build bootable images
 * [Converting Wiki Pages](https://github.com/betrusted-io/betrusted-wiki/wiki/Going-from-ODT-to-Github-Wiki) from ODT to Markdown
 * [Release checklist](https://github.com/betrusted-io/betrusted-wiki/wiki/Release-Checklist)
+* [Updating Crates](https://github.com/betrusted-io/betrusted-wiki/wiki/Crate-Dependencies) order of crates to update to crates.io when making changes
 
 ***
 
