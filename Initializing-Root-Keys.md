@@ -34,3 +34,7 @@ Some things to keep in mind:
 In some cases, you will also be asked to pick a password retention policy (keep until reboot/keep until suspend/use once). By default, the update passwords are erased on suspend, and the unlock passwords are kept until reboot.
 
 There is no way to recover these passwords. We do not have a back-up service, or a recovery method for the root key passwords.
+
+## Renode Emulation
+
+Renode comes pre-loaded with an initialized root key box. Both the boot and root passwords are simply the letter 'a'.
