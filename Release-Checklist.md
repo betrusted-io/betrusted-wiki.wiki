@@ -36,7 +36,7 @@ This is the release checklist (when creating a new tagged minor revision):
    - `cargo xtask run`
    - `git checkout xous-rs/src/locale.rs`
 - Simple proof-of-run in renode
-   - `cargo xtask renode-image`
+   - `cargo xtask renode-remote`. Using the remote target also checks that published crates are OK.
    - `renode emulation/xous-release.resc`
 - Simple proof-of-run with text-to-speech enabled on hardware
    - Rely on the TTS image built on the CI server
