@@ -3,10 +3,12 @@
 #### Preparation (this must be run for *every* backup!)
 1. Main menu selection -> PDDB submenu
 2. PDDB submenu -> "Prepare backups"
-3. Enter your `root` password 
-4. Write down the BIP-39 wordlist. This is your backup key.
-5. Optionally verify your transcription by typing it back in.
-6. Wait until a modal pops up with a QR code directing to this page.
+3. Select "yes" to performing the backup. Once the process is started, it cannot be stopped because the system is put into a pre-shutdown state to ensure the PDDB is not modified between the checksum computation and when the backup runs.
+4. Wait about 1 minute while the entire PDDB is checksummed
+5. Enter your `root` password 
+6. Write down the BIP-39 wordlist. This is your backup key.
+7. Optionally verify your transcription by typing it back in.
+8. Wait until a modal pops up with a QR code directing to this page.
 
 #### Backing up
 1. Plug the device into a computer via USB.
