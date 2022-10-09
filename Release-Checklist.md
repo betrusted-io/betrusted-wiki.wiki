@@ -76,6 +76,8 @@ This is the release checklist (when creating a new tagged minor revision):
     - `cp /var/latest-ci/* var/releases/v0.9.x`
     - `rm /var/releases/latest` - remove old symlink
     - `cd /var/releases && ln -s v0.9.x latest` - create new symlink
+  - Update the CI expected version:
+      - edit, on `ci-pi`, the `version.expect` script to have the new version
   - Update and tag the release on the factory tester:
     - In the factory test environment, change to `bootstrap-mainboard/precursors/` and run `update_ci.sh`
     - This is done so that any potential regressions/changes since the test of the factory test are captured (ideally nothing has changed, though)
