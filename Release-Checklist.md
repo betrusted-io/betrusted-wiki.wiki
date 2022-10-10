@@ -80,12 +80,12 @@ Roughly 2-3 hours if all goes well. Note that it may make sense to push the rele
   - Update the CI expected version:
       - edit, on `ci-pi`, the `version.expect` script to have the new version
   - Update and tag the release on the factory tester:
-    - In the factory test environment, change to `bootstrap-mainboard/precursors/` and run `update_ci.sh`
+    - In the factory test environment, check out `main` branch and change to `bootstrap-mainboard/precursors/` and run `update_ci.sh`
     - This is done so that any potential regressions/changes since the test of the factory test are captured (ideally nothing has changed, though)
-    - Commit the artifacts, tag & push.
+    - Commit the artifacts, tag & push. Revert to `ci` branch.
     - (best practice) newify, reboot & test one last time using the `START` button
     - Call the factory and ask them to absorb the changes.
-    - Snapshot a `factory-newify` repository -- so we can quickly reproduce an RMA that may be specific to a quirk of the repository state.
+  - Snapshot a `factory-newify` repository -- so we can quickly reproduce an RMA that may be specific to a quirk of the repository state.
        - create a new branch for the relevant version in `factory-newify`
        - inside the `precursors` directory run `fetch_binaries.sh v0.9.x`. This will snag the latest binaries from the named release directory and also update the VERSION file.
        - commit and push the branch. Do not merge to `main`. `main` is the first version shipped, version 0.9.5
