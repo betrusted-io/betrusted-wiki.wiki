@@ -28,7 +28,8 @@ This is the release checklist (when creating a new tagged minor revision):
    - `git push --tags` then `git push` to send new tag to the cloud and kick off the final CI
 
 ## Testing the release
-- Roughly 2-3 hours if all goes well
+Roughly 2-3 hours if all goes well. Note that it may make sense to push the release prior to all testing being done, because the backup/restore tests rely on finding the release kernel in the release location.
+
 - Simple proof-of-run in hosted mode
    - `cargo xtask run`
 - Simple proof-of-run with Japanese and Chinese locale in hosted mode
