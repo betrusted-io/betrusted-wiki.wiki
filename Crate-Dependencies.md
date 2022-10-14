@@ -1,4 +1,4 @@
-These version number updates are now handled by `publish.py` with the `-x` or `-u` option:
+These version number updates are now handled by `publish.py` with the `-x` or `-u` combined with `-b` option:
 
 (only if utralib changes: svd2utra, utralib)
 - xous-rs
