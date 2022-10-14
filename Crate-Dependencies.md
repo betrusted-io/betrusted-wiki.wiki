@@ -1,4 +1,6 @@
 These version number updates are now handled by `publish.py` with the `-x` or `-u` option:
+
+(only if utralib changes: svd2utra, utralib)
 - xous-rs
 - kernel
    - two locations, special syntax because of optional dependencies
