@@ -1,5 +1,4 @@
-The order of dependencies, for updating version to crates.io is:
-
+These version number updates are now handled by `publish.py` with the `-b` option:
 - xous-rs
 - kernel
    - two locations, special syntax because of optional dependencies
@@ -13,4 +12,3 @@ The order of dependencies, for updating version to crates.io is:
 Update version numbers in:
 - xtask/src/verifier.rs
 - locked packages for remote builds in xtask/src/main.rs
-  - don't forget to update the api references in the remote packages
