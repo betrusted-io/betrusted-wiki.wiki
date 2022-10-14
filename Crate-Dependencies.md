@@ -1,4 +1,4 @@
-These version number updates are now handled by `publish.py` with the `-b` option:
+These version number updates are now handled by `publish.py` with the `-x` or `-u` option:
 - xous-rs
 - kernel
    - two locations, special syntax because of optional dependencies
