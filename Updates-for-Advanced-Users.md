@@ -45,7 +45,7 @@ Remove the six screws on the bezel of the Precursor device using a T3 torx screw
 </p>
 The locations of the six screws are indicated in the image above.
 
-There is an antenna cable on the right-hand side of the bezel, so you will want to open the device ad lay the bezel to the right hand side.
+There is an antenna cable on the right-hand side of the bezel, so you will want to open the device and lay the bezel to the right hand side.
 
 ### Remove the Keyboard
 
