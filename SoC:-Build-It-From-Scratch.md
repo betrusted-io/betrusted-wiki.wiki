@@ -95,7 +95,7 @@ I unclick all the devices except for Spartan-7 to save on download and
 disk space, and I de-select the cable drivers. I remember DocNav being
 modestly useful if not slightly intrusive, so I left it selected to
 check it out. I'll try to report back if I find problems with it. Note
-we're up a 13.15GiB downlod + 49.55GiB disk space requirement -- not
+we're up a 13.15GiB download + 49.55GiB disk space requirement -- not
 light weight at all, but surprisingly I had to download about this much
 amount of data to set up Rust on Windows as well (more on that saga
 later).
