@@ -35,17 +35,15 @@ This is the release checklist (when creating a new tagged minor revision):
 Roughly 2-3 hours if all goes well. Note that it may make sense to push the release prior to all testing being done, because the backup/restore tests rely on finding the release kernel in the release location.
 
 - Simple proof-of-run in hosted mode
-   - `cargo xtask run`
+   - `cargo xtask run vault`
 - Simple proof-of-run with Japanese and Chinese locale in hosted mode
-   - `echo "pub const LANG: &str = \"ja\";" > xous-rs/src/locale.rs` change the locale to japanese (ja) or chinese (zh)
-   - `cargo xtask run`
-   - `git checkout xous-rs/src/locale.rs`
+   - `cargo xtask run vault --feature xous/lang-[ja,zh]`
 - Simple proof-of-run in renode
    - `cargo xtask renode-remote`. Using the remote target also checks that published crates are OK.
    - `renode emulation/xous-release.resc`
 - Simple proof-of-run with text-to-speech enabled on hardware
    - Rely on the TTS image built on the CI server
-   - In `tools/`, run `update_ci.ps1 en-tts` or `update_ci.sh -b en-tts` - load the TTS image onto the hardware
+   - `python3 precursorupdater -b -l en-tts` - load the TTS image onto the hardware
 - Legacy test:
   - `factory-newify` unit then load 0.9.5 (backer-shipped code); and update to the new tag directly.
   - This sanity checks that old units in inventory can update to the latest release safely. This can be phased out sometime in Q3 2022.
