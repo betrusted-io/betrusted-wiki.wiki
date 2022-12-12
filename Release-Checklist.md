@@ -21,7 +21,11 @@ This is the release checklist (when creating a new tagged minor revision):
    - `git push origin` to push the actual repo
    - Check that CI triggered. It may not trigger if it's just a tag update and no code changes.
 - Absorb SoC artifact into xous-core; rebuild, tag & push
-   - `./copy_precursors.[bat,sh]` - absorb the SoC image (and more importantly the soc.svd register descriptions) into the Xous tree
+   - `./update_precursors.sh main` - absorb the SoC image (and more importantly the soc.svd register descriptions) into the Xous tree
+   - Push latest SoC ref to `crates.io`:
+     - edit `utralib` to reflect the change in git rev
+     - use `publish.py` to bump version numbers & publish new revs
+     - edit verifier.rs/main.rs in xtask to absorb latest version numbers
    - `cargo xtask app-image` - confirm everything builds
    - `git commit -a` to commit the updated SoC precursors to the tree
    - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
