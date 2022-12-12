@@ -81,6 +81,7 @@ Roughly 2-3 hours if all goes well. Note that it may make sense to push the rele
     - `cd /var/releases && ln -s v0.9.x latest` - create new symlink
   - Update the CI expected version:
       - edit, on `ci-pi`, the `version.expect` script to have the new version inside the `ci` branch on `bootstrap-mainboard` repo
+  - Update `restore.py` to include the latest release in [URL_LIST](https://github.com/betrusted-io/xous-core/blob/bd230f5bb0a739f94e90ffce0ab2e15a9f6e376f/tools/restore.py#L644-L647)
   - Update and tag the release on the factory tester:
     - In the factory test environment, check out `main` branch and change to `bootstrap-mainboard/precursors/` and run `update_ci.sh`
     - This is done so that any potential regressions/changes since the test of the factory test are captured (ideally nothing has changed, though)
