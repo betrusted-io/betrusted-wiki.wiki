@@ -19,7 +19,7 @@ You can "exit" an app by simply switching to a new one using the main menu.
 
 ## Hello World!
 * Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target right here in this wiki!
-* You will need Rust 1.62.1. For now, Xous is tightly coupled to the latest stable Rust toolchain.
+* You will need Rust 1.64. For now, Xous is tightly coupled to the latest stable Rust toolchain.
 * To set the toolchain for just xous, clone `xous-core` and then run `rustup override set 1.62.1`.
   - Arch Linux users: [Hoverbear has written a guide](https://hoverbear.org/blog/exploring-xous/) for setting up Xous on Arch Linux!
 * One should then be able to run `cargo xtask run`, and it will pop up a "host-mode" emulated version of Precursor.
