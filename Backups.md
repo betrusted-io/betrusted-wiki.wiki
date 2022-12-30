@@ -6,7 +6,7 @@
 3. Select "yes" to performing the backup. Once the process is started, it cannot be stopped because the system is put into a pre-shutdown state to ensure the PDDB is not modified between the checksum computation and when the backup runs.
 4. Wait about 1 minute while the entire PDDB is checksummed
 5. Enter your `root` password 
-6. Write down the BIP-39 wordlist. This is your backup key.
+6. Write down the BIP-39 wordlist. This is your backup key. It will be the same for every backup of the same device, unless specifically re-keyed.
 7. Optionally verify your transcription by typing it back in.
 8. Wait until a modal pops up with a QR code directing to this page.
 
@@ -81,7 +81,7 @@ Significantly, backups are not compulsory or automatic -- thus users who find it
 
 From the user's perspective, there are two artifacts produced by the backup process:
 
-- A BIP-39 word list that is the secret key.
+- A BIP-39 word list that is the secret key. It will be the same key for every backup of the same device, unless specifically re-keyed.
 - An encrypted image that can be stored almost anywhere, so long as the secret key is safe.
 
 This word list must be kept secret. Write it directly to a piece of paper and hide it or place it in a safe. Do not copy this into any electronic form. The cryptocurrency community has numerous durable and fireproof methods for keeping BIP-39 wordlists safe.
