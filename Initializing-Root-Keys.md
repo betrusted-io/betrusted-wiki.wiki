@@ -17,10 +17,10 @@ Once you're ready to trust your device, select the "Initialize root keys" option
 If you don't see this option, but are instead presented with the option to "install gateware update" and "sign xous", this means someone has previously initialized the root keys on your device. Assuming the device has not had its eFuses burned, you should be able to wipe the device to a factory-new state and re-install keys; however, there is no way to recover the root keys without knowing the passwords used to secure them.
 
 You will be required to pick two passwords:
-* The "update" password is a critical password for system security that you will enter only after applying an update to the gateware or OS. This should be hard to guess and long.
-* The "device unlock" password is a relatively low-impact password that you will enter regularly, on every boot or even every time you unlock the screen. A simple PIN or password should suffice.
+* The "root" password is a critical password for system security that you will enter only after applying an update to the gateware or OS. This should be hard to guess and long.
+* The "boot PIN" password is a relatively low-impact password that you will enter regularly, on every boot or even every time you unlock the screen. A simple PIN or password should suffice.
 
-The "device unlock" password is low-impact because you may be forced to disclose the password; for example, at a customs checkpoint, or under force of subpoena. Data which you which to keep in confidence can be protected with further sets of passwords, which are designed to be plausibly deniable: there is no forensic difference between simply forgetting plausibly deniable passwords, and erasing the data from the device. "Device unlock" thus serves primarily as a deterrent to nosy neighbors and petty theft.
+The "boot PIN" password is low-impact because you may be forced to disclose the password; for example, at a customs checkpoint, or under force of subpoena. Data which you which to keep in confidence can be protected with further sets of passwords, which are designed to be plausibly deniable: there is no forensic difference between simply forgetting plausibly deniable passwords, and erasing the data from the device. "Device unlock" thus serves primarily as a deterrent to nosy neighbors and petty theft.
 
 The password request dialog boxes will try to briefly remind you of the security impact of your passwords, as shown below:
 
