@@ -5,7 +5,7 @@ First, run `pip3 install precursorupdater --upgrade`. It's highly recommended to
 Then, run `python3 -m precursorupdater` to update an attached device; use `--help` to see the options available.
 
 **Platform support**:
-- Linux
+- Linux (see [udev rules](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device#linux))
 - Windows
 - Mac
 - Requires:
