@@ -1,3 +1,5 @@
+:warning: For release 0.9.12, the factory tester *must* be upgraded to work because the audio test was heavily reworked. In this release push the `ci` branch of the factory test to `main` and then run a sample upgrade from a backup tester image and confirm the factory can receive the test image!! (maybe even make a backup of the SD card before doing this in case we have to try a couple times to fix dependency issues, e.g. numpy is now required on the tester).
+
 This is the release checklist (when creating a new tagged minor revision):
 
 ## Prepping the release
