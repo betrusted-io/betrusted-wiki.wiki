@@ -1,8 +1,7 @@
 ## Backup Procedure
 
 #### Preparation (this must be run for *every* backup!)
-1. Main menu selection -> PDDB submenu
-2. PDDB submenu -> "Prepare backups"
+1. Main menu selection -> "Prepare backups"
 3. Select "yes" to performing the backup. Once the process is started, it cannot be stopped because the system is put into a pre-shutdown state to ensure the PDDB is not modified between the checksum computation and when the backup runs.
 4. Wait about 1 minute while the entire PDDB is checksummed
 5. Enter your `root` password 
