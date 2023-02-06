@@ -57,6 +57,7 @@ Roughly 2-3 hours if all goes well. Note that it may make sense to push the rele
   - Newify the device.
   - Restore the backup by running `tools/restore.py`
   - Confirm the secret basis data is present
+  - Check backup integrity: `python3 ./backalyzer.py -c -f <path to backup>`
   - Note: this test flow does not test the following: If BBRAM key step is skipped, then BIP-39 key entry of BBRAM/eFuse key is not tested; rekeying to a different device is not tested.
 - Functionality tests not covered by CI:
   - Check audio (now done with OQC test)
