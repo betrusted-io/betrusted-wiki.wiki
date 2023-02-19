@@ -7,6 +7,12 @@ This is the release checklist (when creating a new tagged minor revision):
 - No warnings in hosted, renode, or hardware builds
 - All CI tests passing
 - Update tag on EC, rebuild, tag & push
+   - Note: the EC release build environment is on ci.betrusted.io and relies on the toolchain at the following path:
+```
+RISCV_TOOLS=/tools/riscv64-unknown-elf-gcc-8.3.0-2019.08.0-x86_64-linux-ubuntu14
+FOMU_TOOLS=/opt/fomu-toolchain-updated
+export PATH=$RISCV_TOOLS/bin:$FOMU_TOOLS/bin:$PATH
+```
    - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
    - `betrusted_ec.py --revision=pvt` to generate an FPGA image with the tag in it
    - `cargo xtask copy-precursors` to absorb the FPGA image
