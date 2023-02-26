@@ -2,17 +2,18 @@
 
 This is the release checklist (when creating a new tagged minor revision):
 
-## Prepping the release
-- Roughly 0.5 hrs
-- No warnings in hosted, renode, or hardware builds
-- All CI tests passing
-- Update tag on EC, rebuild, tag & push
-   - Note: the EC release build environment is on ci.betrusted.io and relies on the toolchain at the following path:
+Note: the EC release build environment is on ci.betrusted.io and relies on the toolchain at the following path:
 ```
 RISCV_TOOLS=/tools/riscv64-unknown-elf-gcc-8.3.0-2019.08.0-x86_64-linux-ubuntu14
 FOMU_TOOLS=/opt/fomu-toolchain-updated
 export PATH=$RISCV_TOOLS/bin:$FOMU_TOOLS/bin:$PATH
 ```
+
+## Prepping the release
+- Roughly 0.5 hrs
+- No warnings in hosted, renode, or hardware builds
+- All CI tests passing
+- Update tag on EC, rebuild, tag & push
    - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
    - `betrusted_ec.py --revision=pvt` to generate an FPGA image with the tag in it
    - `cargo xtask copy-precursors` to absorb the FPGA image
@@ -22,6 +23,7 @@ export PATH=$RISCV_TOOLS/bin:$FOMU_TOOLS/bin:$PATH
    - `git push --tags` to send tags to the cloud
    - `git push origin` to update the actual repo
    - Check that CI triggered. It may not trigger if it's just a tag update and no code changes.
+   - Mark build as "keep build forever"
 - Update tag on SoC, rebuild, tag & push
    - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
    - `.\betrusted_soc.py -e .\dummy.nky` Generate a fresh SoC image that contains the tag
