@@ -30,7 +30,7 @@ export PATH=$RISCV_TOOLS/bin:$FOMU_TOOLS/bin:$PATH
    - `git push --tags` to send the new tag to the cloud
    - `git push origin` to push the actual repo
    - Check that CI triggered. It may not trigger if it's just a tag update and no code changes.
-   - Mark the build artifacts as "keep forever"
+   - Mark the build artifacts as "keep forever" for `betrusted-soc`
 - Absorb SoC artifact into xous-core; rebuild, tag & push
    - `./update_precursors.sh main` - absorb the SoC image (and more importantly the soc.svd register descriptions) into the Xous tree
    - Push latest SoC ref to `crates.io`:
