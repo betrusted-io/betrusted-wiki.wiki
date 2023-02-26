@@ -23,7 +23,7 @@ export PATH=$RISCV_TOOLS/bin:$FOMU_TOOLS/bin:$PATH
    - `git push --tags` to send tags to the cloud
    - `git push origin` to update the actual repo
    - Check that CI triggered. It may not trigger if it's just a tag update and no code changes.
-   - Mark build as "keep build forever"
+   - Mark build as "keep build forever" for both `betrusted-ec` and `betrusted-ec-fw`
 - Update tag on SoC, rebuild, tag & push
    - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
    - `.\betrusted_soc.py -e .\dummy.nky` Generate a fresh SoC image that contains the tag
