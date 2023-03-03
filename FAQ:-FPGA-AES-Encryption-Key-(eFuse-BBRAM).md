@@ -7,6 +7,7 @@ You will need the following equipment to provision your BBRAM keys:
 * Your Precursor with the [debug cable installed](https://vimeo.com/676414220/a590a017c3), and connected to the Raspberry Pi HAT
 * The [betrusted-scripts](https://github.com/betrusted-io/betrusted-scripts) repo cloned into your Raspberry Pi
 * `pexpect` installed on the Rpi (via `pip3 install pexpect`)
+* `pyserial` installed on the Rpi (via `pip3 install pyserial`)
 
 Assuming you have this setup ready, you can burn BBRAM keys into the device, whether or not you have
 already initialized root keys. The procedure is as follows:
