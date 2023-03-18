@@ -1,5 +1,3 @@
-:warning: For release 0.9.12, the factory tester *must* be upgraded to work because the audio test was heavily reworked. In this release push the `ci` branch of the factory test to `main` and then run a sample upgrade from a backup tester image and confirm the factory can receive the test image!! (maybe even make a backup of the SD card before doing this in case we have to try a couple times to fix dependency issues, e.g. numpy is now required on the tester).
-
 This is the release checklist (when creating a new tagged minor revision):
 
 Note: the EC release build environment is on ci.betrusted.io and relies on the toolchain at the following path:
@@ -10,7 +8,7 @@ export PATH=$RISCV_TOOLS/bin:$FOMU_TOOLS/bin:$PATH
 ```
 
 ## Prepping the release
-- Roughly 0.5 hrs
+- Roughly 0.5 hrs (+1.0 hrs if SoC has an update)
 - No warnings in hosted, renode, or hardware builds
 - All CI tests passing
 - Update tag on EC, rebuild, tag & push
@@ -31,6 +29,7 @@ export PATH=$RISCV_TOOLS/bin:$FOMU_TOOLS/bin:$PATH
    - `git push origin` to push the actual repo
    - Check that CI triggered. It may not trigger if it's just a tag update and no code changes.
    - Check slack histograms on release build for any suspicious timing closures (max and min)
+   - Check the candidate SoC file across 3 test cases: nom, corner-0.95 and corner-1.0
    - Mark the build artifacts as "keep forever" for `betrusted-soc`
 - Absorb SoC artifact into xous-core; rebuild, tag & push
    - `./update_precursors.sh main` - absorb the SoC image (and more importantly the soc.svd register descriptions) into the Xous tree
