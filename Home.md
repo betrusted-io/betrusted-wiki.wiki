@@ -50,6 +50,7 @@ Organized, roughly, from top of the stack and drilling into the hardware.
 
 ### Xous: Applications
 * [Vault app](https://github.com/betrusted-io/betrusted-wiki/wiki/The-Vault-App) - an application for managing authentication credentials. Currently features U2F/FIDO2 functionality. Planned features include TOTP and a plain old password manager.
+* [GDB](https://github.com/betrusted-io/betrusted-wiki/wiki/GDB-on-Xous) is available with a custom-built kernel. GDB is only tested to work with the Renode target; it should also work with real hardware but it is not regularly tested against the hardware target.
 ### Xous: OS Services
 * [Xous API](https://github.com/betrusted-io/xous-core/blob/main/API.md) documentation and examples
   - [Messaging Idoms](https://betrusted.io/xous-book/ch07-02-caller-idioms.html) is the starting point for common idioms on talking to Xous services.
