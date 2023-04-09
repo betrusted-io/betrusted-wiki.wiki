@@ -11,7 +11,12 @@ Then load the kernel into an image onto the target device.
 
 ## Usage
 
-To use, attach gdb to the serial port. For example, to debug the ticktimer, you might run:
+To use, attach gdb to the serial port.
+
+### From Your Build Machine
+You can run GDB from your build machine, if you have wired up your device to a serial adapter (e.g. by powering up the debug HAT from a bench supply and using jumper cables to patch into an RS-232 adapter).
+
+For example, to debug the ticktimer, you might run:
 
 ```
 $ riscv-none-elf-gdb \
@@ -23,18 +28,27 @@ $ riscv-none-elf-gdb \
 
 This will load the `xous-ticktimer` ELF file, then attach to the GDB server running on the serial port connected to COM43, then attach to process ID 2.
 
-If debugging from a Raspberry Pi hat on hardware, you will need to do the following first:
+### From a Raspberry Pi with Debug HAT
+
+To set up a Raspberry Pi with the debug HAT:
+
 1. Load a RISC-V toolchain onto the Raspberry Pi (such as [this one](https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases)), and add it to your `PATH`
-1. Load the custom kernel with `--gdb-stub` enabled
+1. Load the custom kernel with `--gdb-stub` enabled (either via USB update or by the `betrusted-scripts` helpers)
 1. Ensure that ttyS0 is configured for 115200 mode. This can be done by, for example, first running `screen -fn /dev/ttyS0 115200` and then quitting the session with key sequence of `ctrl-a` then `\` then `y`. The baud rate configuration only has to happen once per boot.
-1. Boot the device, then type `console app` into `shellchat`. This switches the UART over to the GDB-owned UART.
 1. Ensure that there are no open `screen` sessions or other serial terminals active on the RPi that are attached to the serial port (perhaps by running `ps aux | grep -i screen`)
+
+To debug using the Raspberry Pi:
+1. Boot the target, then type `console app` into `shellchat`. This switches the UART over to the GDB-owned UART.
 1. Copy the binary for the server of interest to the Raspberry Pi
-1. Run the above command line with `'tar ext /dev/ttyS0'` as the external target specifier, and your target binary as the last argument. Ensure that the 'attach PID' argument uses the PID as enumerated in the build script output. For example: `riscv-none-elf-gdb -ex 'set remote noack-packet off' -ex 'tar ext /dev/ttyS0' -ex 'attach 27' ~/vault`
+1. Run the above command line with `'tar ext /dev/ttyS0'` as the external target specifier, and your target binary as the last argument. Ensure that the 'attach PID' argument uses the PID as enumerated in the build script output.
+
+For example:
+
+```riscv-none-elf-gdb -ex 'set remote noack-packet off' -ex 'tar ext /dev/ttyS0' -ex 'attach 27' ~/vault```
 
 You will then be able to use normal GDB commands to inspect memory, single-step, add breakpoints, and switch threads.
 
-## Useful commands
+## Useful GDB Commands
 
 The `info thr` command will list current threads. You may then switch threads with e.g. `thr 4` to switch to thread 4.
 
