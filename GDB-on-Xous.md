@@ -1,14 +1,10 @@
 
 ## Building
 
-To build, add `gdb-stub` to the list of features:
+To build, add `--gdb-stub` to the `xtask` command line argument:
 
 ```
-cargo build \
-    --release \
-    --target riscv32imac-unknown-xous-elf \
-    --package xous-kernel \
-    --features "renode gdb-stub"
+cargo xtask app-image --gdb-stub
 ```
 
 Then load the kernel into an image onto the target device.
@@ -19,12 +15,21 @@ To use, attach gdb to the serial port. For example, to debug the ticktimer, you 
 
 ```
 $ riscv-none-elf-gdb \
+    -ex 'set remote noack-packet off' \
     -ex 'tar ext \\.\COM43' \
     -ex 'attach 2' \
     target/riscv32imac-unknown-xous-elf/release/xous-ticktimer
 ```
 
 This will load the `xous-ticktimer` ELF file, then attach to the GDB server running on the serial port connected to COM43, then attach to process ID 2.
+
+If debugging from a Raspberry Pi hat on hardware, you will need to do the following first:
+1. Load the custom kernel with `--gdb-stub` enabled
+1. Ensure that ttyS0 is configured for 115200 mode. This can be done by, for example, first running `screen -fn /dev/ttyS0 115200` and then quitting the session with key sequence of `ctrl-a` then `\` then `y`. The baud rate configuration only has to happen once per boot.
+1. Boot the device, then type `console app` into `shellchat`
+1. Ensure that there are no open `screen` sessions or other serial terminals active
+1. Copy the binary for the server of interest to the Raspberry Pi
+1. Run the above command line with `'tar ext /dev/ttyS0'` as the external target specifier, and your target binary as the last argument. Ensure that the 'attach PID' argument uses the PID as enumerated in the build script output.
 
 You will then be able to use normal GDB commands to inspect memory, single-step, add breakpoints, and switch threads.
 
