@@ -6,6 +6,7 @@ To build, add `--gdb-stub` to the `xtask` command line argument:
 ```
 cargo xtask app-image --gdb-stub
 ```
+Note that the target service being debugged can *not* be an XIP (flash-based) binary, because GDB depends upon being able to patch the binary to set breakpoints.
 
 Then load the kernel into an image onto the target device.
 
