@@ -20,7 +20,6 @@ For example, to debug the ticktimer, you might run:
 
 ```
 $ riscv-none-elf-gdb \
-    -ex 'set remote noack-packet off' \
     -ex 'tar ext \\.\COM43' \
     -ex 'attach 2' \
     target/riscv32imac-unknown-xous-elf/release/xous-ticktimer
@@ -44,7 +43,7 @@ To debug using the Raspberry Pi:
 
 For example:
 
-```riscv-none-elf-gdb -ex 'set remote noack-packet off' -ex 'tar ext /dev/ttyS0' -ex 'attach 27' ~/vault```
+```riscv-none-elf-gdb -ex 'tar ext /dev/ttyS0' -ex 'attach 27' ~/vault```
 
 You will then be able to use normal GDB commands to inspect memory, single-step, add breakpoints, and switch threads.
 
@@ -71,3 +70,13 @@ When you `continue` a process under debug, it is unpaused, interrupts are re-ena
 ## Renode fixes
 
 When running this under Renode, a very recent copy (from April 2023 or later) is required. This also requires adjustments to the simulation models, which are included in this patchset.
+
+## Other Notes
+
+If the serial link seems unstable, it may help to add
+
+`-ex 'set remote noack-packet off'` first in your GDB command list.
+
+You can also use
+
+`-ex 'set debug remote 1'` to print debug info.
