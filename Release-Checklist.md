@@ -63,14 +63,18 @@ Roughly 2-3 hours if all goes well. Note that it may make sense to push the rele
    - `python3 -m precursorupdater -b -l en-tts` - load the TTS image onto the hardware
 - Updating tests:
   - Provision unit with previous "stable" image, and update successfully to the new tag.
-    - Use `factory-newify` repo and run the `newify.sh` script to roll a device back to 0.9.8 release.
-    - Run `update_ci -s` and confirm that the auto-update flow succeeds (note: this has to be done after the "Latest" release has been updated on the server, so it sort of blends in with the first step of "pushing the release")
+    - Now:
+      - Use `factory-newify` repo and run `rollback.sh` script to roll a device back to the previous release without erasing the PDDB
+      - Confirm all artifacts (soc, xous, ec, wf200) are at the previous version.
+      - Perform an update using `python3 -m precursorupdater -b` and confirm all artifacts are at the correct version.
+    - Previously (for historical records):
+      - Use `factory-newify` repo and run the `newify.sh` script to roll a device back to 0.9.8 release.
+      - Run `update_ci -s` and confirm that the auto-update flow succeeds (note: this has to be done after the "Latest" release has been updated on the server, so it sort of blends in with the first step of "pushing the release")
   - Run the OQC factory test
     - Make sure the test peer AP is booted and active
     - Run `test oqc` on device that is provisioned with the candidate release firmware.
 - Confirm that the `factory-test` jenkins CI flow has no errors
-- Update test:
-  - Bring a unit back to the previous release and confirm that it can update to the current release. (TODO: modify newify script so we can do this without erasing PDDB)
+this without erasing PDDB)
 - Backup/restore test:
   - Take a device that is running the current tag + initialized keys + PDDB.
   - If the BIP-39 flow was modified in this release, provision BBRAM keys with `bbram_helper.py`.
