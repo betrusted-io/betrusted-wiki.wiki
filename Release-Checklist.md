@@ -29,7 +29,7 @@ export PATH=$RISCV_TOOLS/bin:$FOMU_TOOLS/bin:$PATH
    - `git push origin` to push the actual repo
    - Check that CI triggered. It may not trigger if it's just a tag update and no code changes.
    - Check slack histograms on release build for any suspicious timing closures (max and min)
-   - Check the candidate SoC file across 3 test cases: nom, corner-0.95 and corner-1.0
+   - Check the candidate SoC file across 3 hardware test cases: nom, corner-0.95 and corner-1.0 (requires swapping out the mainboard)
    - Mark the build artifacts as "keep forever" for `betrusted-soc`
 - Absorb SoC artifact into xous-core; rebuild, tag & push
    - `./update_precursors.sh main` - absorb the SoC image (and more importantly the soc.svd register descriptions) into the Xous tree
