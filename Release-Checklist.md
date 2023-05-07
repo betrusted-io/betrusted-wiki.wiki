@@ -61,6 +61,7 @@ Roughly 2-3 hours if all goes well. Note that it may make sense to push the rele
 - Simple proof-of-run with text-to-speech enabled on hardware
    - Rely on the TTS image built on the CI server
    - `python3 -m precursorupdater -b -l en-tts` - load the TTS image onto the hardware
+   - Note: if TTS fails consider doing `cargo update` in espeak-embedded, and re-running the espeak-embedded build task to refresh the APIs on the external server artifact
 - Updating tests:
   - Provision unit with previous "stable" image, and update successfully to the new tag.
     - Now:
