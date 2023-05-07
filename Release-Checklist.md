@@ -68,6 +68,8 @@ Roughly 2-3 hours if all goes well. Note that it may make sense to push the rele
     - Make sure the test peer AP is booted and active
     - Run `test oqc` on device that is provisioned with the candidate release firmware.
 - Confirm that the `factory-test` jenkins CI flow has no errors
+- Update test:
+  - Bring a unit back to the previous release and confirm that it can update to the current release. (TODO: modify newify script so we can do this without erasing PDDB)
 - Backup/restore test:
   - Take a device that is running the current tag + initialized keys + PDDB.
   - If the BIP-39 flow was modified in this release, provision BBRAM keys with `bbram_helper.py`.
