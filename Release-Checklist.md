@@ -32,7 +32,7 @@ export PATH=$RISCV_TOOLS/bin:$FOMU_TOOLS/bin:$PATH
    - Check the candidate SoC file across 3 hardware test cases: nom, corner-0.95 and corner-1.0 (requires swapping out the mainboard)
    - Mark the build artifacts as "keep forever" for `betrusted-soc`
 - Absorb SoC artifact into xous-core; rebuild, tag & push
-   - `./update_precursors.sh main` - absorb the SoC image (and more importantly the soc.svd register descriptions) into the Xous tree
+   - `cd precursors && ./update_soc_pvt.sh` - absorb the production SoC image into the Xous tree. Note: this does not absorb any SVD changes, this is assumed to have been done previously to the release process!
    - Push latest SoC ref to `crates.io`:
      - edit `utralib` to reflect the change in git rev
      - use `publish.py` to bump version numbers & publish new revs
