@@ -52,14 +52,15 @@ Roughly 2-3 hours if all goes well. Note that it may make sense to push the rele
 - Simple proof-of-run in renode
    - `cargo xtask renode-image`.
    - `renode emulation/xous-release.resc`
-- Simple proof-of-run with text-to-speech enabled on hardware
-   - Rely on the TTS image built on the CI server
-   - `python3 -m precursorupdater -b -l en-tts` - load the TTS image onto the hardware
+- Update from previous version to current version using production update mechanism: `python3 -m precursorupdater -b`
 - Functionality tests not covered by CI:
   - Check audio (now done with OQC test)
   - Check vibe (now done with OQC test)
   - Test `net server`, `net tcpget`, time, and ping
   - Run suspend/resume loop for 50 cycles minimum without failure
+- Simple proof-of-run with text-to-speech enabled on hardware
+   - Rely on the TTS image built on the CI server
+   - `python3 -m precursorupdater -b -l en-tts` - load the TTS image onto the hardware
 - Updating tests:
   - Provision unit with previous "stable" image, and update successfully to the new tag.
     - Use `factory-newify` repo and run the `newify.sh` script to roll a device back to 0.9.8 release.
