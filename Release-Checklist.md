@@ -65,6 +65,7 @@ Roughly 2-3 hours if all goes well. Note that it may make sense to push the rele
   - Provision unit with previous "stable" image, and update successfully to the new tag.
     - Now:
       - Use `factory-newify` repo and run `rollback.sh` script to roll a device back to the previous release without erasing the PDDB
+      - Force a gateware update to move the SoC to the older version without erasing keys
       - Confirm all artifacts (soc, xous, ec, wf200) are at the previous version.
       - Perform an update using `python3 -m precursorupdater -b` and confirm all artifacts are at the correct version.
     - Previously (for historical records):
