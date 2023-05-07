@@ -54,7 +54,7 @@ Roughly 2-3 hours if all goes well. Note that it may make sense to push the rele
    - `renode emulation/xous-release.resc`
 - Simple proof-of-run with text-to-speech enabled on hardware
    - Rely on the TTS image built on the CI server
-   - `python3 precursorupdater -b -l en-tts` - load the TTS image onto the hardware
+   - `python3 -m precursorupdater -b -l en-tts` - load the TTS image onto the hardware
 - Legacy test:
   - `factory-newify` unit then load 0.9.5 (backer-shipped code); and update to the new tag directly.
   - This sanity checks that old units in inventory can update to the latest release safely. This can be phased out sometime in Q3 2022.
