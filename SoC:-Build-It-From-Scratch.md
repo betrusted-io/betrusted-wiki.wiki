@@ -339,7 +339,7 @@ https://github.com/betrusted-io/xous-core`
 
 Change into the `xous-core` directory, and try running
 
-`cargo xtask hw-image precursors/soc.svd`
+`cargo xtask app-image-xip precursors/soc.svd`
 
 This will build the full OS image, which you can flash onto your
 Precursor device by following the [update
