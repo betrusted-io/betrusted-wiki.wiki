@@ -114,7 +114,7 @@ this without erasing PDDB)
     - These commands are run inside the `crate_scraper` repo
     - `cp ../xous-core/Cargo.lock .` - update the .lock file to the latest version
     - `rm ./crates/*` - clear out the old crates fetched
-    - `./crate_scraper --download` - fetch the crates
+    - `./crate_scraper.py --download` - fetch the crates
     - `rm -r ./builds/* && rm builds.rs` and then `./crate_scraper --analyze` - create the build.rs audit
     - Update the README.md with the `xous-core` tag used in the scrape and other notes
     - Commit & push
