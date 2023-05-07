@@ -115,7 +115,7 @@ this without erasing PDDB)
     - `cp ../xous-core/Cargo.lock .` - update the .lock file to the latest version
     - `rm ./crates/*` - clear out the old crates fetched
     - `./crate_scraper.py --download` - fetch the crates
-    - `rm -r ./builds/* && rm builds.rs` and then `./crate_scraper --analyze` - create the build.rs audit
+    - `rm -r ./builds/* && rm builds.rs` and then `./crate_scraper.py --analyze` - create the build.rs audit. The "Not found in archive" errors are normal.
     - Update the README.md with the `xous-core` tag used in the scrape and other notes
     - Commit & push
     - There is a potential TOCTOU because the crates are scraped sometime after the release build is actually built (within hours of the build, but still, a window for a timing attack).
