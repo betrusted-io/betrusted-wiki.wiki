@@ -50,7 +50,7 @@ Roughly 2-3 hours if all goes well. Note that it may make sense to push the rele
 - Simple proof-of-run with Japanese and Chinese locale in hosted mode
    - `cargo xtask run vault --feature xous/lang-[ja,zh]`
 - Simple proof-of-run in renode
-   - `cargo xtask renode-remote`. Using the remote target also checks that published crates are OK.
+   - `cargo xtask renode-image`.
    - `renode emulation/xous-release.resc`
 - Simple proof-of-run with text-to-speech enabled on hardware
    - Rely on the TTS image built on the CI server
