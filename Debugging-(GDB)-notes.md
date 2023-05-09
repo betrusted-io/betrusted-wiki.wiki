@@ -1,3 +1,9 @@
+# THIS PAGE IS DEPRECATED
+
+Please refer to [GDB on Xous](https://github.com/betrusted-io/betrusted-wiki/wiki/GDB-on-Xous).
+
+If you landed here, please edit the referring link to remove it (is there a way to find all instances that refer to page and migrate them in github wikis?)
+
 # Figuring out what code is at what address
 
 ```
