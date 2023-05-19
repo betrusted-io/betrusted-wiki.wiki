@@ -30,6 +30,7 @@ You can "exit" an app by simply switching to a new one using the main menu.
      - We do not have `File` support in Xous; instead, we have the `pddb`.
      - `Net` support in actively in development and we hope to have fairly robust support for `libstd` `Net` but, note that `socket2` crate (which is not part of Rust `libstd`) does *not* recognize Xous as a supported host.
   - It is recommended to try compiling your configuration for a real hardware target or Renode early on to confirm compatibility, before doing extensive development in hosted mode.
+  - Hosted emulator uses `Home` (`Fn+⬅` on Mac) for the center key on the Precursor device
 * Make your own app:
   - Please refer to the [manifest.json](https://github.com/betrusted-io/xous-core/blob/main/apps/README.md) documentation for integration notes
   - [`repl` app demo](https://github.com/betrusted-io/xous-core/blob/main/apps/repl/README.md) is the starting point for users who want to interact with their device by typing commands. This demo leverages more of the Xous UX built-in frameworks.
