@@ -13,6 +13,7 @@ Then, run `python3 -m precursorupdater` to update an attached device; use `--hel
   - `requests` >=2
   - `pyusb` >=1 (see [PyUSB](https://github.com/pyusb/pyusb))
   - `progressbar2` >= 3
+  - `pycryptodome`
 
 You can run the updater from source, assuming you've cloned `xous-core` already:
 
