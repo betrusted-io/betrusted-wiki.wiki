@@ -13,7 +13,20 @@ Plug your Precursor into a host PC, and use it as a U2F or FIDO2 authentication 
 
 [[images/fido-credential.jpg]]
 
- 
+ ### Residential Keys
+
+Private SSH keys can be stored on Prcursor, allowing you to login using a less-trusted computer, without having to install a copy of your private keys on that machine.
+
+#### Linux
+
+* openSSH version 8.3 or later is required.
+
+* identify the FIDO device with `sudo dmesg | grep "Kosagi Precursor"`
+
+* set a PIN on the FIDO device with `fido2-token -S /dev/hidrawX`
+
+* generate a resident key with `ssh-keygen -t ed25519-sk -O resident`
+
 
 ##  TOTP
 
