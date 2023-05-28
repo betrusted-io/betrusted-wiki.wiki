@@ -79,6 +79,7 @@ This command will be deprecated soon, as EC updates are automatic now.
 |  | `basisunlock`      | Mounts a secret Basis |
 |  | `basislock`      | Unmounts a secret Basis |
 |:warning: | `basisdelete`      | Deletes a secret basis. Treat it like `rm -r /*`. |
+|:warning: | `dictdelete`       | Deletes a `dictionary`. Treat it like `rm -r /*`. |
 |  | `query` `dictionary`:`key` | Prints the contents of `dictionary`:`key` |
 |:warning: | `keydelete` `dictionary`:`key` | Deletes `dictionary`:`key`. Like `rm` |
 | | `keylist` `dictionary` | Lists the first 10 keys in `dictionary` |
