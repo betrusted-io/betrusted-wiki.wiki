@@ -2,14 +2,17 @@ The Vault app can manage U2F/FIDO2, TOTP, and conventional passwords, all from a
 
 Use the `F1`-`F3` hot keys below the screen to switch between Vault modes.
 
+Connect Precursor to host PC via USB
 
 ## FIDO2
 
-`F1` brings you to the FIDO2 mode:
+`F1` brings you to the FIDO2 mode.
+
+Plug your Precursor into a host PC, and use it as a U2F or FIDO2 authentication token.
 
 [[images/fido-list.jpg]]
 
-Plug your Precursor into a host PC, and use it as a U2F or FIDO2 authentication token. Unlike a typical security key, you can see a description of what you’re authenticating:
+Unlike a typical security key, you can see a description of what you’re authenticating:
 
 [[images/fido-credential.jpg]]
 
@@ -25,7 +28,9 @@ Private SSH keys can be stored on Prcursor, allowing you to login using a less-t
 
 * set a PIN on the FIDO device with `fido2-token -S /dev/hidrawX`
 
-* generate a resident key with `ssh-keygen -t ed25519-sk -O resident`
+* generate a resident key with `ssh-keygen -t ed25519-sk -O resident -O application=ssh:optionalApplication -f keyFilename
+
+* copy public key to server with `ssh-copy-id -i keyFilename.pub user@host`
 
 
 ##  TOTP
