@@ -4,7 +4,7 @@ Use the `F1`-`F3` hot keys below the screen to switch between Vault modes.
 
 Connect Precursor to host PC via USB
 
-## FIDO2
+# FIDO2
 
 `F1` brings you to the FIDO2 mode.
 
@@ -16,11 +16,11 @@ Unlike a typical security key, you can see a description of what you’re authen
 
 [[images/fido-credential.jpg]]
 
- ### Residential Keys
+## Residential Keys
 
 Private SSH keys can be stored on Prcursor, allowing you to login using a less-trusted computer, without having to install a copy of your private keys on that machine.
 
-#### Linux
+### Linux
 
 * openSSH version 8.3 or later is required.
 
@@ -33,7 +33,7 @@ Private SSH keys can be stored on Prcursor, allowing you to login using a less-t
 * copy public key to server with `ssh-copy-id -i keyFilename.pub user@host`
 
 
-##  TOTP
+#  TOTP
 
 `F2` brings you to the TOTP mode.
 
@@ -42,7 +42,7 @@ Private SSH keys can be stored on Prcursor, allowing you to login using a less-t
 [[images/totp-list.jpg]]
 
 
-## Password Manager
+# Password Manager
 
 `F3` brings you to the classic password manager.
 
@@ -60,17 +60,17 @@ Each password record has a descriptive name (“demo password”), the username 
 
 
 
-## Manage Vault entries
+# Manage Vault entries
 
 In any mode, `F4` opens the Vault management menu.
 
 [[images/menu-example.jpg]]
 
-### Autotype
+## Autotype
 
 With your Precursor connected to your host via USB, it will appear as a keyboard when the Vault app is active. Precursor can then send virtual key-strokes to automatically fill in a password or OTP with the push of a button. This way, you never actually have to see or type any passwords yourself; so long as you have your Precursor plugged into the host machine, your passwords are just a couple button presses away.
 
-### Plausably Deniable
+## Plausably Deniable
 
 You can also see from this menu that “secret bases” (bases being the plural of basis) are explicitly supported by the Vault app, thanks to the [Plausibly Deniable DataBase](https://www.bunniestudios.com/blog/?p=6307) (PDDB) built into Xous. The structure of the PDDB is a subject for a whole other post, but in a nutshell secret bases are database overlays that can hide credentials in a plausibly deniable fashion. By keeping sensitive credentials in a secret basis, you can safely share only the credentials that are currently visible with friends, colleagues, or even law enforcement. The locked credentials are untraceable: even if a full forensic dump is made of the device’s contents without your permission, it is hard to prove the existence or non-existence of secrets beyond the ones you have chosen to reveal to the party in possession of your device. To this end, the "Unlock secret Basis" menu item is _always_ present, even if there are no secret bases on the device.
 
