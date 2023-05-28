@@ -28,7 +28,7 @@ Private SSH keys can be stored on Prcursor, allowing you to login using a less-t
 
 * set a PIN on the FIDO device with `fido2-token -S /dev/hidrawX`
 
-* generate a resident key with `ssh-keygen -t ed25519-sk -O resident -O application=ssh:optionalApplication -f keyFilename
+* generate a resident key with `ssh-keygen -t ed25519-sk -O resident -O application=ssh:optionalApplication -f keyFilename`
 
 * copy public key to server with `ssh-copy-id -i keyFilename.pub user@host`
 
