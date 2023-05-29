@@ -14,8 +14,9 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 
 ## Apps
 You can "exit" an app by simply switching to a new one using the main menu.
-* [Vault app](https://github.com/betrusted-io/betrusted-wiki/wiki/The-Vault-App) - an application for managing authentication credentials. Switching to this app automatically switches to the HID USB core, which disables updates.
 * [Shellchat commands](https://github.com/betrusted-io/betrusted-wiki/wiki/Shellchat-Commands) - the default app when you power on. If you need to run an update but the device isn't enumerating, type `usb debug` to activate the correct USB mode.
+* [Vault app](https://github.com/betrusted-io/betrusted-wiki/wiki/The-Vault-App) - an application for managing authentication credentials. Switching to this app automatically switches to the HID USB core, which disables updates.
+* [Matrix client](https://github.com/betrusted-io/xous-core/tree/main/apps/mtxcli) - a simple Matrix chat application.
 
 ## Hello World!
 * Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target right here in this wiki!
