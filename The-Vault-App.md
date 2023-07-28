@@ -62,7 +62,7 @@ Each password record has a descriptive name (“demo password”), the username 
 
 # Manage Vault entries
 
-In any mode, `F4` opens the Vault management menu.
+In any mode, `F4` opens the Vault management menu. This screenshot currently doesn't show the `Enable host readout` which was added in v0.9.10 and has been substantially improved through v0.9.13. You should DEFINITELY check out this tool if you have a lot of secrets you want to import from another password manager (or your brain) in a faster manner than retyping them, especially if they have special characters which are harder to enter on the Precursor keyboard. It is named vaultbackup-rs but it can be used for both imports and exports, and it only reads the TOTP and passwords in the vault app that are in unlocked bases, so you can avoid accidentally exporting super secret values by unmounting those bases. [vaultbackup-rs](https://github.com/betrusted-io/xous-core/tree/main/apps/vault/tools/vaultbackup-rs)
 
 [[images/menu-example.jpg]]
 
