@@ -13,7 +13,8 @@
 1. Plug the device into a computer via USB.
 2. Run `python3 xous-core/tools/backup.py`: [this script](https://github.com/betrusted-io/xous-core/blob/main/tools/backup.py).
    - If you have not previously connected to Precursor via USB, you may need to  set up your host by following the [installation instructions here](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device).
-3. The backup will be named `backup.pddb`. Store it separately from your backup key.
+   - To quickly grab the dependencies required for `backup.py`, run `pip install precursorupdater --upgrade` and it will pull in pretty much everything you need.
+3. The backup will be named `backup_%Y%m%d_%H%M%S.pddb` (has the timestamp not a placeholder, but is in the format of `date +'%Y%m%d_%H%M%S`). Store it separately from your backup/upgrade/root key.
 
 ### Restoring a Backup
 #### Preparation
