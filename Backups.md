@@ -1,6 +1,6 @@
-## Backup Procedures
+# Backup Procedures
 
-## Backup Categorie
+## Backup Categories
 There are two categories of backups, a FULL DEVICE backup, and a Vault only backup of TOTP and/or passwords.
 
 ### Vault TOTP/passwords only via [vaultbackup-rs](https://github.com/betrusted-io/xous-core/apps/vault/tools/vaultbackup-rs) (good to do periodically if you've added new secrets, whether there is a new Xous release or not)
