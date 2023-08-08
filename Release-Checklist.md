@@ -2,7 +2,7 @@ This is the release checklist (when creating a new tagged minor revision):
 
 Note: the EC release build environment is on ci.betrusted.io and relies on the toolchain at the following path:
 ```
-RISCV_TOOLS=/tools/riscv64-unknown-elf-gcc-8.3.0-2019.08.0-x86_64-linux-ubuntu14
+RISCV_TOOLS=/tools/xpack-riscv-none-elf-gcc-12.2.0-3
 FOMU_TOOLS=/opt/fomu-toolchain-updated
 export PATH=$RISCV_TOOLS/bin:$FOMU_TOOLS/bin:$PATH
 ```
