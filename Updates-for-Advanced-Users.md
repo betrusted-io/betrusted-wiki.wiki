@@ -340,18 +340,18 @@ Linux users can use `lsusb` to see a device with an entry similar to `Bus 003 De
 
 1. Clone the [xous-core](https://github.com/betrusted-io/xous-core/) repo. Change into the repository's root directory.
 1. Install `usb_update.py` by following the instructions above.
-1. [Optional] build Xous from scratch by running `cargo xtask hw-image precursors/soc.svd`. This will overwrite the pre-built binaries in the `precursors` directory, based on the FPGA gateware version checked into the `xous-core` repo.
+1. [Optional] build Xous from scratch by running `cargo xtask app-image`. 
 1. Plug your device into your computer via USB.
-1. Load your firmware by running `cargo xtask burn-kernel`, `cargo xtask burn-loader`, `cargo xtask burn-soc`.
-1. Apply your gateware update by selecting `Install Gateware Update` from the root menu of your Precursor device, and follow the on-screen instructions. If you only have the option to `Initialize Root Keys`, then you have not set any passwords, and you should use the "factory reset" path below.
+1. Load your firmware by changing to the `tools` directory and running `python3 ./usb_update.py -s <path to soc_csr.bin>`, along with `python3 ./usb_update.py -l <path to loader>` and 'python3 ./usb_update.py -k <path to kernel>`. Loader and kernel paths are printed at the end of the `cargo xtask app-image` with a message like "Signed image at <path>"
+1. Apply your gateware update by selecting `Force Gateware Update` from the root menu of your Precursor device, and follow the on-screen instructions. If you only have the option to `Initialize Root Keys`, then you have not set any passwords, and you should use the "factory reset" path below.
 1. Sign your updated kernel and loader by selecting the `Sign Xous update` option from the main menu. This protects your update from further modification by signing with a key that is only known to your device.
 
 ### Factory Reset the SoC FPGA
 1. Clone the [xous-core](https://github.com/betrusted-io/xous-core/) repo. Change into the repository's root directory.
 1. Install `usb_update.py` by following the instructions above.
-1. [Optional] build Xous from scratch by running `cargo xtask hw-image precursors/soc.svd`. This will overwrite the pre-built binaries in the `precursors` directory, based on the FPGA gateware version checked into the `xous-core` repo.
+1. [Optional] build Xous from scratch by running `cargo xtask app-image`. 
 1. Plug your device into your computer via USB.
-1. Load your firmware by running `cargo xtask burn-kernel`, `cargo xtask burn-loader`, `cargo xtask nuke-soc`.
+1. Load your firmware by changing to the `tools` directory and running `python3 ./usb_update.py -s <path to soc_csr.bin>`, along with `python3 ./usb_update.py -l <path to loader>` and 'python3 ./usb_update.py -k <path to kernel>`. Loader and kernel paths are printed at the end of the `cargo xtask app-image` with a message like "Signed image at <path>"
 1. Insert a paperclip into the hole on the right hand side of your device to load the flashed gateware, or do a coldboot by entering `sleep coldboot` in the `shellchat` application.
 
 ## Updating the EC FPGA
@@ -362,11 +362,10 @@ Therefore updates are a two-stage process. We refer to the host-to-Precursor cop
 
 1. Clone the [xous-core](https://github.com/betrusted-io/xous-core/) repo. Change into the repository's root directory.
 1. Install `usb_update.py` by following the instructions above.
-1. [Optional] build your firmware from scratch by running `cargo xtask hw-image`. This will overwrite the pre-built binaries in the `precursors` directory.
+1. [Optional] build Xous from scratch by running `cargo xtask app-image`. 
 1. Plug your device into your computer via USB. 
-1. Stage the new firmware for Xous by running `cargo xtask stage-fw` and/or `cargo xtask stage-wf200`.
-1. *On the Precursor device* (not the host), type `ecup all` if you want to update everything, `ecup fw` to just update the firmware, and `ecup gw` if you just want to update the gateware. The update takes ~1 minute to do the "all". `ecup wf200` will update the WF200 firmware blob.
-1. Once you have burned the new EC firmware, you need to issue the `ecup reset` command on the Precursor device to reset the EC and get the code and gateware to load. 
+1. Stage the new firmware by running `python3 ./usb_update.py -e <path to EC>` and/or `python3 ./usb_update.py -w <path to wf200 blob>`.
+1. *On the Precursor device* (not the host), select the `Force EC Update` menu item.
 
 Note that the EC is *not* XIP for either gateware or firmware, and so the reset is mandatory for any changes to show up. Also note that if you crash either the fw or gw update for the EC, you may not be able to update it again, and you'll have to fall back to the Failsafe Method to recover your device.
 
