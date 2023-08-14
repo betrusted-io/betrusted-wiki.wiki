@@ -16,19 +16,27 @@ Unlike a typical security key, you can see a description of what you’re authen
 
 [[images/fido-credential.jpg]]
 
+If you've registered your Precursor as a security key with a website but aren't seeing it in the FIDO view, it may have gotten added as a type that isn't currently presented in this view.
+
+To view these you can switch to `shellchat` and then run `pddb keylist opensk`. The names aren't incredibly useful, but as you add new sites they will 
+
 ## Residential Keys
 
-Private SSH keys can be stored on Prcursor, allowing you to login using a less-trusted computer, without having to install a copy of your private keys on that machine.
+Private SSH keys can be stored on Precursor, allowing you to login using a less-trusted computer, without having to install a copy of your private keys on that machine.
 
 ### Linux
 
-* openSSH version 8.3 or later is required.
+* openSSH version 8.3 or later is required. The openssh-sk-helper is also required and may be packaged separately on some platforms (ie Alpine/postmarketOS).
 
 * identify the FIDO device with `sudo dmesg | grep "Kosagi Precursor"`
+
+* confirm the FIDO device with `fido2-token -L`
 
 * set a PIN on the FIDO device with `fido2-token -S /dev/hidrawX`
 
 * generate a resident key with `ssh-keygen -t ed25519-sk -O resident -O application=ssh:optionalApplication -f keyFilename`
+    * The optional application allows you to generate multiple SSH keys for different identities (GitHub/et al only allow an SSH key to be used with a single account) and be able to tell them apart
+    * Keep in mind it is likely these are all linked to the same resident key unless you unmount a basis and create a new one before generating the next key, this means deleting one essentially invalidates all of them that shared the same key.
 
 * copy public key to server with `ssh-copy-id -i keyFilename.pub user@host`
 
