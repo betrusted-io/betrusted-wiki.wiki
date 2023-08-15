@@ -10,7 +10,7 @@ There are two categories of backups, a FULL DEVICE backup, and a Vault only back
 2. If you run `cargo run` from the `vaultbackup-rs` folder it should start downloading dependencies and will eventually fail due to some non-Rust system packages that need installed.
 3. Install your distro's version of `gcc` `hidapi-dev` `protobuf-compiler` (aka protoc), and if you are lucky the associated packages pulled in will satisfy all the necessary dependencies, if not, look for a package that provides the thing missing in the error message.
 4. Run `cargo run` again and it should print the help output of `vaultbackup-rs`. 
-5. Read the [README](https://github.com/betrusted-io/xous-core/apps/vault/tools/vaultbackup-rs) for how to perform a backup/restore.
+5. Read the [README](https://github.com/betrusted-io/xous-core/tree/main/apps/vault/tools/vaultbackup-rs) for how to perform a backup/restore.
 
 ### FULL DEVICE backup (good to do prior to updating Xous, even though the migrations have been fairly smooth so far)
 #### Preparation (this must be run for *every* backup!)
