@@ -3,7 +3,7 @@
 ## Backup Categories
 There are two categories of backups, a FULL DEVICE backup, and a Vault only backup of TOTP and/or passwords.
 
-### Vault TOTP/passwords only via [vaultbackup-rs](https://github.com/betrusted-io/xous-core/apps/vault/tools/vaultbackup-rs) (good to do periodically if you've added new secrets, whether there is a new Xous release or not)
+### Vault TOTP/passwords only via [vaultbackup-rs](https://github.com/betrusted-io/xous-core/tree/main/apps/vault/tools/vaultbackup-rs) (good to do periodically if you've added new secrets, whether there is a new Xous release or not)
 #### Preparation (this should be done on a trusted computer, and disconnect from the network after installing the dependencies if you don't want to risk your unencrypted secrets getting synced anywhere)
 
 1. Install rust+cargo with rustup
