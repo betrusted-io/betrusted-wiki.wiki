@@ -47,7 +47,7 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 
 ### Getting past Hello World
 * [Xous Book](https://betrusted.io/xous-book/) Xous API docs, structure, etc.
-* [Tips and tricks](https://github.com/betrusted-io/betrusted-wiki/wiki/Tips-and-Tricks)
+* [Tips and tricks](https://github.com/betrusted-io/betrusted-wiki/wiki/Tips-and-Tricks) stuck on a bug? Look here.
 * [Build the SoC from Scratch](https://github.com/betrusted-io/betrusted-wiki/wiki/SoC:-Built-It-From-Scratch)
 
 ***
