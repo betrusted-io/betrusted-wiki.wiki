@@ -16,7 +16,7 @@ Load custom apps with [`usb_update.py`](https://github.com/betrusted-io/xous-cor
 
 1. Install prerequisites: `pip3 install pyusb progressbar2 pycryptodome`
 1. Plug the Precursor device into your host (see host-specific instructions below for setup)
-1. From the `xous-core` base directory, run `python3 -m tools/usb_update.py -k`
+1. From the `xous-core` base directory, run `python3 -m tools/usb_update.py -k`. With no argument, it will search a default path for the kernel image. You can also specify the image to load by providing an argument to `-k`.
 
 See [TFM](https://github.com/betrusted-io/betrusted-wiki/wiki/Updates-for-Advanced-Users#tfm) for lots more details.
 
