@@ -6,14 +6,14 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 * [Update](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device. You will definitely want to do this if you just bought your device, as it ships with an ancient version of Xous.
 * Videos: [Install a debug cable](https://vimeo.com/676414220/a590a017c3); [Assemble a Limited Edition](https://vimeo.com/676415520/51f9df8439)
 
-## Setting up Security
-* [Inspecting your mainboard](https://github.com/betrusted-io/betrusted-wiki/wiki/Inspecting-Your-Mainboard#trusted-domain-point-by-point)
+## Set up Security
+* [Inspect your mainboard](https://github.com/betrusted-io/betrusted-wiki/wiki/Inspecting-Your-Mainboard#trusted-domain-point-by-point)
 * [Set up passwords](https://github.com/betrusted-io/betrusted-wiki/wiki/Initializing-Root-Keys) on "factory new" devices, by selecting the item from the main menu, or following the prompts at boot
 * (Optional) [Burn Battery-Backed RAM keys](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#how-do-i-externally-provision-my-device), aka your "backup key".
 * (Optional) [Backup](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) your data. Recommended if you use BBRAM keys, since they are volatile.
 
 ## Apps
-You can "exit" an app by simply switching to a new one using the main menu.
+[Apps](https://github.com/betrusted-io/xous-core/tree/main/apps) are statically loaded programs, linked into the firmware image. By default, you get `shellchat` and `vault`. To add an app, [build a custom firmware image](placeholder).
 * [Shellchat commands](https://github.com/betrusted-io/betrusted-wiki/wiki/Shellchat-Commands) - the default app when you power on. If you need to run an update but the device isn't enumerating, type `usb debug` to activate the correct USB mode.
 * [Vault app](https://github.com/betrusted-io/betrusted-wiki/wiki/The-Vault-App) - an application for managing authentication credentials. Switching to this app automatically switches to the HID USB core, which disables updates.
 * [Matrix client](https://github.com/betrusted-io/xous-core/tree/main/apps/mtxcli) - a simple Matrix chat application.
