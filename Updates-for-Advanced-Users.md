@@ -214,7 +214,7 @@ Maintainer's note: this is a mirror of the README.md file found in [betrusted-ec
 
 ### Installation: Linux (Ubuntu/Debian)
 
-* `sudo pip3 install pyusb progressbar2` (you need `pyusb` and `progressbar2` in the sudo environment)
+* `sudo pip3 install pyusb progressbar2 pycryptodome` (you need `pyusb` and `progressbar2` in the sudo environment)
 * you probably need to run as `sudo`: `sudo ./usb_update.py [args]` to access the USB port; add the appropriate command line arguments
 
 In order to get `xtask` to work (it calls `usb_update.py`) you will need to add a udev rule. Under
@@ -254,7 +254,7 @@ deactivate  # use this to leave the venv
 ### Installation: Windows 10
 
 * You will need to install python3 from the Windows App store if you don't already have it
-* Run `pip3 install pyusb progressbar2` from a Powershell
+* Run `pip3 install pyusb progressbar2 pycryptodome` from a Powershell
 * use [zadig](https://zadig.akeo.ie/) to remap `Precursor pvt2`'s Windows driver to `libusb-win32`
 * Run `python3 .\usb_update.py [args]` from a Powershell; elevated privs are not necessary after using `zadig`.
 
