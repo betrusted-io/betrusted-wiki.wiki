@@ -36,7 +36,9 @@ Only perform the reset if the update was successful. If an update fails, you can
 
 ## Troubleshooting
 
-Update performance is slow on machines with buggy USB stacks, such as M1 Macs and AMD-based PCs. If you have one of these, try running the update on a Raspberry Pi.
+* Update performance is slow on machines with buggy USB stacks, such as M1 Macs and AMD-based PCs. If you have one of these, try running the update on a Raspberry Pi.
+* If the device isn't enumerating, switch to `shellchat` and type `usb debug`. Apps such as `vault` lock out USB access by default.
+
 
 ### Linux
 
@@ -68,10 +70,6 @@ Users have reported trouble navigating the Zadig UI. Here is a guide:
 1. Select "Precursor pvt2" from the large pull-down box. Click the "Edit" checkbox if the menu is blank or unselectable.
 1. Select the driver to be "libusb-win32", using the red highlighted arrows, as shown in the *right* text box. You can ignore the text in the left box.
 1. Click the "Install Driver" (or "Reinstall driver") button (highlighted in green) once these settings are made. This step can take several minutes.
-
-### Troubleshooting
-
-*  If the device isn't enumerating, switch to `shellchat` and type `usb debug`. Apps such as `vault` lock out USB access by default.
 
 ### For Developers and Bricked Devices
 
