@@ -13,7 +13,7 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 * (Optional) [Backup](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) your data. Recommended if you use BBRAM keys, since they are volatile.
 
 ## Apps
-[Apps](https://github.com/betrusted-io/xous-core/tree/main/apps) are statically loaded programs, linked into the firmware image. By default, you get `shellchat` and `vault`. To add an app, [build a custom firmware image](placeholder).
+[Apps](https://github.com/betrusted-io/xous-core/tree/main/apps) are statically loaded programs, linked into the firmware image. By default, you get `shellchat` and `vault`. To add an app, [build a custom firmware image](https://github.com/betrusted-io/betrusted-wiki/wiki/Building-A-Custom-Firmware-Image).
 * [Shellchat commands](https://github.com/betrusted-io/betrusted-wiki/wiki/Shellchat-Commands) - the default app when you power on. If you need to run an update but the device isn't enumerating, type `usb debug` to activate the correct USB mode.
 * [Vault app](https://github.com/betrusted-io/betrusted-wiki/wiki/The-Vault-App) - an application for managing authentication credentials. Switching to this app automatically switches to the HID USB core, which disables updates.
 * [Matrix client](https://github.com/betrusted-io/xous-core/tree/main/apps/mtxcli) - a simple Matrix chat application.
