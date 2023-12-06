@@ -20,6 +20,9 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 * [Mtxchat](https://github.com/betrusted-io/xous-core/tree/main/apps/mtxchat) - next-gen matrix client, currently WIP.
 * [Transientdisk](https://github.com/betrusted-io/xous-core/tree/main/apps/transientdisk) - present a 1.44MiB RAM drive to a host over USB. Contents are cleared when the app is closed, or the device is put to sleep. Useful for transferring secret keys over short distances.
 
+## Backups
+* [Backups](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) - the thing you think you'll never need. Until you do.
+
 ## Hello World!
 * Run `cargo xtask run`, and it will pop up a "host-mode" emulated version of Precursor.
   - You should be prompted to install the `xous` target; if this fails, you can follow [these instructions](https://github.com/betrusted-io/rust#readme). You may need to remove the target directory, as well, to reset the build state after installing.
@@ -46,8 +49,6 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 * [Xous API](https://github.com/betrusted-io/xous-core/blob/main/API.md) documentation and examples
 * [Build the SoC from Scratch](https://github.com/betrusted-io/betrusted-wiki/wiki/SoC:-Built-It-From-Scratch)
 
-### Backups
-* [Backups](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) - the thing you think you'll never need. Until you do.
 ***
 
 # In Depth
