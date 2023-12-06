@@ -1,4 +1,4 @@
-#### Turn on Debug Logs
+### Turn on Debug Logs
 
 Almost every server has a line [similar to this](https://github.com/betrusted-io/xous-core/blob/7eabf2b495bcc08cff906b9540ab47196d5e0ce8/services/net/src/main.rs#L148) near the top of `main`:
 
