@@ -1,3 +1,10 @@
+### `xtask` Switches of Note
+
+* `--no-verify` will disable verification of crates downloaded from `crates.io` against the source code. Useful for when you are updating a crate that is sourced from `crates.io`
+* `Cargo.toml` contains numerous commented out `patch` options to configure the build to refer to local source instead of `crates.io`
+* `--gdb-stub` adds GDB support
+* `--no-timestamp` will suppress timestamping. Can improve build times and/or aid with reproduceable builds on the same build host.
+
 ### Turn on Debug Logs
 
 Almost every server has a line [similar to this](https://github.com/betrusted-io/xous-core/blob/7eabf2b495bcc08cff906b9540ab47196d5e0ce8/services/net/src/main.rs#L148) near the top of `main`:
@@ -25,3 +32,8 @@ See ["Debugging Programs"](https://betrusted.io/xous-book/ch03-04-debugging-prog
 * Pay attention that thread IDs in GDB are different from those in Xous.
 * You can only attach to one process at a time with GDB.
 * Debugging real hardware requires a [Pi-HAT and debug cable attachment](https://github.com/betrusted-io/betrusted-wiki/wiki/Updates-for-Advanced-Users#installing-the-cable).
+
+### Analysis Tools
+
+* [analyze-bloat.sh](https://github.com/betrusted-io/xous-core/blob/main/analyze-bloat.sh) will generate annotated assembly listings of every file. It does add symbols to the binaries, which changes their size. If you want assembly listings without symbols (which lines up with actual hardware) see the script for examples of how to generate the listings.
+* [backalyzer](https://github.com/betrusted-io/xous-core/blob/main/tools/backalyzer.py) can dump the entire PDDB contents, given the cryptographic keys for your PDDB and a backup image.
