@@ -3,7 +3,7 @@
 For help, you can open a [github issue](https://github.com/betrusted-io/betrusted-wiki/issues) in the appropriate repo, or [join the Matrix chat](https://matrix.to/#/#precursor.dev:matrix.org).
 
 ## Update Your Device
-* [Update](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device. You will definitely want to do this if you just bought your device, as it ships with an ancient version of Xous.
+* [Update](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device. Out-of-box Precursors have an ancient version of Xous.
 * Videos: [Install a debug cable](https://vimeo.com/676414220/a590a017c3); [Assemble a Limited Edition](https://vimeo.com/676415520/51f9df8439)
 
 ## Set up Security
