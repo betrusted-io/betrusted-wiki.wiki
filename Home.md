@@ -46,7 +46,8 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 * Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target right here in this wiki!
 
 ### Getting past Hello World
-* [Xous API](https://github.com/betrusted-io/xous-core/blob/main/API.md) documentation and examples
+* [Xous Book](https://betrusted.io/xous-book/) Xous API docs, structure, etc.
+* [Tips and tricks](https://github.com/betrusted-io/betrusted-wiki/wiki/Tips-and-Tricks)
 * [Build the SoC from Scratch](https://github.com/betrusted-io/betrusted-wiki/wiki/SoC:-Built-It-From-Scratch)
 
 ***
@@ -55,8 +56,9 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 Organized, roughly, from top of the stack and drilling into the hardware.
 
 ### Xous: Applications
-* [Vault app](https://github.com/betrusted-io/betrusted-wiki/wiki/The-Vault-App) - an application for managing authentication credentials. Currently features U2F/FIDO2 functionality. Planned features include TOTP and a plain old password manager.
+* [App manifest](https://github.com/betrusted-io/xous-core/tree/main/apps#readme) and adding apps
 * [GDB](https://github.com/betrusted-io/betrusted-wiki/wiki/GDB-on-Xous) is available with a custom-built kernel using the argument `--gdb-stub`. GDB is mainly tested for the Renode target; it should work for "real" hardware as well but it is not as well tested.
+
 ### Xous: OS Services
 * [Xous API](https://github.com/betrusted-io/xous-core/blob/main/API.md) documentation and examples
   - [Messaging Idoms](https://betrusted.io/xous-book/ch07-02-caller-idioms.html) is the starting point for common idioms on talking to Xous services.
