@@ -15,7 +15,7 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 ## Apps
 [Apps](https://github.com/betrusted-io/xous-core/tree/main/apps) are statically loaded programs, linked into the firmware image. By default, you get `shellchat` and `vault`. To add an app, [build a custom firmware image](https://github.com/betrusted-io/betrusted-wiki/wiki/Custom-Firmware-Images).
 * [Shellchat](https://github.com/betrusted-io/betrusted-wiki/wiki/Shellchat-Commands) - the default app when you power on.
-* [Vault](https://github.com/betrusted-io/betrusted-wiki/wiki/The-Vault-App) - a physical password vault. Make, store, and autotype passwords; generate TOTP codes; and perform FIDO2/U2F authentication. Perhaps the only FIDO token with secure backups.
+* [Vault](https://github.com/betrusted-io/betrusted-wiki/wiki/The-Vault-App) - a physical password vault. Make, store, and autotype passwords; generate TOTP codes; and perform FIDO2/U2F authentication. Perhaps the only hardware FIDO token with secure backups.
 * [Matrix client](https://github.com/betrusted-io/xous-core/tree/main/apps/mtxcli) - a simple Matrix chat application.
 * [Mtxchat](https://github.com/betrusted-io/xous-core/tree/main/apps/mtxchat) - next-gen matrix client, currently WIP.
 * [Transientdisk](https://github.com/betrusted-io/xous-core/tree/main/apps/transientdisk) - present a 1.44MiB RAM drive to a host over USB. Contents are cleared when the app is closed, or the device is put to sleep. Useful for transferring secret keys over short distances.
