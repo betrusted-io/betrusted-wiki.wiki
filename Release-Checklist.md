@@ -10,6 +10,7 @@ export PATH=$RISCV_TOOLS/bin:$FOMU_TOOLS/bin:$PATH
 ## Prepping the release
 - Roughly 0.5 hrs (+1.0 hrs if SoC has an update)
 - No warnings in hosted, renode, or hardware builds
+- Trim buildable apps (currently `mtxchat` is in CI but should not be in release)
 - All CI tests passing
 - Update tag on EC, rebuild, tag & push
    - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
