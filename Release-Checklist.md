@@ -12,7 +12,7 @@ export PATH=$RISCV_TOOLS/bin:$FOMU_TOOLS/bin:$PATH
 - No warnings in hosted, renode, or hardware builds
 - Trim buildable apps (currently `mtxchat` is in CI but should not be in release)
 - All CI tests passing
-- Update tag on EC, rebuild, tag & push
+- Update tag on EC, rebuild, tag & push (on ci.betrusted.io, see note about build env above)
    - `git tag -a "v0.9.x" -m "commit message"` Tag to release version
    - `betrusted_ec.py --revision=pvt` to generate an FPGA image with the tag in it
    - `cargo xtask copy-precursors` to absorb the FPGA image
