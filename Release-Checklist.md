@@ -63,7 +63,7 @@ Roughly 2-3 hours if all goes well. Note that it may make sense to push the rele
    - Rely on the TTS image built on the CI server
    - `python3 -m precursorupdater -b -l en-tts` - load the TTS image onto the hardware
    - Note: if TTS fails consider doing `cargo update` in espeak-embedded, and re-running the espeak-embedded build task to refresh the APIs on the external server artifact
-- Updating tests: (note: important to run on next EC update after v0.9.15 as changes were made to the EC update loop in v0.9.15 - remove this note once we have passed that point)
+- Updating tests: (**note: important to run on next EC update after v0.9.15 as changes were made to the EC update loop in v0.9.15 - remove this note once we have passed that point**)
   - Provision unit with previous "stable" image, and update successfully to the new tag.
     - Now:
       - Use `factory-newify` repo and run `rollback.sh` script to roll a device back to the previous release without erasing the PDDB
