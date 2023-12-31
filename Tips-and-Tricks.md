@@ -11,6 +11,7 @@
 * [`Cargo.toml`](https://github.com/betrusted-io/xous-core/blob/7eabf2b495bcc08cff906b9540ab47196d5e0ce8/Cargo.toml#L182-L193) contains numerous commented out `patch` options to configure the build to refer to local source instead of `crates.io`
 * `--gdb-stub` adds GDB support
 * `--no-timestamp` will suppress timestamping. Can improve build times and/or aid with reproduceable builds on the same build host.
+* `generate-locales` to required after any change to any `i18n.json` file.
 
 ### Turn on Debug Logs
 
