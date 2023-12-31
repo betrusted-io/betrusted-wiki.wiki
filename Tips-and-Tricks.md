@@ -30,7 +30,7 @@ You can connect your PC to Precursor with a usb cable and use a terminal emulato
 * **shellchat:** `usb console`
 * **linux cli:**
     * the current user will need to belong to the `dialout` group
-    * **mincom:** use `minicom -s` to configure `Serial Device : /dev/ttyACM0` `Hardware Flow Control : No` `Add carriage return : Yes`
+    * **mincom:** use `minicom -s` to configure `Serial Device : /dev/ttyACM0` `Hardware Flow Control : No` `Add carriage return : Yes` and then `Save setup as dfl`. Start mincom with `mincom` and quit with `ctrl-A q enter`
 
 
 ### Run GDB
