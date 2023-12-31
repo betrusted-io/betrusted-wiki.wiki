@@ -58,5 +58,5 @@ See ["Debugging Programs"](https://betrusted.io/xous-book/ch03-04-debugging-prog
 * [backalyzer](https://github.com/betrusted-io/xous-core/blob/main/tools/backalyzer.py) can dump the entire PDDB contents, given the cryptographic keys for your PDDB and a backup image.
 
 ### Unicode characters available
-* [latin](services/graphics-server/src/blitstr2/codegen/src_data/latin_tall.png) and [emoji](services/graphics-server/src/blitstr2/codegen/src_data/basic_emoji.png)
+* [latin](https://github.com/betrusted-io/xous-core/blob/main/services/graphics-server/src/blitstr2/codegen/src_data/latin_tall.png) and [emoji](https://github.com/betrusted-io/xous-core/blob/main/services/graphics-server/src/blitstr2/codegen/src_data/basic_emoji.png)
 
