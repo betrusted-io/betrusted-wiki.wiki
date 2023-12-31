@@ -22,6 +22,17 @@ Change `log::set_max_level` to `log::LevelFilter::Debug`. In most servers, this 
 * There is an even more verbose level, `Trace`, that can be configured as well
 * Remember that `lib` code runs in the space of your server, so any `log` calls in the `lib` stubs will also be affected by the configuration of the logging level in your server.
 
+### Access logs on Precursor hardware
+
+You can connect your PC to Precursor with a usb cable and use a terminal emulator to input with the PC keyboard and read logs real-time.
+
+* connect Precursor with usb cable
+* **shellchat:** `usb console`
+* **linux cli:**
+    * the current user will need to belong to the `dialout` group
+    * **mincom:** use `minicom -s` to configure `Serial Device : /dev/ttyACM0` `Hardware Flow Control : No` `Add carriage return : Yes`
+
+
 ### Run GDB
 
 GDB works on Xous, both from Renode and on real hardware.
