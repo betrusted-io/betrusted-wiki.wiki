@@ -56,3 +56,7 @@ See ["Debugging Programs"](https://betrusted.io/xous-book/ch03-04-debugging-prog
 
 * [analyze-bloat.sh](https://github.com/betrusted-io/xous-core/blob/main/analyze-bloat.sh) will generate annotated assembly listings of every file. It does add symbols to the binaries, which changes their size. If you want assembly listings without symbols (which lines up with actual hardware) see the script for examples of how to generate the listings.
 * [backalyzer](https://github.com/betrusted-io/xous-core/blob/main/tools/backalyzer.py) can dump the entire PDDB contents, given the cryptographic keys for your PDDB and a backup image.
+
+### Unicode characters available
+* [latin](services/graphics-server/src/blitstr2/codegen/src_data/latin_tall.png) and [emoji](services/graphics-server/src/blitstr2/codegen/src_data/basic_emoji.png)
+
