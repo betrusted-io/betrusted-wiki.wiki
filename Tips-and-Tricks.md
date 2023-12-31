@@ -1,3 +1,10 @@
+### Code Samples
+
+* checkout the `README.md` in `apps/ball` `apps/hello` and `apps/repl`
+* numerous basic commands in `services/shellchat/src/cmsd/*.rs`
+* modals in `services/modals/src/tests.rs`
+* tls in `libs/tls/src/cmds.rs` 
+
 ### `xtask` Switches of Note
 
 * `--no-verify` will disable verification of crates downloaded from `crates.io` against the source code. Useful for when you are updating a crate that is sourced from `crates.io`
