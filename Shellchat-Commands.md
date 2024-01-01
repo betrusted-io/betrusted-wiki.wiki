@@ -152,13 +152,14 @@ Several of these commands are slated for deprecation.
 
 | :warning:       | Subcommand + args          | Notes  |  
 | ------------- |:-------------:| -----:|
-|  | `hid`      | Switches to the HID core (for keyboard emulation, and FIDO) |
+|  | `console`  | Tunnel a serial console to your device inside shellchat |
 |  | `debug`      | Switches to the debug core (for updates) |
-|  | `send` `text`     | "Types" `text` to a host as if Precursor were a USB device. Must be in HID mode first. |
+|  | `hid`      | Switches to the HID core (for keyboard emulation, and FIDO) |
 |  | `kbdtest`      | Used to check the keyboard mapping. This is useful for users with e.g. dvorak or custom keymaps on their machine. Use with `tools/kbdtest.py` to generate map files |
-| | `status` | Reports the USB core status |
 | | `leds` | Reports the current status of the keyboard "LEDs" |
 | | `lock` | Fully restricts debug access on the debug USB core |
+|  | `send` `text`     | "Types" `text` to a host as if Precursor were a USB device. Must be in HID mode first. |
+| | `status` | Reports the USB core status |
 | | `unlock` | Restores access to the debug core. Regardless what the command reports, there is also a hardware ACL that now restricts access to sensitive secrets, so the debug core is much more "safe" to leave on now |
 
 ### `ver`
