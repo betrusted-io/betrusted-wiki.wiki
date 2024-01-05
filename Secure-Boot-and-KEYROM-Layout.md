@@ -42,7 +42,9 @@ Should Precursor someday be turned into mask-defined silicon chips, the root of 
 
 # Sources of Signatures
 
-All signatures in Precursor are ed25519 signatures.
+All signatures in Precursor are ed25519 signatures, with the exception of the kernel image, which uses ed25519ph (the "pre-hash" variant, still using a SHA-512 hash). 
+
+ed25519ph is used on the kernel because no user process can observe all of kernel memory due to security restrictions and thus the kernel image cannot be measured at runtime. Instead, a pre-hash of the disk image is computed by the loader and passed to userspace as an environment variable. See [#472](https://github.com/betrusted-io/xous-core/issues/472) for discussion.
 
 ## Self-Signing
 
