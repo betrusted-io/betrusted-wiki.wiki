@@ -60,3 +60,58 @@ See ["Debugging Programs"](https://betrusted.io/xous-book/ch03-04-debugging-prog
 ### Unicode characters available
 [README](https://github.com/betrusted-io/xous-core/blob/main/services/graphics-server/src/blitstr2/codegen/src_data/README.md) [latin](https://github.com/betrusted-io/xous-core/blob/main/services/graphics-server/src/blitstr2/codegen/src_data/latin_tall.png) [hanzi](https://github.com/betrusted-io/xous-core/blob/main/services/graphics-server/src/blitstr2/codegen/src_data/hanzi.png) and [emoji](https://github.com/betrusted-io/xous-core/blob/main/services/graphics-server/src/blitstr2/codegen/src_data/basic_emoji.png)
 
+### Moving an app into it's own repository.
+
+You have been developing a xous app in `xous-core/apps/` and the time has come to move it into it's own repository.
+
+There is a relatively straight-forward git way to make the move and keep the commit history.
+
+```
+xous-core
+└ api
+└ apps
+  └ ball
+  └ hello
+  └myapp
+    └ Cargo.toml
+    └ locales
+    └ README.md
+    └ src
+  ...
+└ .git
+  ...
+```
+```
+myapp
+└ Cargo.toml
+└ locales
+└ README.md
+└ src
+└ .git
+  ...
+```
+
+**The first step** is to clone both repositories into a `temp` working directory - to give yourself the opportunity to back out and try again if things don't work out.
+```
+mkdir temp
+cd temp
+git clone git@github.com:betrusted-io/xous-core.git
+git clone git@github.com:owner/myapp.git
+```
+
+**The second step** is to filter the clone of `xous-core` such that only `myapp` remains. Get into the `xous-core` clone with `cd xous-core` then
+```
+git checkout filter-source
+git filter-repo --subdirectory-filter apps/myapp --force
+```
+If this doesn't work out, then you can simply `git checkout main` and `git branch --delete filter-source` and then try again.
+
+**The third step** is to bring `filter-source` into your new `myapp` repository. Get into the `myapp` clone with `cd ../myapp` then
+```
+git checkout -b filter-target
+git remote add repo-source ../xous-core
+git fetch repo-source
+git branch branch-source remotes/repo-source/filter-source
+git merge branch-source --allow-unrelated-histories
+```
+At this point you may have some merge conflicts to resolve. When you have checked everything is as you would expect then you can `git push` back to the repository and discard the `temp` working directory.
