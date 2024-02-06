@@ -37,6 +37,8 @@ Furthermore, these instructions assume you have not previously installed the ant
 
 ## Installing the Cable
 
+[Install a debug cable instructional reference video](https://vimeo.com/676414220/a590a017c3)
+
 ### Open the Front Bezel
 Remove the six screws on the bezel of the Precursor device using a T3 torx screwdriver. If you received a standard package from Crowd Supply, an appropriate screwdriver can be found inside the box.
 
