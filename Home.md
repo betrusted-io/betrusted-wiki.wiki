@@ -2,26 +2,37 @@
 
 For help, you can open a [github issue](https://github.com/betrusted-io/betrusted-wiki/issues) in the appropriate repo, or [join the Matrix chat](https://matrix.to/#/#precursor.dev:matrix.org).
 
-## Update Your Device
-* [Update](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device. Out-of-box Precursors have an ancient version of Xous.
-* Videos: [Install a debug cable](https://vimeo.com/676414220/a590a017c3); [Assemble a Limited Edition](https://vimeo.com/676415520/51f9df8439)
 
-## Set up Security
+## First - Update Your Precursor Device
+
+* [Update](https://github.com/betrusted-io/betrusted-wiki/wiki/Updating-Your-Device) your device using the Precursor Updater. Out-of-box Precursors have an ancient version of Xous.
+* For those with a limited edition Precursor: [How to Assemble a Limited Edition (Video)](https://vimeo.com/676415520/51f9df8439)
+
+
+## Next - Set up Security
 * [Inspect your mainboard](https://github.com/betrusted-io/betrusted-wiki/wiki/Inspecting-Your-Mainboard#trusted-domain-point-by-point)
 * [Set up passwords](https://github.com/betrusted-io/betrusted-wiki/wiki/Initializing-Root-Keys) on "factory new" devices, by selecting the item from the main menu, or following the prompts at boot
 * (Optional) [Burn Battery-Backed RAM keys](https://github.com/betrusted-io/betrusted-wiki/wiki/FAQ:-FPGA-AES-Encryption-Key-(eFuse-BBRAM)#how-do-i-externally-provision-my-device), aka your "backup key".
 * (Optional) [Backup](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) your data. Recommended if you use BBRAM keys, since they are volatile.
 
-## Apps
-[Apps](https://github.com/betrusted-io/xous-core/tree/main/apps) are statically loaded programs, linked into the firmware image. By default, you get `shellchat` and `vault`. To add an app, [build a custom firmware image](https://github.com/betrusted-io/betrusted-wiki/wiki/Custom-Firmware-Images).
+### After these steps, your basic Precursor is be ready to be used.
+
+## Installing Additional Apps
+* Out of the box, the basic firmware image for Precursor comes with `shellchat` and `vault` apps. 
+* [Apps](https://github.com/betrusted-io/xous-core/tree/main/apps) are statically loaded programs, linked into the firmware image.
+* To add additional apps, [build a custom firmware image](https://github.com/betrusted-io/betrusted-wiki/wiki/Custom-Firmware-Images) and load it onto your Precursor.
+
+
+### Currently Available [Apps](https://github.com/betrusted-io/xous-core/tree/main/apps) include:
+
 * [Shellchat](https://github.com/betrusted-io/betrusted-wiki/wiki/Shellchat-Commands) - the default app when you power on.
 * [Vault](https://github.com/betrusted-io/betrusted-wiki/wiki/The-Vault-App) - a physical password vault. Make, store, and autotype passwords; generate TOTP codes; and perform FIDO2/U2F authentication. Perhaps the only hardware FIDO token with secure backups.
 * [Matrix client](https://github.com/betrusted-io/xous-core/tree/main/apps/mtxcli) - a simple Matrix chat application.
 * [Mtxchat](https://github.com/betrusted-io/xous-core/tree/main/apps/mtxchat) - next-gen matrix client, currently WIP.
 * [Transientdisk](https://github.com/betrusted-io/xous-core/tree/main/apps/transientdisk) - present a 1.44MiB RAM drive to a host over USB. Contents are cleared when the app is closed, or the device is put to sleep. Useful for transferring secret keys over short distances.
 
-## Backups
-* [Backups](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) - the thing you think you'll never need. Until you do.
+## Reminder: Backup your Precursor.
+* [Backups](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) - the thing you think you'll never need. Until you do.  Highly recommended.
 
 ## Hello World!
 * Run `cargo xtask run`, and it will pop up a "host-mode" emulated version of Precursor.
