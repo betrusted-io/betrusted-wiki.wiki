@@ -34,30 +34,40 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 ## Reminder: Backup your Precursor.
 * [Backups](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) - the thing you think you'll never need. Until you do.  Highly recommended.
 
-## Hello World!
+# Writing code for Xous (and Precursor)
+
+## Running the emulator
 * Run `cargo xtask run`, and it will pop up a "host-mode" emulated version of Precursor.
-  - If you have updated `rust` or have tinkered with `std` on your system, you can re-install the `xous` target with `cargo xtask install-toolkit --force`, and then run `rm -r target` to force remove stale build files.
-  - You may also need to install some additional libraries, such as `libxkbdcommon-dev`.
-  - :warning: hosted mode is literally Xous running on your local host, which means it supports more features than Xous on native hardware:
-     - We do not have `tokio` support planned anytime soon.
-     - We do not have `File` support in Xous; instead, we have the `pddb`.
-     - `Net` support in actively in development and we hope to have fairly robust support for `libstd` `Net` but, note that `socket2` crate (which is not part of Rust `libstd`) does *not* recognize Xous as a supported host.
-  - Xous has generally been tracking the latest stable Rust toolchain, so if your build isn't working, try updating to the latest stable Rust, or if there was just a release, try one version before the latest version. Alternatively, you can check the [CI logs](https://ci.betrusted.io/view/Enabled/job/xous-kernel/lastStableBuild/console) for the version used in the last stable build, by searching for `rustc --version` in the log.
-     - To set the toolchain version, run `rustup override set 1.64` (or which ever version you're trying to target).
-     - Arch Linux users: [Hoverbear has written a guide](https://hoverbear.org/blog/exploring-xous/) for setting up Xous on Arch Linux!
-  - It is recommended to try compiling your configuration for a real hardware target or Renode early on to confirm compatibility, before doing extensive development in hosted mode.
-  - Hosted emulator uses `Home` (`Fn+⬅` on Mac) for the center key on the Precursor device
-* Make your own app:
-  - Please refer to the [manifest.json](https://github.com/betrusted-io/xous-core/blob/main/apps/README.md) documentation for integration notes
-  - [`repl` app demo](https://github.com/betrusted-io/xous-core/blob/main/apps/repl/README.md) is the starting point for users who want to interact with their device by typing commands. This demo leverages more of the Xous UX built-in frameworks.
-  - [`ball` app demo](https://github.com/betrusted-io/xous-core/blob/main/apps/ball/README.md) is the starting point for users who prefer to run close to the bare iron, getting only key events and a framebuffer for crafting games and bespoke apps.
+* To add additional apps other than the default, add them after `run`, like `cargo xtask run hello ball` (will build and add both the `hello` and `ball` apps)
+  * check `cargo xtask --help` for the full list of commands and options.
+  * Hosted emulator uses `Home` (`Fn+⬅` on Mac) for the center key on the Precursor device, use this button when navigating within the emulator.
 
-* [Jargon](https://github.com/betrusted-io/betrusted-wiki/wiki/Jargon): Confused by terms like SoC and EC? You're not alone.
+## Build troubleshooting
+  * If you have updated `rust` or have tinkered with `std` on your system, you can re-install the `xous` target with `cargo xtask install-toolkit --force`, and then run `rm -r target` to force remove stale build files.
+  * You may also need to install some additional libraries, such as `libxkbdcommon-dev`.
+  * Xous has generally been tracking the latest stable Rust toolchain, so if your build isn't working, try updating to the latest stable Rust, or if there was just a release, try one version before the latest version. Alternatively, you can check the [CI logs](https://ci.betrusted.io/view/Enabled/job/xous-kernel/lastStableBuild/console) for the version used in the last stable build, by searching for `rustc --version` in the log.
+    - To set the toolchain version, run `rustup override set 1.64` (or which ever version you're trying to target).
+    - Arch Linux users: [Hoverbear has written a guide](https://hoverbear.org/blog/exploring-xous/) for setting up Xous on Arch Linux!
 
-* Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target right here in this wiki!
+  
+## Making your own app
+
+### Reference Apps
+  * [`repl` app demo](https://github.com/betrusted-io/xous-core/blob/main/apps/repl/README.md) is the starting point for users who want to interact with their device by typing commands. This demo leverages more of the Xous UX built-in frameworks.
+  * [`ball` app demo](https://github.com/betrusted-io/xous-core/blob/main/apps/ball/README.md) is the starting point for users who prefer to run close to the bare iron, getting only key events and a framebuffer for crafting games and bespoke apps.
+  
+### Ready to add your own app?
+  * Please refer to the [manifest.json](https://github.com/betrusted-io/xous-core/blob/main/apps/README.md) documentation for integration notes.
+  * :warning: hosted mode is literally Xous running on your local host, which means it supports more features than Xous on native hardware:
+    * We do not have `tokio` support planned anytime soon.
+    * We do not have `File` support in Xous; instead, we have the `pddb`.
+    * `Net` support in actively in development and we hope to have fairly robust support for `libstd` `Net` but, note that `socket2` crate (which is not part of Rust `libstd`) does *not* recognize Xous as a supported host.
+  * It is recommended to try compiling your configuration for a real hardware target or Renode early on to confirm compatibility, before doing extensive development in hosted mode.
+  * Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target right here in this wiki!
 
 ### Getting past Hello World
 * [Xous Book](https://betrusted.io/xous-book/) Xous API docs, structure, etc.
+* [Jargon](https://github.com/betrusted-io/betrusted-wiki/wiki/Jargon): Confused by terms like SoC and EC? You're not alone.
 * [Tips and tricks](https://github.com/betrusted-io/betrusted-wiki/wiki/Tips-and-Tricks) stuck on a bug? Look here.
 * [Build the SoC from Scratch](https://github.com/betrusted-io/betrusted-wiki/wiki/SoC:-Built-It-From-Scratch)
 
