@@ -834,7 +834,7 @@ Preparing to run test 209.  ntuple = 0
 ***
 # Continuous (Eternal?) Integration Testing
 
-We now have a CI setup generating data continuously and recording many gigabytes of data to a spinning disk -- about 2GiB/day, and we've got 2TiB of space to fill still. Each of the two types of generators' raw output (ring oscillator and avalanche), plus the conditioned output (after going through a ChaCha CSPRNG) are recorded. We then run the Dieharder, [NIST STS tests](https://github.com/arcetri/sts) and [`rngtest` from `rng-tools`](https://trac.cryptech.is/wiki/RandomnessTesting) against the traces. 
+We now have a CI setup generating data continuously and recording many gigabytes of data to a spinning disk -- about 2GiB/day, and we've got 2TiB of space to fill still. Each of the two types of generators' raw output (ring oscillator and avalanche), plus the conditioned output (after going through a ChaCha CSPRNG) are recorded. We then run the Dieharder, [NIST STS tests](https://github.com/arcetri/sts) and [`rngtest` from `rng-tools`](https://wiki.cryptech.is/randomness-testing-tools.html) against the traces. 
 
 Significantly, this table is from the [cryptech.is site](https://wiki.cryptech.is/randomness-testing-tools.html) for the `rngtest` tool:
 
