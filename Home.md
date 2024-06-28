@@ -16,6 +16,7 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 * (Optional) [Backup](https://github.com/betrusted-io/betrusted-wiki/wiki/Backups) your data. Recommended if you use BBRAM keys, since they are volatile.
 
 ### After these steps, your basic Precursor is be ready to be used.
+* [Factory reset](https://github.com/betrusted-io/betrusted-wiki/wiki/Factory-Reset) - if you forget your login password or want to dispose of or resell your device
 
 ## Installing Additional Apps
 * Out of the box, the basic firmware image for Precursor comes with `shellchat` and `vault` apps. 
