@@ -44,6 +44,7 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
   * Hosted emulator uses `Home` (`Fn+⬅` on Mac) for the center key on the Precursor device, use this button when navigating within the emulator.
 
 ## Build troubleshooting
+  * If you get a build error, try updating to the latest rust with `rustup update`
   * If you have updated `rust` or have tinkered with `std` on your system, you can re-install the `xous` target with `cargo xtask install-toolkit --force`, and then run `rm -r target` to force remove stale build files.
   * You may also need to install some additional libraries, such as `libxkbdcommon-dev`.
   * Xous has generally been tracking the latest stable Rust toolchain, so if your build isn't working, try updating to the latest stable Rust, or if there was just a release, try one version before the latest version. Alternatively, you can check the [CI logs](https://ci.betrusted.io/view/Enabled/job/xous-kernel/lastStableBuild/console) for the version used in the last stable build, by searching for `rustc --version` in the log.
