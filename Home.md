@@ -66,6 +66,7 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
     * `Net` support in actively in development and we hope to have fairly robust support for `libstd` `Net` but, note that `socket2` crate (which is not part of Rust `libstd`) does *not* recognize Xous as a supported host.
   * It is recommended to try compiling your configuration for a real hardware target or Renode early on to confirm compatibility, before doing extensive development in hosted mode.
   * Currently, the only hardware implementation of the project referenced in this repo is the [Precursor](https://precursor.dev) device. If you port Xous to a new platform, please reference the target right here in this wiki!
+  * For how to implement localized strings, please see the [locales readme](https://github.com/betrusted-io/xous-core/blob/main/locales/README.md).
 
 ### Getting past Hello World
 * [Xous Book](https://betrusted.io/xous-book/) Xous API docs, structure, etc.
