@@ -72,7 +72,7 @@ For help, you can open a [github issue](https://github.com/betrusted-io/betruste
 * [Xous Book](https://betrusted.io/xous-book/) Xous API docs, structure, etc.
 * [Jargon](https://github.com/betrusted-io/betrusted-wiki/wiki/Jargon): Confused by terms like SoC and EC? You're not alone.
 * [Tips and tricks](https://github.com/betrusted-io/betrusted-wiki/wiki/Tips-and-Tricks) stuck on a bug? Look here.
-* [Build the SoC from Scratch](https://github.com/betrusted-io/betrusted-wiki/wiki/SoC:-Built-It-From-Scratch)
+* [Build the SoC from Scratch](https://github.com/betrusted-io/betrusted-wiki/wiki/SoC:-Build-It-From-Scratch)
 
 ***
 
