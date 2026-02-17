@@ -98,6 +98,7 @@ this without erasing PDDB)
     - `cp /var/latest-ci/* var/releases/v0.9.x`
     - `rm /var/releases/latest` - remove old symlink
     - `cd /var/releases && ln -s v0.9.x latest` - create new symlink
+  - For Baochip, see below
   - Update the CI expected version:
       - edit, on `ci-pi`, the `version.expect` script to have the new version inside the `ci` branch on `bootstrap-mainboard` repo
   - Update `restore.py` to include the latest release in [URL_LIST](https://github.com/betrusted-io/xous-core/blob/bd230f5bb0a739f94e90ffce0ab2e15a9f6e376f/tools/restore.py#L644-L647)
@@ -120,3 +121,13 @@ this without erasing PDDB)
     - Update the README.md with the `xous-core` tag used in the scrape and other notes
     - Commit & push
     - There is a potential TOCTOU because the crates are scraped sometime after the release build is actually built (within hours of the build, but still, a window for a timing attack).
+
+### Baochip Addendum
+- About 1-2 hours(?) may be shorter as I get better at it
+- Sign the artifacts using `bao-signing` and the command `./wrapper.sh --sig bao1 --name bao1-feb17 --toolchain 441559d7e1984623ec0a52f60f90240c740b6c41` where `--sig` is the signing key used, `--name` is a free-form name that generally takes the pattern of <signing key>-<mmddyy> and `--toolchain` is the hash of the `baobit` toolchain used to build the release (see https://github.com/sbellem/baobit)
+- This will result in the release being copied to the staging area, currently `bao-ci:code/releases/signed/`
+- Test the signed results by triggering the [bao1x-signed-reserialize](https://ci.betrusted.io/view/Enabled/job/bao1x-signed-reserialize/) job on CI
+- Place the artifacts on the server. For each relevant directory:
+  - *Delete* the artifact directory created by the previous set of commands - as these are unsigned, CI-generated artifacts
+  - *Replace* the artifact directory with the signed elements (do not overwrite - all old artifacts must be removed, as some name patterns don't match). 
+  - "Relevant directory" means an artifact that is intended to be released. A whole subset of images are created for testing, but not all of them may be appropriate for release. As of the last update of these instructions, only the bootloader is updated. However, not *all* releases get a new bootloader! The bootloader tracks the chip lot, not the firmware train.
