@@ -217,7 +217,7 @@ Maintainer's note: this is a mirror of the README.md file found in [betrusted-ec
 ### Installation: Linux (Ubuntu/Debian)
 
 * `sudo pip3 install pyusb progressbar2 pycryptodome` (you need `pyusb` and `progressbar2` in the sudo environment)
-* you probably need to run as `sudo`: `sudo ./usb_update.py [args]` to access the USB port; add the appropriate command line arguments
+* you probably need to run as `sudo`: `sudo python3 ./usb_update.py [args]` to access the USB port; add the appropriate command line arguments
 
 In order to get `xtask` to work (it calls `usb_update.py`) you will need to add a udev rule. Under
 Ubuntu 18.04LTS, it looks something like this:
@@ -248,7 +248,7 @@ EOF
 If you log out and log back in again, you will need to activate the venv before running the updating script:
 ```
 source venv/bin/activate  # use this to enter the venv
-./usb_update.py ...
+python3 ./usb_update.py ...
 deactivate  # use this to leave the venv
 ```
 
