@@ -54,6 +54,7 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="5bf0", GROUP="plug
 SUBSYSTEM=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="3613", GROUP="plugdev", TAG+="uaccess"
 EOF
 ```
+NOTE: On Fedora and related systems the group needs to be `dialout` instead of `plugdev`.
 2. Run `sudo udevadm control --reload-rules`
 3. If the device was plugged in, you'll have to unplug it and plug it back in again for the new rules to take effect.
 
