@@ -127,6 +127,7 @@ this without erasing PDDB)
 - Update/checkout baobit toolchain: `git fetch origin && git checkout 441559d7e1984623ec0a52f60f90240c740b6c41` (where the commit is the current toolchain to be using for the reproducible build)
 - Sign the artifacts using the `bao-signing` repository and the command `./wrapper.sh --sig bao1 --name bao1-feb17 --toolchain 441559d7e1984623ec0a52f60f90240c740b6c41` where `--sig` is the signing key used, `--name` is a free-form name that generally takes the pattern of `<signing key>-<mmddyy>` and `--toolchain` is the hash of the `baobit` toolchain used to build the release (see https://github.com/sbellem/baobit)
 - This will result in the release being copied to the staging area, currently `bao-ci:code/releases/signed/`
+- A copy is also placed in `baochip/releases/<releasename>` for local record keeping
 - Test the signed results by triggering the [bao1x-signed-reserialize](https://ci.betrusted.io/view/Enabled/job/bao1x-signed-reserialize/) job on CI
 - Place the artifacts on the server. For each relevant directory:
   - *Delete* the artifact directory created by the previous set of commands - as these are unsigned, CI-generated artifacts
