@@ -124,7 +124,7 @@ this without erasing PDDB)
 
 ### Baochip Addendum
 - About 1-2 hours(?) may be shorter as I get better at it
-- Sign the artifacts using the `bao-signing` repository and the command `./wrapper.sh --sig bao1 --name bao1-feb17 --toolchain 441559d7e1984623ec0a52f60f90240c740b6c41` where `--sig` is the signing key used, `--name` is a free-form name that generally takes the pattern of <signing key>-<mmddyy> and `--toolchain` is the hash of the `baobit` toolchain used to build the release (see https://github.com/sbellem/baobit)
+- Sign the artifacts using the `bao-signing` repository and the command `./wrapper.sh --sig bao1 --name bao1-feb17 --toolchain 441559d7e1984623ec0a52f60f90240c740b6c41` where `--sig` is the signing key used, `--name` is a free-form name that generally takes the pattern of `<signing key>-<mmddyy>` and `--toolchain` is the hash of the `baobit` toolchain used to build the release (see https://github.com/sbellem/baobit)
 - This will result in the release being copied to the staging area, currently `bao-ci:code/releases/signed/`
 - Test the signed results by triggering the [bao1x-signed-reserialize](https://ci.betrusted.io/view/Enabled/job/bao1x-signed-reserialize/) job on CI
 - Place the artifacts on the server. For each relevant directory:
