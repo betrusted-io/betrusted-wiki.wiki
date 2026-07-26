@@ -47,17 +47,22 @@ You'll need these packages:
 
 Add a `udev` rule so you can access the device without `sudo`:
 
-1. Add a file called `99-precursor-usb.rules` to /etc/udev/rules.d/:
+1. Add a file called `70-precursor-usb.rules` to /etc/udev/rules.d/:
 ```shell
-cat <<EOF | sudo tee /etc/udev/rules.d/99-precursor-usb.rules
+cat <<EOF | sudo tee /etc/udev/rules.d/70-precursor-usb.rules
 SUBSYSTEM=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="5bf0", GROUP="plugdev", TAG+="uaccess"
 SUBSYSTEM=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="3613", GROUP="plugdev", TAG+="uaccess"
 EOF
 ```
-NOTE: On Fedora and related systems the group needs to be `dialout` instead of `plugdev`.
+NOTES:
+*    the `uaccess` tag needs to be in a file lexically before
+`/usr/lib/udev/rules.d/73-seat-late.rules` ([ref](https://github.com/systemd/systemd/issues/4288#issuecomment-348166161))
+*    On Fedora and related systems the `GROUP` needs to be `dialout` instead of `plugdev`.
+*    On Aeon, `GROUP` is not required 
 
 2. Run `sudo udevadm control --reload-rules`
 3. If the device was plugged in, you'll have to unplug it and plug it back in again for the new rules to take effect.
+
 
 ### Windows 10
 
